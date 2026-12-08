@@ -185,6 +185,7 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
             url: 'https://docs.google.com/spreadsheets/d/1Sx7jR2AsxT5YcC39wDtoROvVD_zgEoY4P0SBxotPgzM/copy',
             note: 'Requires a Google account',
           },
+          { label: 'Use it online (no Google account needed)', url: '/farbar-timeline-calculator/' },
           { label: 'Read Me First (PDF)', url: 'https://drive.google.com/file/d/1M6JwbdjOjKVvXt2DpQexmFOMJVz5R6Ex/view' },
           { label: 'Getting started video', url: 'https://www.loom.com/share/037353f31546482c936b9733ebaecaa1' },
         ],
