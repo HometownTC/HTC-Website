@@ -173,7 +173,7 @@ async function buildPdf(a: Answers, t: Timeline) {
   doc.setFontSize(7.5);
   doc.setTextColor(110, 110, 110);
   const disclaimer =
-    'Calendar days are counted from the day after the Effective Date. Deadlines that fall on a Saturday, Sunday or national legal holiday move to 11:59 p.m. of the next business day (Paragraph 18(B)). This timeline is an administrative estimate based only on the information entered. Always confirm every date against the fully executed contract, riders and addenda. Hometown Transaction Coordinators is not a law firm and does not give legal advice.';
+    'Calendar days are counted from the day after the Effective Date. Deadlines that fall on a Saturday, Sunday or national legal holiday move to 11:59 p.m. of the next business day (Paragraph 18(F)). This timeline is an administrative estimate based only on the information entered. Always confirm every date against the fully executed contract, riders and addenda. Hometown Transaction Coordinators is not a law firm and does not give legal advice.';
   doc.text(doc.splitTextToSize(disclaimer, W - 2 * M), M, fy);
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(8.5);
@@ -640,7 +640,7 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
           <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
             How the dates are counted: calendar days start the day after the Effective Date. A deadline that falls on a Saturday, Sunday or national legal
-            holiday moves to 11:59 p.m. of the next business day (Paragraph 18(B)). This timeline is an administrative estimate based only on what you
+            holiday moves to 11:59 p.m. of the next business day (Paragraph 18(F)). This timeline is an administrative estimate based only on what you
             entered. Always confirm every date against the fully executed contract, riders and addenda. Hometown Transaction Coordinators is not a law
             firm and does not give legal advice. Nothing you enter here is saved or sent anywhere, except your contact details if you request the downloads.
           </span>

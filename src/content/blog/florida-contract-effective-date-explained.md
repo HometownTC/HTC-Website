@@ -24,7 +24,7 @@ sources:
     link: "https://www.miamirealtors.com/wp-content/uploads/bsk-pdf-manager/2025/02/02-06-2025-Roadmap-of-Florida-Forms-Dec-24-Jan-25-New-Florida-Realtors-Forms.pdf"
   - title: "Becker, Do the Deadlines on the FAR BAR AS-IS Contract Expire at 5:00pm or 11:59pm? (2019)"
     link: "https://beckerlawyers.com/do-the-deadlines-on-the-far-bar-as-is-residential-contract-for-sale-and-purchase-expire-at-500pm-or-1159pm/"
-  - title: "5 U.S.C. 6103, Federal legal public holidays"
+  - title: "5 U.S.C. 6103(a), Federal legal public holidays"
     link: "https://www.law.cornell.edu/uscode/text/5/6103"
 formRevision: "FloridaRealtors/FloridaBar-ASIS-7 and FloridaBar-7 (12/24)"
 language: "en"
@@ -59,9 +59,13 @@ The phrase "3-Day Rule" does not appear in the Florida Realtors/Florida Bar cont
 
 Time periods are counted under the contract's Standards, in Paragraph 18(F). The contract uses calendar days, not business days. Since the [2021 revision](https://floridarealtors.org/news-media/news-articles/2021/09/florida-realtors-updates-frbar-contracts-and-riders), a calendar day is based on where the property is located.
 
-If a period ends on a Saturday, Sunday or national legal holiday, it extends to 5 p.m. of the next business day. The contract points to [5 U.S.C. 6103](https://www.law.cornell.edu/uscode/text/5/6103), the federal holiday list, for which holidays count. Thanksgiving is on that list.
+If a period ends on a Saturday, Sunday or national legal public holiday, it extends to the next calendar day that is not a Saturday, Sunday or holiday. The contract does not set a 5 p.m. cutoff. The deadline runs to the end of that day, which is 11:59 p.m. where the property is located.
 
-A holiday only matters if the deadline lands on it. Florida Realtors' [2018 guidance](https://blue-soho.mydigitalpublication.com/article/Law+%26+Ethics/3062032/489613/article.html) notes that a holiday in the middle of a period still counts as a day. For weekday deadlines, the law firm [Becker](https://beckerlawyers.com/do-the-deadlines-on-the-far-bar-as-is-residential-contract-for-sale-and-purchase-expire-at-500pm-or-1159pm/) reads the contract to run to the end of that calendar day.
+The holidays that count are the ones listed in [5 U.S.C. 6103(a)](https://www.law.cornell.edu/uscode/text/5/6103), the federal holiday list. Thanksgiving is on that list. The contract also counts the day a holiday is observed when the holiday itself falls on a Saturday or Sunday. For example, when July 4 falls on a Saturday, the Friday before it is observed and does not count as a deadline day either.
+
+A holiday only matters if the deadline lands on it. Florida Realtors' [2018 guidance](https://blue-soho.mydigitalpublication.com/article/Law+%26+Ethics/3062032/489613/article.html) notes that a holiday in the middle of a period still counts as a day. The law firm [Becker](https://beckerlawyers.com/do-the-deadlines-on-the-far-bar-as-is-residential-contract-for-sale-and-purchase-expire-at-500pm-or-1159pm/) also reads the contract to run to the end of the calendar day, not to 5 p.m.
+
+**Count your dates in seconds.** Our free [FAR/BAR Contract Timeline Calculator](/farbar-timeline-calculator/) applies these weekend and holiday rules for you. Enter your Effective Date, answer a few questions about your contract, and download your timeline as a PDF and a calendar file.
 
 ## What rides on the Effective Date
 
@@ -93,10 +97,10 @@ No. That phrase does not appear in the Florida Realtors/Florida Bar contracts. A
 
 ### What happens if a deadline falls on a weekend or holiday?
 
-It extends to 5 p.m. of the next business day. The contract uses the federal holiday list in 5 U.S.C. 6103.
+It extends to the next day that is not a Saturday, Sunday or national legal public holiday, and it runs to the end of that day (11:59 p.m.), not 5 p.m. The contract uses the federal holiday list in 5 U.S.C. 6103(a), including the day a holiday is observed when it falls on a weekend.
 
 ### Can a notice be delivered by text message?
 
 No. Since the 2021 revision, notices may be delivered by mail, personal delivery, fax or email. Text messages were removed as a notice method.
 
-**Related:** [FAR/BAR Critical Date Calculator](/resources/free-guides-downloads/far-bar-critical-date-calculator/)
+**Free tool:** [FAR/BAR Contract Timeline Calculator](/farbar-timeline-calculator/): get every contract deadline in seconds, with weekend and holiday rules built in. Prefer a spreadsheet? Get the Google Sheets version in our [Free Agent Toolkit](/resources/free-guides-downloads/).

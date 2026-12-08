@@ -1,6 +1,6 @@
 // FAR/BAR contract timeline engine (Florida Realtors/Florida Bar "AS IS" and Standard contracts).
 //
-// Rules built in (Paragraph 18(B) "Time"):
+// Rules built in (Paragraph 18(F) "Time"):
 // - Calendar days are counted starting the day AFTER the Effective Date (or back from the Closing Date).
 // - Any deadline that ends on a Saturday, Sunday or national legal holiday (5 U.S.C. 6103)
 //   moves to 11:59 p.m. of the next business day. This applies to dates counted back from Closing too.
@@ -135,7 +135,7 @@ function addBusinessDays(iso: string, n: number): string {
   return cur;
 }
 
-/** Apply the Paragraph 18(B) rule: a weekend or holiday deadline moves to the next business day. */
+/** Apply the Paragraph 18(F) rule: a weekend or holiday deadline moves to the next business day. */
 export function roll(raw: string): { date: string; rolledFrom?: string; rolledReason?: string } {
   const reason = nonBusinessReason(raw);
   if (!reason) return { date: raw };
@@ -284,7 +284,7 @@ export function computeTimeline(a: Answers, rules: MilestoneRule[]): Timeline {
   const warnings: string[] = [];
   const closing = roll(a.closingDate);
   if (closing.rolledFrom) {
-    warnings.push(`The Closing Date you entered falls on a ${closing.rolledReason}, so under Paragraph 18(B) it moves to ${formatLong(closing.date)}.`);
+    warnings.push(`The Closing Date you entered falls on a ${closing.rolledReason}, so under Paragraph 18(F) it moves to ${formatLong(closing.date)}.`);
   }
   const milestones: ComputedMilestone[] = rules.map((rule) => {
     let raw: string;
@@ -348,7 +348,7 @@ export function buildIcs(a: Answers, t: Timeline): string {
       desc: [
         `Deadline: 11:59 p.m. ${formatLong(m.date)}.`,
         m.who ? `Who acts: ${m.who}.` : '',
-        m.rolledFrom ? `Moved from ${formatLong(m.rolledFrom)} (${m.rolledReason === 'Saturday' || m.rolledReason === 'Sunday' ? 'a weekend' : m.rolledReason}) to the next business day under Paragraph 18(B).` : '',
+        m.rolledFrom ? `Moved from ${formatLong(m.rolledFrom)} (${m.rolledReason === 'Saturday' || m.rolledReason === 'Sunday' ? 'a weekend' : m.rolledReason}) to the next business day under Paragraph 18(F).` : '',
         m.note ?? '',
         'Confirm every date against the fully executed contract, riders and addenda.',
         m.key ? `\n${NUDGES[m.id] ?? NUDGES.inspection}\n${NUDGE_LINK}` : '',
