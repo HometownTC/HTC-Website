@@ -41,6 +41,7 @@ const LampPage = lazy(() => import('./components/LampPage').then(m => ({ default
 const LampManage = lazy(() => import('./components/LampPage').then(m => ({ default: m.LampManage })));
 const LitPage = lazy(() => import('./components/LitPage').then(m => ({ default: m.LitPage })));
 const WinniePage = lazy(() => import('./components/WinniePage').then(m => ({ default: m.WinniePage })));
+const FarbarCalculatorPage = lazy(() => import('./components/FarbarCalculatorPage').then(m => ({ default: m.FarbarCalculatorPage })));
 const NestPage = lazy(() => import('./components/NestPage').then(m => ({ default: m.NestPage })));
 const ShortSaleFieldGuidePage = lazy(() => import('./components/ShortSaleFieldGuidePage').then(m => ({ default: m.ShortSaleFieldGuidePage })));
 const CondoHoaGuidePage = lazy(() => import('./components/CondoHoaGuidePage').then(m => ({ default: m.CondoHoaGuidePage })));
@@ -236,6 +237,7 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
   const isLitPage = normalizedPath === '/lit' || normalizedPath === '/es/lit';
   // Winnie by HTC + N.E.S.T. by HTC sales pages + checkout (Nov 23, 2026)
   const isWinniePage = normalizedPath === '/winnie' || normalizedPath === '/es/winnie';
+  const isFarbarPage = normalizedPath === '/farbar-timeline-calculator';
   const isNestPage = normalizedPath === '/nest' || normalizedPath === '/es/nest';
   // L.A.M.P. sales page + checkout (Nov 21, 2026)
   const isLampPage = normalizedPath === '/lamp' || normalizedPath === '/es/lamp';
@@ -346,6 +348,7 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
     isAffiliateProgramPage ||
     isLitPage ||
     isWinniePage ||
+    isFarbarPage ||
     isNestPage ||
     isLampPage ||
     isTwoQuestionGuidePage ||
@@ -799,6 +802,8 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
             language={normalizedPath === '/es/winnie' ? 'es' : 'en'}
             onNavigate={(path) => navigateTo(path)}
           />
+        ) : isFarbarPage ? (
+          <FarbarCalculatorPage onNavigate={(path) => navigateTo(path)} />
         ) : isNestPage ? (
           <NestPage
             key={normalizedPath}

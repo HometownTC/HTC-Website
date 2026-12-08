@@ -39,6 +39,7 @@ export const GET: APIRoute = async () => {
     { loc: 'https://hometowntc.com/reviews/', changefreq: 'monthly', priority: '0.75' },
     { loc: 'https://hometowntc.com/book/', changefreq: 'monthly', priority: '0.85' },
     { loc: 'https://hometowntc.com/agent-business-calculator/', changefreq: 'monthly', priority: '0.8' },
+    { loc: 'https://hometowntc.com/farbar-timeline-calculator/', changefreq: 'monthly', priority: '0.8' },
     { loc: 'https://hometowntc.com/tcworkshop/', changefreq: 'monthly', priority: '0.7' },
     { loc: 'https://hometowntc.com/tcworkshop/affiliates/', changefreq: 'monthly', priority: '0.7' },
     { loc: 'https://hometowntc.com/es/tcworkshop/afiliados/', changefreq: 'monthly', priority: '0.7' },

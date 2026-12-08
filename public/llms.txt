@@ -77,6 +77,7 @@ HTC operates on a 4-stage proprietary closing methodology for moving Contract-to
 - [General Transaction Coordination](https://hometowntc.com/transaction-coordination/)
 - [TC for Realtors](https://hometowntc.com/transaction-coordinator-for-realtors/)
 - [Agent Productivity Calculator](https://hometowntc.com/agent-business-calculator/)
+- [FAR/BAR Contract Timeline Calculator](https://hometowntc.com/farbar-timeline-calculator/): free Florida contract deadline calculator with PDF and calendar download
 - [Book a 15-Minute Fit Call](https://hometowntc.com/book/)
 - [Meet the Team & Michelle Martinez](https://hometowntc.com/about/)
 - [Frequently Asked Questions](https://hometowntc.com/faq/)

@@ -85,6 +85,10 @@ export const PAGE_META: Record<string, PageMeta> = {
     title: 'South Florida Transaction Coordinator | Hometown TC',
     description: 'Founded in South Florida, HTC delivers structured contract-to-close support across the tri-county region and statewide.',
   },
+  'farbar-timeline-calculator': {
+    title: 'Free FAR/BAR Contract Deadline Calculator for Florida Agents | Hometown TC',
+    description: 'Calculate every FAR/BAR AS IS and Standard contract deadline in seconds, with weekend and holiday rules built in. Download a PDF and calendar file.',
+  },
   'agent-business-calculator': {
     title: 'Agent Business Calculator | Hometown TC',
     description: 'Three quick calculators for Florida agents: see what your time, support and growth could be worth.',
