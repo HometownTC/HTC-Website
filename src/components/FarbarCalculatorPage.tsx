@@ -467,13 +467,14 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
               {box('sellerAttorney')}
             </div>
             <div className={q}>
-              <p className={qLabel}>Will anyone live in the home before or after closing?</p>
-              <div className={pills}>
-                <Pill active={a.occupancy === 'pre'} onClick={() => set('occupancy', 'pre')}>Yes, before closing</Pill>
-                <Pill active={a.occupancy === 'post'} onClick={() => set('occupancy', 'post')}>Yes, after closing</Pill>
-                <Pill active={a.occupancy === 'none'} onClick={() => set('occupancy', 'none')}>No</Pill>
-              </div>
-              {box('occupancy')}
+              <p className={qLabel}>Will the buyer occupy the property before closing?</p>
+              <div className={pills}><YesNo value={a.buyerPreOccupancy} onChange={(v) => set('buyerPreOccupancy', v)} /></div>
+              {box('preOccupancy')}
+            </div>
+            <div className={q}>
+              <p className={qLabel}>Will the seller stay at the property after closing?</p>
+              <div className={pills}><YesNo value={a.sellerPostOccupancy} onChange={(v) => set('sellerPostOccupancy', v)} /></div>
+              {box('postOccupancy')}
             </div>
             <div className={q}>
               <p className={qLabel}>Any other date in your contract? Add it here.</p>

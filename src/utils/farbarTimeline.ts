@@ -170,7 +170,8 @@ export interface Answers {
   riskAssessment: boolean;
   buyerAttorney: boolean;
   sellerAttorney: boolean;
-  occupancy: 'none' | 'pre' | 'post';
+  buyerPreOccupancy: boolean; // buyer occupies before closing
+  sellerPostOccupancy: boolean; // seller stays after closing
   custom: CustomTerm[];
 }
 
@@ -191,7 +192,8 @@ export const DEFAULT_ANSWERS: Answers = {
   riskAssessment: false,
   buyerAttorney: false,
   sellerAttorney: false,
-  occupancy: 'none',
+  buyerPreOccupancy: false,
+  sellerPostOccupancy: false,
   custom: [],
 };
 
@@ -242,8 +244,11 @@ export function activeSpecs(a: Answers): TermSpec[] {
   if (a.riderP && a.riskAssessment) s.push({ id: 'riskAssessment', label: 'Lead-based paint risk assessment (Rider P)', who: 'Buyer', anchor: 'effective', defaultDays: 10, group: 'riders' });
   if (a.buyerAttorney) s.push({ id: 'buyerAttorney', label: 'Buyer attorney review', who: 'Buyer', anchor: 'effective', defaultDays: 3, group: 'riders' });
   if (a.sellerAttorney) s.push({ id: 'sellerAttorney', label: 'Seller attorney review', who: 'Seller', anchor: 'effective', defaultDays: 3, group: 'riders' });
-  if (a.occupancy !== 'none') {
-    s.push({ id: 'occupancy', label: `${a.occupancy === 'pre' ? 'Pre-closing' : 'Post-closing'} occupancy agreement signed`, who: 'Buyer & Seller', anchor: 'closing', defaultDays: 10, group: 'riders' });
+  if (a.buyerPreOccupancy) {
+    s.push({ id: 'preOccupancy', label: 'Pre-closing occupancy agreement signed (buyer moves in early)', who: 'Buyer & Seller', anchor: 'closing', defaultDays: 10, group: 'riders' });
+  }
+  if (a.sellerPostOccupancy) {
+    s.push({ id: 'postOccupancy', label: 'Post-closing occupancy agreement signed (seller stays after closing)', who: 'Buyer & Seller', anchor: 'closing', defaultDays: 10, group: 'riders' });
   }
   a.custom.forEach((c) => s.push({ id: c.id, label: c.name.trim() || 'Additional term', anchor: 'effective', defaultDays: null, group: 'riders' }));
   return s;
