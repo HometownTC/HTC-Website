@@ -145,18 +145,33 @@ export function roll(raw: string): { date: string; rolledFrom?: string; rolledRe
 // ---------------------------------------------------------------------------
 // Interview answers -> milestone list
 // ---------------------------------------------------------------------------
+// HTC does not interpret the contract for the agent. Terms the parties negotiate (loan, inspection,
+// association, Riders F and H, additional deposit) start BLANK: the agent enters the days they agreed.
+// Only the form's own fixed or rider defaults are pre-filled (and can still be changed).
+export interface CustomTerm {
+  id: string;
+  name: string;
+}
+
 export interface Answers {
   contract: 'asis' | 'standard';
   address: string;
   effectiveDate: string; // YYYY-MM-DD
   closingDate: string; // YYYY-MM-DD
-  financing: 'cash' | 'financed';
   additionalDeposit: boolean;
-  appraisalContingency: boolean;
+  financing: 'cash' | 'financed';
+  inspection: 'agreed' | 'waived';
   association: 'none' | 'condo' | 'hoa';
-  associationApproval: boolean;
-  legal: 'condo' | 'lotblock';
+  tenants: boolean; // Paragraph 6(b)
   floodZone: boolean;
+  riderF: boolean;
+  riderH: boolean;
+  riderP: boolean;
+  riskAssessment: boolean;
+  buyerAttorney: boolean;
+  sellerAttorney: boolean;
+  occupancy: 'none' | 'pre' | 'post';
+  custom: CustomTerm[];
 }
 
 export const DEFAULT_ANSWERS: Answers = {
@@ -164,65 +179,93 @@ export const DEFAULT_ANSWERS: Answers = {
   address: '',
   effectiveDate: '',
   closingDate: '',
-  financing: 'financed',
   additionalDeposit: false,
-  appraisalContingency: false,
+  financing: 'financed',
+  inspection: 'agreed',
   association: 'none',
-  associationApproval: true,
-  legal: 'lotblock',
+  tenants: false,
   floodZone: false,
+  riderF: false,
+  riderH: false,
+  riderP: false,
+  riskAssessment: false,
+  buyerAttorney: false,
+  sellerAttorney: false,
+  occupancy: 'none',
+  custom: [],
 };
 
-/**
- * Default day counts. Each one can be changed by the agent to match the contract as written.
- * CONFIRM WITH MICHELLE before launch: every default marked (confirm) below.
- */
-export function buildRules(a: Answers): MilestoneRule[] {
-  const r: MilestoneRule[] = [];
-  r.push({ id: 'escrow', label: 'Initial escrow deposit due', who: 'Buyer', anchor: 'effective', days: 3, unit: 'calendar', note: 'If not made with the offer.' });
-  if (a.additionalDeposit) {
-    r.push({ id: 'escrow2', label: 'Additional escrow deposit due', who: 'Buyer', anchor: 'effective', days: 10, unit: 'calendar', note: 'Use the number of days written in your contract.' });
-  }
+export interface TermSpec {
+  id: string;
+  label: string;
+  who?: string;
+  anchor: Anchor;
+  defaultDays: number | null; // null = agreed term, agent must enter the days
+  key?: boolean;
+  note?: string;
+  group: 'deal' | 'defaults' | 'riders';
+}
+
+/** Every milestone that applies to this deal, in interview order. */
+export function activeSpecs(a: Answers): TermSpec[] {
+  const s: TermSpec[] = [];
+  const isCondo = a.association === 'condo';
+  s.push({ id: 'escrow', label: 'Initial escrow deposit due', who: 'Buyer', anchor: 'effective', defaultDays: 3, group: 'defaults', note: 'If not made with the offer.' });
+  if (a.additionalDeposit) s.push({ id: 'escrow2', label: 'Additional escrow deposit due', who: 'Buyer', anchor: 'effective', defaultDays: null, group: 'deal' });
   if (a.financing === 'financed') {
-    r.push({ id: 'loanapp', label: 'Loan application', who: 'Buyer', anchor: 'effective', days: 5, unit: 'calendar' });
+    s.push({ id: 'loanApp', label: 'Loan application', who: 'Buyer', anchor: 'effective', defaultDays: null, group: 'deal' });
+    s.push({ id: 'loanApproval', label: 'Loan approval', who: 'Buyer', anchor: 'effective', defaultDays: null, group: 'deal', key: true });
   }
-  r.push({ id: 'inspection', label: 'Inspection Period ends', who: 'Buyer', anchor: 'effective', days: 15, unit: 'calendar', key: true });
-  if (a.floodZone) {
-    r.push({ id: 'flood', label: 'Flood zone determination', who: 'Buyer', anchor: 'effective', days: 20, unit: 'calendar', key: true, note: 'Elevation certificate / flood zone review.' });
+  if (a.inspection === 'agreed') s.push({ id: 'inspection', label: 'Inspection Period ends', who: 'Buyer', anchor: 'effective', defaultDays: null, group: 'deal', key: true });
+  if (a.association === 'condo') {
+    s.push({ id: 'assocInit', label: 'Seller initiates and buyer applies for association approval', who: 'Seller & Buyer', anchor: 'effective', defaultDays: null, group: 'deal' });
   }
+  if (a.association === 'hoa') {
+    s.push({ id: 'assocInit', label: 'Seller initiates association approval', who: 'Seller', anchor: 'effective', defaultDays: null, group: 'deal' });
+  }
+  if (a.association !== 'none') {
+    s.push({ id: 'assocApproval', label: 'Buyer receives association approval', who: 'Buyer', anchor: 'closing', defaultDays: null, group: 'deal', key: true });
+  }
+  // Title & survey: condo units need only the prior title policy; lot and block needs the survey too.
+  s.push({ id: 'priorTitle', label: isCondo ? 'Prior title policy' : 'Prior title policy & existing survey', who: 'Seller', anchor: 'effective', defaultDays: 5, group: 'defaults' });
+  if (a.financing === 'financed' && !isCondo) {
+    s.push({ id: 'survey', label: 'Buyer orders / receives survey', who: 'Buyer', anchor: 'closing', defaultDays: 5, group: 'defaults' });
+  }
+  s.push({ id: 'titleCommitment', label: 'Title commitment delivered', who: 'Closing agent', anchor: 'closing', defaultDays: 15, group: 'defaults' });
+  if (a.floodZone) s.push({ id: 'flood', label: 'Flood zone determination', who: 'Buyer', anchor: 'effective', defaultDays: 20, group: 'defaults', key: true });
+  if (a.tenants) {
+    s.push({ id: 'lease', label: 'Copy of lease agreement(s) to buyer (6B)', who: 'Seller', anchor: 'effective', defaultDays: 5, group: 'defaults' });
+    s.push({ id: 'estoppel', label: 'Tenant estoppel or seller affidavit (6B)', who: 'Seller', anchor: 'closing', defaultDays: 10, group: 'defaults' });
+  }
+  if (a.riderF) s.push({ id: 'riderF', label: 'Appraisal contingency (Rider F)', who: 'Buyer', anchor: 'effective', defaultDays: null, group: 'riders', key: true });
+  if (a.riderH) s.push({ id: 'riderH', label: 'Homeowner\'s insurance contingency (Rider H)', who: 'Buyer', anchor: 'effective', defaultDays: null, group: 'riders', key: true });
+  if (a.riderP && a.riskAssessment) s.push({ id: 'riskAssessment', label: 'Lead-based paint risk assessment (Rider P)', who: 'Buyer', anchor: 'effective', defaultDays: 10, group: 'riders' });
+  if (a.buyerAttorney) s.push({ id: 'buyerAttorney', label: 'Buyer attorney review', who: 'Buyer', anchor: 'effective', defaultDays: 3, group: 'riders' });
+  if (a.sellerAttorney) s.push({ id: 'sellerAttorney', label: 'Seller attorney review', who: 'Seller', anchor: 'effective', defaultDays: 3, group: 'riders' });
+  if (a.occupancy !== 'none') {
+    s.push({ id: 'occupancy', label: `${a.occupancy === 'pre' ? 'Pre-closing' : 'Post-closing'} occupancy agreement signed`, who: 'Buyer & Seller', anchor: 'closing', defaultDays: 10, group: 'riders' });
+  }
+  a.custom.forEach((c) => s.push({ id: c.id, label: c.name.trim() || 'Additional term', anchor: 'effective', defaultDays: null, group: 'riders' }));
+  return s;
+}
 
-  // Association (Rider A = condominium, Rider B = homeowners' association)
-  if (a.association === 'condo' && a.associationApproval) {
-    r.push({ id: 'assocApp', label: 'Association application', who: 'Buyer', anchor: 'effective', days: 5, unit: 'calendar', note: 'Condo (Rider A): the buyer applies.' });
-    r.push({ id: 'assocApproval', label: 'Association approval', who: 'Buyer', anchor: 'closing', days: 5, unit: 'calendar', key: true });
-  }
-  if (a.association === 'hoa' && a.associationApproval) {
-    r.push({ id: 'assocInit', label: 'Seller initiates association approval', who: 'Seller', anchor: 'effective', days: 5, unit: 'calendar', note: 'HOA (Rider B): the seller starts the process. The buyer can apply any time.' });
-    r.push({ id: 'assocApproval', label: 'Buyer obtains association approval', who: 'Buyer', anchor: 'closing', days: 5, unit: 'calendar', key: true });
-  }
+export type TermValues = Record<string, { days?: string; anchor?: Anchor }>;
 
-  // Title & survey
-  r.push({
-    id: 'priorTitle',
-    label: a.legal === 'lotblock' ? 'Prior title policy & existing survey' : 'Prior title policy',
-    who: 'Seller',
-    anchor: 'effective',
-    days: 5,
-    unit: 'calendar',
-    note: a.legal === 'lotblock' ? 'Seller provides copies of the prior title policy and any existing survey.' : 'Seller provides a copy of the prior title policy.',
+/** Turns the specs plus the agent's entries into rules; lists the agreed terms still missing days. */
+export function resolveRules(specs: TermSpec[], values: TermValues): { rules: MilestoneRule[]; missing: TermSpec[] } {
+  const rules: MilestoneRule[] = [];
+  const missing: TermSpec[] = [];
+  specs.forEach((sp) => {
+    const v = values[sp.id] ?? {};
+    const raw = v.days ?? (sp.defaultDays === null ? '' : String(sp.defaultDays));
+    const days = raw.trim() === '' ? NaN : Number(raw);
+    if (!Number.isFinite(days) || days < 0) {
+      missing.push(sp);
+      return;
+    }
+    rules.push({ id: sp.id, label: sp.label, who: sp.who, anchor: v.anchor ?? sp.anchor, days: Math.round(days), unit: 'calendar', key: sp.key, note: sp.note });
   });
-  r.push({ id: 'titleCommitment', label: 'Title commitment delivered', who: 'Closing agent', anchor: 'closing', days: 15, unit: 'calendar' });
-
-  if (a.financing === 'financed') {
-    r.push({ id: 'loanApproval', label: 'Loan approval', who: 'Buyer', anchor: 'effective', days: 30, unit: 'calendar', key: true });
-    if (a.appraisalContingency) {
-      r.push({ id: 'appraisal', label: 'Appraisal contingency (Rider F)', who: 'Buyer', anchor: 'effective', days: 20, unit: 'calendar', key: true, note: 'Use the number of days written in Rider F.' });
-    }
-    if (a.legal === 'lotblock') {
-      r.push({ id: 'survey', label: 'Survey ordered & delivered', who: 'Buyer', anchor: 'closing', days: 5, unit: 'calendar', note: 'Lenders usually require a new survey on lot-and-block properties.' });
-    }
-  }
-  return r;
+  return { rules, missing };
 }
 
 export interface Timeline {
@@ -263,8 +306,9 @@ const NUDGES: Record<string, string> = {
   inspection: 'Inspection deadlines wait for no one. Have you thought about a transaction coordinator to keep watch for you? An extra pair of eyes never hurts.',
   loanApproval: 'Loan approval day. Have you thought about a transaction coordinator to chase the lender for you? An extra pair of eyes never hurts.',
   assocApproval: 'Association approvals love to run late. Have you thought about a transaction coordinator to follow up for you? An extra pair of eyes never hurts.',
+  riderH: 'Insurance contingency deadline today. Have you thought about a transaction coordinator to track this for you? An extra pair of eyes never hurts.',
   flood: 'Flood zone check today. Have you thought about a transaction coordinator to manage this for you? An extra pair of eyes never hurts.',
-  appraisal: 'Appraisal deadline today. Have you thought about a transaction coordinator to track this for you? An extra pair of eyes never hurts.',
+  riderF: 'Appraisal deadline today. Have you thought about a transaction coordinator to track this for you? An extra pair of eyes never hurts.',
   closing: 'Closing day! Next time, have you thought about a transaction coordinator to carry the file for you? An extra pair of eyes never hurts.',
 };
 const NUDGE_LINK = 'Hometown Transaction Coordinators: https://hometowntc.com/contract-to-close-services/';

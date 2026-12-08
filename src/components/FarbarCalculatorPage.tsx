@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { CalendarPlus, FileDown, AlertTriangle, ChevronDown, ChevronUp, ArrowRight, Info, Star } from 'lucide-react';
+import { CalendarPlus, FileDown, AlertTriangle, ArrowRight, Info, Star, Plus, X, FileSpreadsheet, PhoneCall } from 'lucide-react';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { trackHtcEvent } from '../utils/analytics';
 import { readToolkitUnlocked } from '../data/agentToolkit';
@@ -7,12 +7,14 @@ import { ToolkitUnlockForm } from './ToolkitUnlockForm';
 import {
   Answers,
   DEFAULT_ANSWERS,
-  DayUnit,
-  MilestoneRule,
+  Anchor,
+  TermSpec,
+  TermValues,
   Timeline,
+  activeSpecs,
   buildIcs,
-  buildRules,
   computeTimeline,
+  resolveRules,
   formatLong,
   formatShort,
 } from '../utils/farbarTimeline';
@@ -22,12 +24,14 @@ interface Props {
 }
 
 // Free FAR/BAR contract timeline calculator. The timeline shows on screen for everyone; the PDF and the
-// calendar file are behind the free sign-up (Hunter kind "farbar_calculator"; until Hunter adds that
-// branch, the server files these as Free Toolkit leads). Everything is calculated in the visitor's browser.
+// calendar file are behind the Free Toolkit sign-up (Hunter "Free Toolkit" lead). After sign-up we point
+// agents to their own copy of the FL FARBAR Timeline Calculator Google Sheet, or a Fit Call, so they don't
+// rely on the website for every file. Everything is calculated in the visitor's browser.
+// We never pre-fill negotiated terms: the agent types the days written in their contract.
 const SOURCE = 'FARBAR Timeline Calculator';
 const CANONICAL = 'https://hometowntc.com/farbar-timeline-calculator/';
 
-type Overrides = Record<string, { days: number; unit: DayUnit }>;
+const SHEET_COPY_URL = 'https://docs.google.com/spreadsheets/d/1Sx7jR2AsxT5YcC39wDtoROvVD_zgEoY4P0SBxotPgzM/copy';
 type PendingAction = 'pdf' | 'ics' | null;
 
 function rolledText(from: string, reason: string): string {
@@ -192,19 +196,68 @@ const Pill: React.FC<{ active: boolean; onClick: () => void; children: React.Rea
   </button>
 );
 
-const Question: React.FC<{ label: string; hint?: string; children: React.ReactNode }> = ({ label, hint, children }) => (
-  <div className="py-4 border-b border-[#EFEAE6] last:border-b-0">
-    <p className="text-sm font-bold text-[#3A2E29]">{label}</p>
-    {hint && <p className="text-xs text-slate-600 mt-0.5">{hint}</p>}
-    <div className="mt-2 flex flex-wrap gap-2">{children}</div>
-  </div>
+const YesNo: React.FC<{ value: boolean; onChange: (v: boolean) => void }> = ({ value, onChange }) => (
+  <>
+    <Pill active={value} onClick={() => onChange(true)}>Yes</Pill>
+    <Pill active={!value} onClick={() => onChange(false)}>No</Pill>
+  </>
 );
+
+const Step: React.FC<{ n: number; title: string; help: string; children: React.ReactNode }> = ({ n, title, help, children }) => (
+  <section className="rounded-2xl border border-[#D8D2D4] bg-white p-5 sm:p-6 shadow-sm">
+    <div className="flex items-start gap-3">
+      <span className="shrink-0 w-8 h-8 rounded-full bg-[#FE7311] text-[#1A1412] font-black flex items-center justify-center" aria-hidden="true">{n}</span>
+      <div>
+        <h2 className="text-lg font-bold text-[#3A2E29] font-serif">Step {n}: {title}</h2>
+        <p className="text-sm text-slate-600 mt-0.5">{help}</p>
+      </div>
+    </div>
+    <div className="mt-2">{children}</div>
+  </section>
+);
+
+/** One "how many days?" box. Agreed terms start empty and are flagged until filled. */
+const DaysBox: React.FC<{ spec: TermSpec; value: { days?: string; anchor?: Anchor }; onChange: (v: { days?: string; anchor?: Anchor }) => void }> = ({ spec, value, onChange }) => {
+  const days = value.days ?? (spec.defaultDays === null ? '' : String(spec.defaultDays));
+  const anchor = value.anchor ?? spec.anchor;
+  const empty = days.trim() === '';
+  return (
+    <div className={`mt-3 rounded-xl border p-3 ${empty ? 'border-[#FE7311] bg-[#FFF4EC]' : 'border-[#D8D2D4] bg-[#FAF8F5]'}`}>
+      <p className="text-sm font-bold text-[#3A2E29]">{spec.label}</p>
+      <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+        <span className="text-slate-700">{spec.defaultDays === null ? 'How many days did they agree to?' : 'Days:'}</span>
+        <input
+          type="number"
+          inputMode="numeric"
+          min={0}
+          max={365}
+          placeholder="Days"
+          aria-label={`${spec.label}: number of days`}
+          value={days}
+          onChange={(e) => onChange({ ...value, days: e.target.value })}
+          className="w-20 rounded-md border border-[#D8D2D4] bg-white px-2 py-1.5 text-sm font-bold"
+        />
+        <select
+          aria-label={`${spec.label}: counted from`}
+          value={anchor}
+          onChange={(e) => onChange({ ...value, anchor: e.target.value as Anchor })}
+          className="rounded-md border border-[#D8D2D4] bg-white px-2 py-1.5 text-sm"
+        >
+          <option value="effective">days after the Effective Date</option>
+          <option value="closing">days before Closing</option>
+        </select>
+      </div>
+      {empty && <p className="mt-1 text-xs font-semibold text-[#B45309]">Type the number of days from your contract.</p>}
+      {!empty && spec.defaultDays !== null && <p className="mt-1 text-xs text-slate-500">This is the standard number. Change it only if your contract says something different.</p>}
+    </div>
+  );
+};
 
 export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
   usePageSeo({
     title: 'Free FAR/BAR Contract Deadline Calculator for Florida Agents | Hometown TC',
     description:
-      'Calculate every FAR/BAR AS IS and Standard contract deadline in seconds: escrow, inspection, loan approval, association approval and more, with weekend and holiday rules built in. Download a PDF and calendar file.',
+      'Calculate every FAR/BAR AS IS and Standard contract deadline in seconds: escrow, inspection, loan approval, association approval, riders and more, with weekend and holiday rules built in. Download a PDF and calendar file.',
     canonicalUrl: CANONICAL,
     breadcrumbs: [
       { name: 'Home', url: 'https://hometowntc.com/' },
@@ -214,25 +267,35 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
   });
 
   const [a, setA] = useState<Answers>(DEFAULT_ANSWERS);
-  const [overrides, setOverrides] = useState<Overrides>({});
-  const [showAdjust, setShowAdjust] = useState(false);
+  const [values, setValues] = useState<TermValues>({});
   const [unlocked, setUnlocked] = useState<boolean>(() => readToolkitUnlocked());
   const [pending, setPending] = useState<PendingAction>(null);
+  const [justUnlocked, setJustUnlocked] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [customName, setCustomName] = useState('');
 
   const set = <K extends keyof Answers>(k: K, v: Answers[K]) => setA((prev) => ({ ...prev, [k]: v }));
 
-  const rules: MilestoneRule[] = useMemo(
-    () => buildRules(a).map((r) => (overrides[r.id] ? { ...r, ...overrides[r.id] } : r)),
-    [a, overrides]
-  );
+  const specs = useMemo(() => activeSpecs(a), [a]);
+  const byId = useMemo(() => Object.fromEntries(specs.map((sp) => [sp.id, sp])), [specs]);
+  const { rules, missing } = useMemo(() => resolveRules(specs, values), [specs, values]);
 
   const datesReady = !!a.effectiveDate && !!a.closingDate && a.closingDate > a.effectiveDate;
   const timeline = useMemo(() => (datesReady ? computeTimeline(a, rules) : null), [a, rules, datesReady]);
 
+  const box = (id: string) =>
+    byId[id] ? <DaysBox key={id} spec={byId[id]} value={values[id] ?? {}} onChange={(v) => setValues((prev) => ({ ...prev, [id]: v }))} /> : null;
+
   const go = (path: string) => (e: React.MouseEvent) => {
     e.preventDefault();
     onNavigate(path);
+  };
+
+  const addCustom = () => {
+    const name = customName.trim();
+    if (!name) return;
+    set('custom', [...a.custom, { id: `custom-${Date.now()}`, name }]);
+    setCustomName('');
   };
 
   const run = async (action: Exclude<PendingAction, null>) => {
@@ -251,6 +314,10 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
   };
 
   const request = (action: Exclude<PendingAction, null>) => {
+    if (missing.length > 0) {
+      document.getElementById('farbar-missing')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      return;
+    }
     if (unlocked) {
       void run(action);
     } else {
@@ -261,6 +328,7 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
 
   const onUnlocked = () => {
     setUnlocked(true);
+    setJustUnlocked(true);
     const action = pending;
     setPending(null);
     if (action) void run(action);
@@ -268,6 +336,9 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
 
   const dateInput =
     'w-full rounded-lg border border-[#D8D2D4] bg-white px-4 py-2.5 text-sm text-[#1A1412] focus:outline-none focus:ring-2 focus:ring-[#0D9BA3]';
+  const q = 'pt-4 mt-4 border-t border-[#EFEAE6]';
+  const qLabel = 'text-sm font-bold text-[#3A2E29]';
+  const pills = 'mt-2 flex flex-wrap gap-2';
 
   return (
     <div className="bg-white">
@@ -283,119 +354,157 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
           <p className="text-xs font-extrabold uppercase tracking-widest text-[#0D9BA3]">Free agent tool · Florida contracts</p>
           <h1 className="mt-2 text-3xl sm:text-4xl font-extrabold text-[#3A2E29] font-serif tracking-tight">FAR/BAR Contract Timeline Calculator</h1>
           <p className="mt-4 max-w-3xl text-base sm:text-lg text-slate-700 leading-relaxed">
-            Answer a few questions about your deal and get every contract deadline in seconds. Weekend and federal holiday rules are built in.
-            Download your timeline as a PDF and add every date to your calendar.
+            Have your signed contract next to you. Answer the questions in Steps 1 to 4 and type the days from your contract.
+            Your dates show up on the right as you go.
           </p>
         </div>
       </header>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] gap-8 items-start">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-8 items-start">
         {/* ---------------- Interview ---------------- */}
-        <section aria-labelledby="deal-title" className="rounded-2xl border border-[#D8D2D4] bg-white p-6 sm:p-7 shadow-sm">
-          <h2 id="deal-title" className="text-xl font-bold text-[#3A2E29] font-serif">Your deal</h2>
+        <div className="space-y-5">
+          <Step n={1} title="Start with your dates" help="Pick your contract and type the two dates from page 1.">
+            <p className={`${qLabel} mt-3`}>Which contract did you use?</p>
+            <div className={pills}>
+              <Pill active={a.contract === 'asis'} onClick={() => set('contract', 'asis')}>FR/BAR AS IS</Pill>
+              <Pill active={a.contract === 'standard'} onClick={() => set('contract', 'standard')}>FR/BAR Standard</Pill>
+            </div>
+            <div className={`${q} grid grid-cols-1 sm:grid-cols-2 gap-4`}>
+              <label className={`block ${qLabel} sm:col-span-2`}>
+                Property address <span className="font-normal text-slate-500">(optional, prints on your PDF)</span>
+                <input value={a.address} onChange={(e) => set('address', e.target.value)} placeholder="123 Ocean Drive, Miami Beach, FL" className={`${dateInput} mt-1`} />
+              </label>
+              <label className={`block ${qLabel}`}>
+                Effective Date
+                <input type="date" value={a.effectiveDate} onChange={(e) => set('effectiveDate', e.target.value)} className={`${dateInput} mt-1`} />
+              </label>
+              <label className={`block ${qLabel}`}>
+                Closing Date
+                <input type="date" value={a.closingDate} min={a.effectiveDate || undefined} onChange={(e) => set('closingDate', e.target.value)} className={`${dateInput} mt-1`} />
+              </label>
+            </div>
+          </Step>
 
-          <Question label="Which contract?">
-            <Pill active={a.contract === 'asis'} onClick={() => set('contract', 'asis')}>FR/BAR AS IS</Pill>
-            <Pill active={a.contract === 'standard'} onClick={() => set('contract', 'standard')}>FR/BAR Standard</Pill>
-          </Question>
-
-          <div className="py-4 border-b border-[#EFEAE6] grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <label className="block text-sm font-bold text-[#3A2E29] sm:col-span-2">
-              Property address <span className="font-normal text-slate-500">(optional, shows on your PDF)</span>
-              <input value={a.address} onChange={(e) => set('address', e.target.value)} placeholder="123 Ocean Drive, Miami Beach, FL" className={`${dateInput} mt-1`} />
-            </label>
-            <label className="block text-sm font-bold text-[#3A2E29]">
-              Effective Date
-              <input type="date" value={a.effectiveDate} onChange={(e) => set('effectiveDate', e.target.value)} className={`${dateInput} mt-1`} />
-            </label>
-            <label className="block text-sm font-bold text-[#3A2E29]">
-              Closing Date
-              <input type="date" value={a.closingDate} min={a.effectiveDate || undefined} onChange={(e) => set('closingDate', e.target.value)} className={`${dateInput} mt-1`} />
-            </label>
-          </div>
-
-          <Question label="How is the buyer paying?">
-            <Pill active={a.financing === 'financed'} onClick={() => set('financing', 'financed')}>Financing</Pill>
-            <Pill active={a.financing === 'cash'} onClick={() => set('financing', 'cash')}>Cash</Pill>
-          </Question>
-          {a.financing === 'financed' && (
-            <Question label="Is there an appraisal contingency (Rider F)?">
-              <Pill active={a.appraisalContingency} onClick={() => set('appraisalContingency', true)}>Yes</Pill>
-              <Pill active={!a.appraisalContingency} onClick={() => set('appraisalContingency', false)}>No</Pill>
-            </Question>
-          )}
-
-          <Question label="Is there an additional escrow deposit?">
-            <Pill active={a.additionalDeposit} onClick={() => set('additionalDeposit', true)}>Yes</Pill>
-            <Pill active={!a.additionalDeposit} onClick={() => set('additionalDeposit', false)}>No</Pill>
-          </Question>
-
-          <Question label="Is there an association?">
-            <Pill active={a.association !== 'none'} onClick={() => setA((p) => ({ ...p, association: p.association === 'none' ? 'condo' : p.association, legal: p.association === 'none' ? 'condo' : p.legal }))}>Yes</Pill>
-            <Pill active={a.association === 'none'} onClick={() => set('association', 'none')}>No</Pill>
-          </Question>
-          {a.association !== 'none' && (
-            <>
-              <Question label="Condo or HOA?" hint={a.association === 'hoa' ? 'HOA (Rider B): the seller initiates the approval process. The buyer can apply at any time, but the buyer must obtain the approval.' : 'Condo (Rider A): the buyer applies and must obtain the approval.'}>
-                <Pill active={a.association === 'condo'} onClick={() => setA((p) => ({ ...p, association: 'condo', legal: 'condo' }))}>Condo</Pill>
-                <Pill active={a.association === 'hoa'} onClick={() => setA((p) => ({ ...p, association: 'hoa', legal: 'lotblock' }))}>HOA</Pill>
-              </Question>
-              <Question label="Does the association have to approve the buyer?">
-                <Pill active={a.associationApproval} onClick={() => set('associationApproval', true)}>Yes</Pill>
-                <Pill active={!a.associationApproval} onClick={() => set('associationApproval', false)}>No</Pill>
-              </Question>
-            </>
-          )}
-
-          <Question label="How is the property legally described?" hint="Lot and block properties need the prior title policy and the seller's survey. Condo units need only the prior title policy.">
-            <Pill active={a.legal === 'condo'} onClick={() => set('legal', 'condo')}>Condo unit</Pill>
-            <Pill active={a.legal === 'lotblock'} onClick={() => set('legal', 'lotblock')}>Lot &amp; block</Pill>
-          </Question>
-
-          <Question label="Is the property in a flood zone?">
-            <Pill active={a.floodZone} onClick={() => set('floodZone', true)}>Yes</Pill>
-            <Pill active={!a.floodZone} onClick={() => set('floodZone', false)}>No</Pill>
-          </Question>
-
-          <div className="pt-4">
-            <button type="button" onClick={() => setShowAdjust((s) => !s)} aria-expanded={showAdjust} className="inline-flex items-center gap-2 text-sm font-bold text-[#075960] cursor-pointer">
-              {showAdjust ? <ChevronUp className="w-4 h-4" aria-hidden="true" /> : <ChevronDown className="w-4 h-4" aria-hidden="true" />}
-              Adjust the days to match your contract
-            </button>
-            {showAdjust && (
-              <div className="mt-3 space-y-2">
-                <p className="text-xs text-slate-600">Defaults are the contract's standard periods. Change any number to match what's written in your contract.</p>
-                {rules.map((r) => (
-                  <div key={r.id} className="flex flex-wrap items-center gap-2 text-sm">
-                    <span className="flex-1 min-w-[10rem] text-[#3A2E29]">{r.label}</span>
-                    <input
-                      type="number"
-                      min={0}
-                      max={365}
-                      aria-label={`${r.label} days`}
-                      value={r.days}
-                      onChange={(e) => setOverrides((o) => ({ ...o, [r.id]: { days: Math.max(0, Math.min(365, Number(e.target.value) || 0)), unit: r.unit } }))}
-                      className="w-16 rounded-md border border-[#D8D2D4] px-2 py-1 text-sm"
-                    />
-                    <select
-                      aria-label={`${r.label} day type`}
-                      value={r.unit}
-                      onChange={(e) => setOverrides((o) => ({ ...o, [r.id]: { days: r.days, unit: e.target.value as DayUnit } }))}
-                      className="rounded-md border border-[#D8D2D4] px-2 py-1 text-sm"
-                    >
-                      <option value="calendar">calendar days</option>
-                      <option value="business">business days</option>
-                    </select>
-                    <span className="text-xs text-slate-500 w-36">{r.anchor === 'effective' ? 'after Effective Date' : 'before Closing'}</span>
-                  </div>
-                ))}
-                {Object.keys(overrides).length > 0 && (
-                  <button type="button" onClick={() => setOverrides({})} className="text-xs font-bold text-slate-600 underline cursor-pointer">Reset to defaults</button>
-                )}
+          <Step n={2} title="Tell us about your contract to fill in the dates" help="Answer each question. When a box asks for days, type the number written in your contract.">
+            <div className="mt-3">
+              <p className={qLabel}>Is the buyer paying cash or getting a loan? (Paragraph 8)</p>
+              <div className={pills}>
+                <Pill active={a.financing === 'cash'} onClick={() => set('financing', 'cash')}>Cash</Pill>
+                <Pill active={a.financing === 'financed'} onClick={() => set('financing', 'financed')}>Loan (financing)</Pill>
               </div>
-            )}
-          </div>
-        </section>
+              {a.financing === 'cash' && <p className="mt-2 text-xs text-slate-500">Cash deal: no loan dates to add.</p>}
+              {box('loanApp')}
+              {box('loanApproval')}
+            </div>
+
+            <div className={q}>
+              <p className={qLabel}>Does the buyer have an inspection period?</p>
+              <div className={pills}>
+                <Pill active={a.inspection === 'agreed'} onClick={() => set('inspection', 'agreed')}>Yes</Pill>
+                <Pill active={a.inspection === 'waived'} onClick={() => set('inspection', 'waived')}>No, it was waived</Pill>
+              </div>
+              {box('inspection')}
+            </div>
+
+            <div className={q}>
+              <p className={qLabel}>Is there an additional escrow deposit?</p>
+              <div className={pills}><YesNo value={a.additionalDeposit} onChange={(v) => set('additionalDeposit', v)} /></div>
+              {box('escrow2')}
+            </div>
+
+            <div className={q}>
+              <p className={qLabel}>Is the property a condo, in an HOA, or neither?</p>
+              <div className={pills}>
+                <Pill active={a.association === 'condo'} onClick={() => set('association', 'condo')}>Condo</Pill>
+                <Pill active={a.association === 'hoa'} onClick={() => set('association', 'hoa')}>HOA</Pill>
+                <Pill active={a.association === 'none'} onClick={() => set('association', 'none')}>Neither</Pill>
+              </div>
+              {box('assocInit')}
+              {box('assocApproval')}
+            </div>
+
+            <div className={q}>
+              <p className={qLabel}>Does the property sell with tenants? (Paragraph 6(b))</p>
+              <div className={pills}><YesNo value={a.tenants} onChange={(v) => set('tenants', v)} /></div>
+              {a.tenants && <p className="mt-2 text-xs text-slate-500">We added the lease copy and the tenant estoppel or seller affidavit. Check their days in Step 4.</p>}
+            </div>
+
+            <div className={q}>
+              <p className={qLabel}>Is the property in a flood zone?</p>
+              <div className={pills}><YesNo value={a.floodZone} onChange={(v) => set('floodZone', v)} /></div>
+            </div>
+          </Step>
+
+          <Step n={3} title="Add any riders or extra terms" help="Tap Yes for each one that is in your contract. Skip the ones that aren't.">
+            <div className="mt-3">
+              <p className={qLabel}>Appraisal contingency (Rider F)?</p>
+              <div className={pills}><YesNo value={a.riderF} onChange={(v) => set('riderF', v)} /></div>
+              {box('riderF')}
+            </div>
+            <div className={q}>
+              <p className={qLabel}>Homeowner's insurance contingency (Rider H)?</p>
+              <div className={pills}><YesNo value={a.riderH} onChange={(v) => set('riderH', v)} /></div>
+              {box('riderH')}
+            </div>
+            <div className={q}>
+              <p className={qLabel}>Lead-based paint (Rider P)?</p>
+              <div className={pills}><YesNo value={a.riderP} onChange={(v) => setA((p) => ({ ...p, riderP: v, riskAssessment: v ? p.riskAssessment : false }))} /></div>
+              {a.riderP && (
+                <>
+                  <p className={`${qLabel} mt-3`}>Did the buyer agree to a risk assessment?</p>
+                  <div className={pills}><YesNo value={a.riskAssessment} onChange={(v) => set('riskAssessment', v)} /></div>
+                  {box('riskAssessment')}
+                </>
+              )}
+            </div>
+            <div className={q}>
+              <p className={qLabel}>Is attorney review required? Tap all that apply.</p>
+              <div className={pills}>
+                <Pill active={a.buyerAttorney} onClick={() => set('buyerAttorney', !a.buyerAttorney)}>Buyer's attorney</Pill>
+                <Pill active={a.sellerAttorney} onClick={() => set('sellerAttorney', !a.sellerAttorney)}>Seller's attorney</Pill>
+              </div>
+              {box('buyerAttorney')}
+              {box('sellerAttorney')}
+            </div>
+            <div className={q}>
+              <p className={qLabel}>Will anyone live in the home before or after closing?</p>
+              <div className={pills}>
+                <Pill active={a.occupancy === 'pre'} onClick={() => set('occupancy', 'pre')}>Yes, before closing</Pill>
+                <Pill active={a.occupancy === 'post'} onClick={() => set('occupancy', 'post')}>Yes, after closing</Pill>
+                <Pill active={a.occupancy === 'none'} onClick={() => set('occupancy', 'none')}>No</Pill>
+              </div>
+              {box('occupancy')}
+            </div>
+            <div className={q}>
+              <p className={qLabel}>Any other date in your contract? Add it here.</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <input
+                  value={customName}
+                  onChange={(e) => setCustomName(e.target.value)}
+                  onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom(); } }}
+                  placeholder="Example: Furniture inventory"
+                  aria-label="Name of the extra term"
+                  className={`${dateInput} flex-1 min-w-[12rem]`}
+                />
+                <button type="button" onClick={addCustom} className="inline-flex items-center gap-1 rounded-lg bg-[#075960] text-white px-4 py-2 text-sm font-bold cursor-pointer">
+                  <Plus className="w-4 h-4" aria-hidden="true" /> Add
+                </button>
+              </div>
+              {a.custom.map((c) => (
+                <div key={c.id} className="relative">
+                  {box(c.id)}
+                  <button type="button" onClick={() => set('custom', a.custom.filter((x) => x.id !== c.id))} aria-label={`Remove ${c.name}`} className="absolute top-2 right-2 text-slate-500 hover:text-[#B42318] cursor-pointer">
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          </Step>
+
+          <Step n={4} title="Check the standard dates" help="These come from the contract form. We filled in the standard days. Change a number only if your contract says something different.">
+            {specs.filter((sp) => sp.group === 'defaults').map((sp) => box(sp.id))}
+          </Step>
+        </div>
 
         {/* ---------------- Timeline ---------------- */}
         <section aria-labelledby="timeline-title" aria-live="polite" className="rounded-2xl bg-[#1A1412] text-white p-6 sm:p-7 shadow-lg lg:sticky lg:top-24">
@@ -409,6 +518,12 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
               <p className="mt-1 text-xs text-white/60">
                 {a.contract === 'asis' ? 'FR/BAR AS IS' : 'FR/BAR Standard'} · Effective {formatShort(timeline.effectiveDate)} · All deadlines end at 11:59 p.m.
               </p>
+              {missing.length > 0 && (
+                <div id="farbar-missing" className="mt-4 rounded-lg bg-[#FE7311]/15 border border-[#FE7311]/40 px-3 py-2 text-xs text-[#FFD9BD]">
+                  <p className="font-bold flex items-center gap-2"><AlertTriangle className="w-4 h-4" aria-hidden="true" /> Type the days for {missing.length === 1 ? 'this date' : `these ${missing.length} dates`} to finish your timeline:</p>
+                  <ul className="mt-1 list-disc pl-6">{missing.map((m) => <li key={m.id}>{m.label}</li>)}</ul>
+                </div>
+              )}
               {timeline.warnings.length > 0 && (
                 <ul className="mt-4 space-y-2">
                   {timeline.warnings.map((w) => (
@@ -452,6 +567,7 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
                   <CalendarPlus className="w-4 h-4" aria-hidden="true" /> Add to my calendar
                 </button>
               </div>
+              {missing.length > 0 && <p className="mt-2 text-xs font-semibold text-[#FFD9BD]">Fill in the missing days first, then download.</p>}
               <p className="mt-2 text-[11px] text-white/50">The calendar file works with Google, Apple and Outlook calendars and reminds you 2 days before each deadline.</p>
 
               <p className="mt-6 pt-4 border-t border-white/10 text-[11px] italic text-white/45">
@@ -468,13 +584,33 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
         <section id="farbar-unlock" className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
           <ToolkitUnlockForm
             source={SOURCE}
-            kind="farbar_calculator"
-            emailTag="FARBAR Calculator"
+            emailTag="Free Toolkit - FARBAR Calculator"
             title={pending === 'pdf' ? 'Get your timeline PDF' : 'Get your calendar file'}
             buttonLabel={pending === 'pdf' ? 'Download my PDF' : 'Get my calendar file'}
             itemName="your timeline PDF and calendar file"
             onUnlocked={onUnlocked}
           />
+        </section>
+      )}
+
+      {/* ---------------- After sign-up: use the free Google Sheet, or let HTC track it ---------------- */}
+      {unlocked && justUnlocked && (
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-10">
+          <div className="rounded-2xl border-2 border-[#075960] bg-[#F1F8F8] p-6">
+            <h2 className="text-xl font-bold text-[#3A2E29] font-serif">You're in! Your Free Agent Toolkit is on its way to your email.</h2>
+            <p className="mt-1 text-sm text-slate-700">For your next contracts, use your own free copy of our FAR/BAR Timeline Calculator in Google Sheets. Or let us do it for you.</p>
+            <div className="mt-4 flex flex-col sm:flex-row gap-3">
+              <a href={SHEET_COPY_URL} target="_blank" rel="noopener noreferrer" onClick={() => trackHtcEvent('guide_download', { source: SOURCE, label: 'Sheet copy' })}
+                className="inline-flex items-center justify-center gap-2 bg-[#075960] hover:bg-[#05464c] text-white px-5 py-3 rounded-xl font-black text-sm uppercase tracking-wider">
+                <FileSpreadsheet className="w-4 h-4" aria-hidden="true" /> Make my free copy (Google Sheets)
+              </a>
+              <a href="/book/" onClick={go('/book/')}
+                className="inline-flex items-center justify-center gap-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-5 py-3 rounded-xl font-black text-sm uppercase tracking-wider">
+                <PhoneCall className="w-4 h-4" aria-hidden="true" /> Book a 15-minute Fit Call
+              </a>
+            </div>
+            <p className="mt-2 text-xs text-slate-600">The Google Sheet is free and needs a Google account. On a Fit Call, we'll show you how we track, monitor and report every date from contract to close.</p>
+          </div>
         </section>
       )}
 
