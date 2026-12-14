@@ -34,10 +34,13 @@ const CANONICAL = 'https://hometowntc.com/farbar-timeline-calculator/';
 const SHEET_COPY_URL = 'https://docs.google.com/spreadsheets/d/1Sx7jR2AsxT5YcC39wDtoROvVD_zgEoY4P0SBxotPgzM/copy';
 type PendingAction = 'pdf' | 'ics' | null;
 
-function rolledText(from: string, reason: string): string {
+function rolledText(from: string, reason: string, direction: string = 'next'): string {
   const why = reason === 'Saturday' || reason === 'Sunday' ? 'a weekend' : reason;
-  return `Moved from ${formatShort(from)} (${why}) to the next business day.`;
+  return `Moved from ${formatShort(from)} (${why}) to the ${direction === 'previous' ? 'previous' : 'next'} business day.`;
 }
+
+const COUNTING_RULE =
+  'Calendar days start the day after the Effective Date, or the day before Closing when counting back. A deadline counted forward that falls on a Saturday, Sunday or national legal holiday moves to 11:59 p.m. of the next business day. On Rev. 12/26 forms (released December 7, 2026), a deadline counted back from Closing that falls on one of those days moves to the previous business day (Standard 18(F)). On earlier forms, it moves to the next business day.';
 
 function slug(s: string): string {
   return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'contract';
@@ -115,7 +118,7 @@ async function buildPdf(a: Answers, t: Timeline) {
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(10);
   const facts = [
-    `Contract: ${a.contract === 'asis' ? 'FR/BAR AS IS' : 'FR/BAR Standard'}`,
+    `Contract: ${a.contract === 'asis' ? 'FR/BAR AS IS' : 'FR/BAR Standard'} (${a.revision === 'rev1226' ? 'Rev. 12/26' : 'earlier revision'})`,
     `Effective Date: ${formatLong(t.effectiveDate)}`,
     `Closing Date: ${formatLong(t.closing.date)}`,
   ];
@@ -123,8 +126,8 @@ async function buildPdf(a: Answers, t: Timeline) {
   y += 24;
 
   const rows = [
-    ...t.milestones.map((m) => ({ date: m.date, label: m.label, who: m.who ?? '', note: [m.rolledFrom ? rolledText(m.rolledFrom, m.rolledReason ?? '') : '', m.note ?? ''].filter(Boolean).join(' '), key: !!m.key })),
-    { date: t.closing.date, label: 'Closing', who: 'All parties', note: t.closing.rolledFrom ? rolledText(t.closing.rolledFrom, t.closing.rolledReason ?? '') : '', key: true },
+    ...t.milestones.map((m) => ({ date: m.date, label: m.label, who: m.who ?? '', note: [m.rolledFrom ? rolledText(m.rolledFrom, m.rolledReason ?? '', m.rolledDirection) : '', m.note ?? ''].filter(Boolean).join(' '), key: !!m.key })),
+    { date: t.closing.date, label: 'Closing', who: 'All parties', note: t.closing.rolledFrom ? rolledText(t.closing.rolledFrom, t.closing.rolledReason ?? '', t.closing.rolledDirection) : '', key: true },
   ];
 
   doc.setFillColor(250, 248, 245);
@@ -173,7 +176,7 @@ async function buildPdf(a: Answers, t: Timeline) {
   doc.setFontSize(7.5);
   doc.setTextColor(110, 110, 110);
   const disclaimer =
-    'Calendar days are counted from the day after the Effective Date. Deadlines that fall on a Saturday, Sunday or national legal holiday move to 11:59 p.m. of the next business day (Paragraph 18(F)). This timeline is an administrative estimate based only on the information entered. Always confirm every date against the fully executed contract, riders and addenda. Hometown Transaction Coordinators is not a law firm and does not give legal advice.';
+    COUNTING_RULE + ' This timeline is an administrative estimate based only on the information entered. Always confirm every date against the fully executed contract, riders and addenda. Hometown Transaction Coordinators is not a law firm and does not give legal advice.';
   doc.text(doc.splitTextToSize(disclaimer, W - 2 * M), M, fy);
   doc.setFont('helvetica', 'italic');
   doc.setFontSize(8.5);
@@ -369,6 +372,16 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
               <Pill active={a.contract === 'asis'} onClick={() => set('contract', 'asis')}>FR/BAR AS IS</Pill>
               <Pill active={a.contract === 'standard'} onClick={() => set('contract', 'standard')}>FR/BAR Standard</Pill>
             </div>
+            <p className={`${qLabel} ${q}`}>What does the footer say? <span className="font-normal text-slate-500">(bottom of every page)</span></p>
+            <div className={pills}>
+              <Pill active={a.revision === 'rev1226'} onClick={() => set('revision', 'rev1226')}>Rev. 12/26 (ASIS-8 or FloridaBar-8)</Pill>
+              <Pill active={a.revision === 'earlier'} onClick={() => set('revision', 'earlier')}>An earlier revision</Pill>
+            </div>
+            <p className="mt-2 text-xs text-slate-500">
+              {a.revision === 'rev1226'
+                ? 'New form: a deadline counted back from Closing that lands on a weekend or holiday moves earlier, to the previous business day.'
+                : 'Earlier form: every deadline that lands on a weekend or holiday moves to the next business day.'}
+            </p>
             <div className={`${q} grid grid-cols-1 sm:grid-cols-2 gap-4`}>
               <label className={`block ${qLabel} sm:col-span-2`}>
                 Property address <span className="font-normal text-slate-500">(optional, prints on your PDF)</span>
@@ -548,7 +561,7 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
                       {m.who ? `${m.who} · ` : ''}
                       {`${m.days} ${m.unit === 'business' ? 'business ' : ''}${m.days === 1 ? 'day' : 'days'} ${m.anchor === 'effective' ? 'after Effective Date' : 'before Closing'}`}
                     </p>
-                    {m.rolledFrom && <p className="text-xs text-[#FFD9BD] mt-0.5">{rolledText(m.rolledFrom, m.rolledReason ?? '')}</p>}
+                    {m.rolledFrom && <p className="text-xs text-[#FFD9BD] mt-0.5">{rolledText(m.rolledFrom, m.rolledReason ?? '', m.rolledDirection)}</p>}
                     {m.note && <p className="text-xs text-white/55 mt-0.5">{m.note}</p>}
                   </li>
                 ))}
@@ -556,7 +569,7 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
                   <span className="absolute -left-[8px] top-1 w-3.5 h-3.5 rounded-full bg-[#FE7311] ring-4 ring-[#FE7311]/25" aria-hidden="true" />
                   <p className="text-xs font-extrabold uppercase tracking-wider text-[#FE7311]">{formatLong(timeline.closing.date)}</p>
                   <p className="font-bold text-white text-lg">Closing</p>
-                  {timeline.closing.rolledFrom && <p className="text-xs text-[#FFD9BD]">{rolledText(timeline.closing.rolledFrom, timeline.closing.rolledReason ?? '')}</p>}
+                  {timeline.closing.rolledFrom && <p className="text-xs text-[#FFD9BD]">{rolledText(timeline.closing.rolledFrom, timeline.closing.rolledReason ?? '', timeline.closing.rolledDirection)}</p>}
                 </li>
               </ol>
 
@@ -639,8 +652,7 @@ export const FarbarCalculatorPage: React.FC<Props> = ({ onNavigate }) => {
         <p className="flex items-start gap-2 text-xs text-slate-500 leading-relaxed">
           <Info className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
           <span>
-            How the dates are counted: calendar days start the day after the Effective Date. A deadline that falls on a Saturday, Sunday or national legal
-            holiday moves to 11:59 p.m. of the next business day (Paragraph 18(F)). This timeline is an administrative estimate based only on what you
+            How the dates are counted: {COUNTING_RULE} This timeline is an administrative estimate based only on what you
             entered. Always confirm every date against the fully executed contract, riders and addenda. Hometown Transaction Coordinators is not a law
             firm and does not give legal advice. Nothing you enter here is saved or sent anywhere, except your contact details if you request the downloads.
           </span>

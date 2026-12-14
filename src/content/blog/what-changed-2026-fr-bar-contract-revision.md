@@ -5,7 +5,7 @@ description: "The February 2026 FR/Bar and AS IS contract update changed one par
 author: "The Hometown Brief Desk"
 reviewer: "Michelle Martinez"
 publishDate: "2026-10-26"
-modifiedDate: "2026-10-26"
+modifiedDate: "2026-12-17"
 category: "Florida Contracts & Defensible Files"
 tags:
   - "far-bar-forms"
@@ -37,6 +37,8 @@ heroImage: "/images/blog/headers/what-changed-2026-fr-bar-contract-revision.jpg"
 heroAlt: "The Hometown Brief: What Changed in the 2026 FR/Bar Contract Revision? One Paragraph, and It Is About FinCEN"
 ---
 *TALLAHASSEE · October 26, 2026*
+
+*Update, December 17, 2026: Florida Realtors released newer versions of both contracts (Rev. 12/26; the "AS IS" form is ASIS-8) on December 7, 2026. Use those for new offers. See [What Changed in the December 2026 FR/Bar and AS IS Contracts?](/resources/what-changed-december-2026-far-bar-contracts/)*
 
 The 2026 revision to the Florida Realtors/Florida Bar residential contracts changed one paragraph: Section 18.I.(iii), which covers federal FinCEN reporting. [Florida Realtors](https://www.floridarealtors.org/news-media/news-articles/2026/02/fincen-rule-rider-updates-take-effect) released the updated FR/Bar and AS IS contracts on February 27, 2026. Financing, inspection and post-closing occupancy terms were not part of this update.
 
@@ -78,7 +80,7 @@ Florida Realtors also publishes its own Contract for Residential Sale and Purcha
 
 ## What This Means for Your File
 
-Contracts written on the previous form run on the previous form's terms. You don't retroactively apply the new one. For new files, confirm the footer reads 7x or ASIS-7x before the offer goes out. Note that Section 18.I.(iii) still describes a reporting rule that is on hold, so ask the closing agent how they are handling it. HTC updates its internal contract review template when forms change. Monday morning, pull every open file with an entity or trust buyer paying cash and confirm the closing agent's FinCEN position in writing.
+Contracts written on the previous form run on the previous form's terms. You don't retroactively apply the new one. For new files, confirm the footer shows the current revision before the offer goes out. As of December 7, 2026, that is Rev. 12/26. Note that Section 18.I.(iii) still describes a reporting rule that is on hold, so ask the closing agent how they are handling it. HTC updates its internal contract review template when forms change. Monday morning, pull every open file with an entity or trust buyer paying cash and confirm the closing agent's FinCEN position in writing.
 
 ## Frequently Asked Questions
 
