@@ -74,7 +74,7 @@ Paragraph 3 dates are also handled separately now. Offer, counter-offer and Effe
 
 ## What This Means for Your File
 
-If you count every deadline forward, your before-closing dates may now be late. That includes title evidence, survey, estoppels and any rider deadline tied to closing. On a contract written on the 12/26 form, a before-closing deadline that lands on a weekend moves *earlier*. We are rebuilding HTC's timeline template and our free calculator to match. Monday morning, pull every open file written on the new form. Recount each deadline tied to closing, and send the corrected dates to the closing agent in writing.
+If you count every deadline forward, your before-closing dates may now be late. That includes title evidence, survey, estoppels and any rider deadline tied to closing. On a contract written on the 12/26 form, a before-closing deadline that lands on a weekend moves *earlier*. HTC's timeline template and our free [FAR/BAR Contract Timeline Calculator](/farbar-timeline-calculator/) now follow the new rule. Monday morning, pull every open file written on the new form. Recount each deadline tied to closing, and send the corrected dates to the closing agent in writing.
 
 > 🛡 SAFEGUARD YOUR LICENSE · This is how HTC operates. Your broker's license, your reputation, and your client's transaction depend on the TC honoring these boundaries. That's why we do this the way we do — every file, every time.
 

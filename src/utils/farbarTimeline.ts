@@ -1,9 +1,12 @@
 // FAR/BAR contract timeline engine (Florida Realtors/Florida Bar "AS IS" and Standard contracts).
 //
-// Rules built in (Paragraph 18(F) "Time"):
-// - Calendar days are counted starting the day AFTER the Effective Date (or back from the Closing Date).
-// - Any deadline that ends on a Saturday, Sunday or national legal holiday (5 U.S.C. 6103)
-//   moves to 11:59 p.m. of the next business day. This applies to dates counted back from Closing too.
+// Rules built in (Standard 18(F) "Time"):
+// - Calendar days are counted starting the day AFTER the Effective Date (or the day BEFORE the Closing Date).
+// - A deadline counted forward that ends on a Saturday, Sunday or holiday (5 U.S.C. 6103) moves to
+//   11:59 p.m. of the next business day. A date written into the contract (the Closing Date) does too.
+// - Rev. 12/26 forms (ASIS-8 / FloridaBar-8, released Dec. 7, 2026): a deadline counted BACK from
+//   Closing that ends on a weekend or holiday moves to the PREVIOUS business day (Standard F(ii)(b)).
+//   Earlier forms had no backward rule, so for them every deadline moves to the next business day.
 // - Federal holidays use their observed dates (Saturday -> Friday, Sunday -> Monday), the same as
 //   HTC's FL FARBAR Timeline Calculator Google Sheet.
 //
@@ -26,9 +29,13 @@ export interface MilestoneRule {
 
 export interface ComputedMilestone extends MilestoneRule {
   date: string; // final deadline, YYYY-MM-DD
-  rolledFrom?: string; // the raw date when it moved to the next business day
+  rolledFrom?: string; // the raw date when it moved off a weekend or holiday
   rolledReason?: string; // "Saturday", "Sunday" or the holiday name
+  rolledDirection?: RollDirection; // moved to the next or the previous business day
 }
+
+export type RollDirection = 'next' | 'previous';
+export type FormRevision = 'rev1226' | 'earlier';
 
 // ---------------------------------------------------------------------------
 // Date helpers
@@ -124,6 +131,12 @@ export function nextBusinessDay(iso: string): string {
   return cur;
 }
 
+export function previousBusinessDay(iso: string): string {
+  let cur = iso;
+  while (nonBusinessReason(cur)) cur = addDays(cur, -1);
+  return cur;
+}
+
 function addBusinessDays(iso: string, n: number): string {
   const step = n >= 0 ? 1 : -1;
   let left = Math.abs(n);
@@ -135,11 +148,16 @@ function addBusinessDays(iso: string, n: number): string {
   return cur;
 }
 
-/** Apply the Paragraph 18(F) rule: a weekend or holiday deadline moves to the next business day. */
-export function roll(raw: string): { date: string; rolledFrom?: string; rolledReason?: string } {
+/** Apply Standard 18(F): a weekend or holiday deadline moves to the next (or, counting back from
+ *  Closing on Rev. 12/26 forms, the previous) business day. */
+export function roll(
+  raw: string,
+  direction: RollDirection = 'next'
+): { date: string; rolledFrom?: string; rolledReason?: string; rolledDirection?: RollDirection } {
   const reason = nonBusinessReason(raw);
   if (!reason) return { date: raw };
-  return { date: nextBusinessDay(raw), rolledFrom: raw, rolledReason: reason };
+  const date = direction === 'previous' ? previousBusinessDay(raw) : nextBusinessDay(raw);
+  return { date, rolledFrom: raw, rolledReason: reason, rolledDirection: direction };
 }
 
 // ---------------------------------------------------------------------------
@@ -155,6 +173,7 @@ export interface CustomTerm {
 
 export interface Answers {
   contract: 'asis' | 'standard';
+  revision: FormRevision; // Rev. 12/26 (Dec. 7, 2026) or an earlier form
   address: string;
   effectiveDate: string; // YYYY-MM-DD
   closingDate: string; // YYYY-MM-DD
@@ -177,6 +196,7 @@ export interface Answers {
 
 export const DEFAULT_ANSWERS: Answers = {
   contract: 'asis',
+  revision: 'rev1226',
   address: '',
   effectiveDate: '',
   closingDate: '',
@@ -275,7 +295,7 @@ export function resolveRules(specs: TermSpec[], values: TermValues): { rules: Mi
 
 export interface Timeline {
   effectiveDate: string;
-  closing: { date: string; rolledFrom?: string; rolledReason?: string };
+  closing: { date: string; rolledFrom?: string; rolledReason?: string; rolledDirection?: RollDirection };
   milestones: ComputedMilestone[];
   warnings: string[];
 }
@@ -284,8 +304,9 @@ export function computeTimeline(a: Answers, rules: MilestoneRule[]): Timeline {
   const warnings: string[] = [];
   const closing = roll(a.closingDate);
   if (closing.rolledFrom) {
-    warnings.push(`The Closing Date you entered falls on a ${closing.rolledReason}, so under Paragraph 18(F) it moves to ${formatLong(closing.date)}.`);
+    warnings.push(`The Closing Date you entered falls on a ${closing.rolledReason}, so under Standard 18(F) it moves to ${formatLong(closing.date)}.`);
   }
+  const backDirection: RollDirection = a.revision === 'rev1226' ? 'previous' : 'next';
   const milestones: ComputedMilestone[] = rules.map((rule) => {
     let raw: string;
     if (rule.anchor === 'effective') {
@@ -293,7 +314,7 @@ export function computeTimeline(a: Answers, rules: MilestoneRule[]): Timeline {
     } else {
       raw = rule.unit === 'business' ? addBusinessDays(closing.date, -rule.days) : addDays(closing.date, -rule.days);
     }
-    const rolled = roll(raw);
+    const rolled = roll(raw, rule.anchor === 'closing' ? backDirection : 'next');
     return { ...rule, ...rolled };
   });
   milestones.forEach((m) => {
