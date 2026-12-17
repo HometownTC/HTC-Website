@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Menu, X, ArrowRight, ChevronDown, Calculator, BookOpen, Download, HelpCircle } from 'lucide-react';
+import { Menu, X, ArrowRight, ChevronDown, Calculator, BookOpen, Download, HelpCircle, CalendarClock } from 'lucide-react';
 import { HEADER_LOGO_IMAGE } from '../data/content';
 import { Language } from '../types';
 
@@ -169,6 +169,25 @@ export const Navbar: React.FC<Props> = ({
                       </div>
                     </div>
                   </button>
+
+                  {/* 1b. FAR/BAR Deadline Calculator (open to everyone) */}
+                  <a
+                    href="/farbar-timeline-calculator/"
+                    onClick={() => setResourcesDropdownOpen(false)}
+                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer"
+                  >
+                    <div className="p-2 rounded-lg bg-[#20C5D2]/10 text-[#20C5D2] group-hover:bg-[#20C5D2] group-hover:text-white transition">
+                      <CalendarClock className="w-4 h-4" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-bold text-[#3A2E29] group-hover:text-[#075960] transition normal-case">
+                        {language === 'es' ? 'Calculadora de Plazos FAR/BAR' : 'FAR/BAR Deadline Calculator'}
+                      </div>
+                      <div className="text-[11px] text-slate-500 font-normal leading-tight normal-case mt-0.5">
+                        {language === 'es' ? 'Todas las fechas del contrato en segundos' : 'Every contract deadline in seconds'}
+                      </div>
+                    </div>
+                  </a>
 
                   {/* 2. The Hometown Brief */}
                   <button
@@ -348,6 +367,18 @@ export const Navbar: React.FC<Props> = ({
                     {language === 'es' ? 'Calculadora de ROI para Agentes' : 'Agent Business Calculator'}
                   </div>
                 </button>
+
+                <a
+                  href="/farbar-timeline-calculator/"
+                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition"
+                >
+                  <div className="text-xs font-bold text-[#3A2E29]">
+                    {language === 'es' ? 'Calculadora de Plazos FAR/BAR' : 'FAR/BAR Deadline Calculator'}
+                  </div>
+                  <div className="text-[11px] text-slate-500">
+                    {language === 'es' ? 'Todas las fechas del contrato en segundos' : 'Every contract deadline in seconds'}
+                  </div>
+                </a>
 
                 <button
                   onClick={() => handleLink(onOpenBlog)}

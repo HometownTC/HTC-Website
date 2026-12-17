@@ -51,6 +51,18 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
     intro: 'Open these right away.',
     items: [
       {
+        // Dec 17, 2026: the online calculator is open to everyone (only its PDF + calendar ask for an email),
+        // so it lives here, not inside the locked Google Sheet card below.
+        id: 'farbar-timeline-calculator-online',
+        title: 'FAR/BAR Contract Deadline Calculator',
+        description:
+          'Enter your Effective Date and answer a few questions about your contract. You get every deadline in seconds, with weekend and holiday rules built in. Download it as a PDF and a calendar file.',
+        format: 'Interactive tool',
+        gated: false,
+        tags: ['contracts', 'buyer', 'seller'],
+        links: [{ label: 'Open the calculator', url: '/farbar-timeline-calculator/' }],
+      },
+      {
         id: 'service-guide-2027',
         title: 'HTC 2027 Service Guide',
         description:
@@ -173,9 +185,9 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
       },
       {
         id: 'farbar-timeline-calculator',
-        title: 'FAR/BAR Timeline Calculator',
+        title: 'FAR/BAR Timeline Calculator (Google Sheets version)',
         description:
-          'A Google Sheet that calculates every contract deadline from the Effective Date, accounts for federal holidays, builds a client-ready summary PDF and syncs deadlines to Google Calendar.',
+          'Your own copy to use on every file. A Google Sheet that calculates every contract deadline from the Effective Date, accounts for federal holidays, builds a client-ready summary PDF and syncs deadlines to Google Calendar.',
         format: 'Google Sheet + guide + video',
         gated: true,
         tags: ['contracts'],
@@ -185,7 +197,6 @@ export const TOOLKIT_SECTIONS: ToolkitSection[] = [
             url: 'https://docs.google.com/spreadsheets/d/1Sx7jR2AsxT5YcC39wDtoROvVD_zgEoY4P0SBxotPgzM/copy',
             note: 'Requires a Google account',
           },
-          { label: 'Use it online (no Google account needed)', url: '/farbar-timeline-calculator/' },
           { label: 'Read Me First (PDF)', url: 'https://drive.google.com/file/d/1M6JwbdjOjKVvXt2DpQexmFOMJVz5R6Ex/view' },
           { label: 'Getting started video', url: 'https://www.loom.com/share/037353f31546482c936b9733ebaecaa1' },
         ],
