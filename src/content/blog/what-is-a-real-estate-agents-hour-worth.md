@@ -1,0 +1,93 @@
+---
+title: "What Is an Agent's Hour Worth, and Where Is It Going?"
+slug: "what-is-a-real-estate-agents-hour-worth"
+description: "Divide your yearly commission income by the hours you work. That number shows what each hour brings in, and what your paperwork time could be worth elsewhere."
+author: "The Hometown Brief Desk"
+reviewer: "Michelle Martinez"
+publishDate: "2027-01-01"
+modifiedDate: "2027-01-01"
+category: "Agent Growth & Operations"
+tags:
+  - "time-management"
+  - "business-planning"
+  - "agent-income"
+  - "leverage"
+sources:
+  - title: "National Association of Realtors, 2026 Member Profile (hosted by the Long Island Board of Realtors)"
+    link: "https://www.lirealtor.com/docs/default-source/default-document-library/research-and-industry-reports/2026-nar-member-profile.pdf"
+  - title: "HTC Agent Business Calculator"
+    link: "https://hometowntc.com/agent-business-calculator/"
+formRevision: "Not form-specific"
+language: "en"
+translationOf: null
+canonical: "https://hometowntc.com/resources/what-is-a-real-estate-agents-hour-worth/"
+disclaimer: "This article is educational. The examples are illustrations, not income projections or financial advice."
+draft: false
+cta: "numbers"
+heroImage: "/images/blog/headers/what-is-a-real-estate-agents-hour-worth.jpg"
+heroAlt: "The Hometown Brief: What Is an Agent's Hour Worth, and Where Is It Going?"
+---
+*MIAMI · January 1, 2027*
+
+To find what your hour is worth, divide your yearly commission income by the hours you worked. An agent who brings in $200,000 and works 2,160 hours makes about $93 an hour. That one number helps you decide which work to keep in 2027 and which work to hand off.
+
+## Do the Math in Three Steps
+
+1. **Write down your commission income for 2026.** Use the total before expenses.
+2. **Count your hours.** Multiply your usual hours a week by the weeks you worked. For example, 45 hours times 48 weeks is 2,160 hours.
+3. **Divide the first number by the second.**
+
+This is a planning number. It is not your take-home pay, because it does not subtract your split, expenses or taxes.
+
+## How Do You Compare?
+
+The National Association of Realtors surveys its members every year. Its [2026 Member Profile](https://www.lirealtor.com/docs/default-source/default-document-library/research-and-industry-reports/2026-nar-member-profile.pdf) covers 2025. "Median" means half were above and half were below.
+
+| 2025 median | All Realtors | Sales agents |
+|---|---|---|
+| Gross income from real estate | $59,200 | $41,700 |
+| Hours worked a week | 35 | 30 |
+
+At 48 weeks a year, that works out to about $35 an hour for all Realtors and $29 for sales agents. That is our math, not a figure from the report.
+
+## Where Do the Hours Go?
+
+Sort last week into three lists.
+
+- **Only you can do it:** showings, pricing, negotiating, client advice. Much of this needs a license.
+- **It brings in business:** calls, follow-up, open houses, asking for referrals.
+- **Someone else could do it:** chasing signatures, tracking dates, uploading files, asking for status updates.
+
+The third list is where the time hides. It rarely feels like much, because it comes in ten-minute pieces.
+
+## What Is Paperwork Time Worth?
+
+Take the agent above. Say they close 24 sides a year and spend six hours of paperwork on each one. That is 144 hours a year, or more than three full work weeks. At $93 an hour, that time is worth about $13,300.
+
+Six hours is only an example. Track your next file and use your own number.
+
+One caution: handing off paperwork does not create income by itself. It opens up time. The gain comes from what you do with the time.
+
+## What This Means for Your File
+
+You do not need a new system to start. You need one honest week. We suggest you keep a note on your phone and write down every file task and how long it took. At the end of the week, circle what did not need you. That is your list for 2027. On Monday, put your numbers into our free [Agent Business Calculator](/agent-business-calculator/#time-worth). Then block two hours on your calendar for calls, in the time you plan to win back.
+
+**Related:** [Real Estate Assistant vs. Transaction Coordinator: Which Does a Florida Agent Need?](/resources/real-estate-assistant-vs-transaction-coordinator-florida/)
+
+## Frequently Asked Questions
+
+### How do I calculate my hourly value as a real estate agent?
+
+Divide your yearly commission income by the hours you worked that year. For example, $200,000 divided by 2,160 hours is about $93 an hour.
+
+### How many hours does the typical Realtor work?
+
+The median was 35 hours a week for all Realtors and 30 for sales agents in 2025, according to NAR's 2026 Member Profile.
+
+### What should an agent hand off first?
+
+Start with repeat tasks that do not need a license, such as tracking dates, collecting documents and asking for status updates. Pricing, negotiating and client advice stay with the licensed agent.
+
+### Is my hourly value the same as my pay?
+
+No. It is a planning number based on income before your split, expenses and taxes.
