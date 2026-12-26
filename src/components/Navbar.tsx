@@ -137,6 +137,11 @@ export const Navbar: React.FC<Props> = ({
               {language === 'es' ? 'Por Qué HTC' : 'Why HTC'}
             </button>
 
+            {/* For Brokers */}
+            <a href="/broker-support-desk/" className="hover:text-[#075960] transition normal-case">
+              {language === 'es' ? 'Para Brokers' : 'For Brokers'}
+            </a>
+
             {/* Resources Dropdown */}
             <div className="relative" ref={resourcesRef}>
               <button
@@ -350,6 +355,13 @@ export const Navbar: React.FC<Props> = ({
             >
               {language === 'es' ? 'Por Qué HTC' : 'Why HTC'}
             </button>
+
+            <a
+              href="/broker-support-desk/"
+              className="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-white transition text-xs uppercase tracking-wider"
+            >
+              {language === 'es' ? 'Para Brokers' : 'For Brokers'}
+            </a>
 
             <div className="pt-2 pb-1 border-t border-[#D8D2D4]">
               <div className="text-[10px] font-extrabold text-[#075960] uppercase tracking-wider px-3 py-1">

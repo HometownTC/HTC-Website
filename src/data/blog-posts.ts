@@ -1,3 +1,4 @@
+import type { PostCtaKey } from './postCtas';
 import {
   ApprovedBlogCategory,
   CATEGORY_ARCHIVES,
@@ -27,6 +28,7 @@ export interface BlogPostData {
   canonical: string;
   disclaimer: string;
   draft: boolean;
+  cta?: PostCtaKey;
   heroImage?: string;
   heroAlt?: string;
   readTime: string;

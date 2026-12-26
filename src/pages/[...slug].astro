@@ -6,6 +6,7 @@ import { CATEGORY_ARCHIVES } from '../data/blog-categories';
 import { RESOURCE_LIBRARY_ITEMS, getResourceBySlug } from '../data/resourceLibraryData';
 import { LOCATION_PAGES } from '../data/locationData';
 import { PAGE_META } from '../data/pageMeta';
+import { BROKER_DESK_META, buildBrokerDeskSchema } from '../data/brokerSupportDesk';
 import { buildArticleSchema } from '../utils/articleSchema';
 
 export async function getStaticPaths() {
@@ -32,6 +33,7 @@ export async function getStaticPaths() {
     'team',
     'meet-the-tribe',
     'who-we-support',
+    'broker-support-desk',
     'miami-transaction-coordinator',
     'miami-dade-transaction-coordinator',
     'broward-transaction-coordinator',
@@ -191,6 +193,12 @@ export async function getStaticPaths() {
           }
         }
       }
+    }
+
+    if (slug === 'broker-support-desk') {
+      title = BROKER_DESK_META.title;
+      description = BROKER_DESK_META.description;
+      jsonLd = buildBrokerDeskSchema();
     }
 
     // LIT by HTC sales page: English + Spanish versions point at each other.

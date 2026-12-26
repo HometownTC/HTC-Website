@@ -41,6 +41,7 @@ const LampPage = lazy(() => import('./components/LampPage').then(m => ({ default
 const LampManage = lazy(() => import('./components/LampPage').then(m => ({ default: m.LampManage })));
 const LitPage = lazy(() => import('./components/LitPage').then(m => ({ default: m.LitPage })));
 const WinniePage = lazy(() => import('./components/WinniePage').then(m => ({ default: m.WinniePage })));
+const BrokerSupportDeskPage = lazy(() => import('./components/BrokerSupportDeskPage').then(m => ({ default: m.BrokerSupportDeskPage })));
 const FarbarCalculatorPage = lazy(() => import('./components/FarbarCalculatorPage').then(m => ({ default: m.FarbarCalculatorPage })));
 const NestPage = lazy(() => import('./components/NestPage').then(m => ({ default: m.NestPage })));
 const ShortSaleFieldGuidePage = lazy(() => import('./components/ShortSaleFieldGuidePage').then(m => ({ default: m.ShortSaleFieldGuidePage })));
@@ -237,6 +238,7 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
   const isLitPage = normalizedPath === '/lit' || normalizedPath === '/es/lit';
   // Winnie by HTC + N.E.S.T. by HTC sales pages + checkout (Nov 23, 2026)
   const isWinniePage = normalizedPath === '/winnie' || normalizedPath === '/es/winnie';
+  const isBrokerDeskPage = normalizedPath === '/broker-support-desk';
   const isFarbarPage = normalizedPath === '/farbar-timeline-calculator';
   const isNestPage = normalizedPath === '/nest' || normalizedPath === '/es/nest';
   // L.A.M.P. sales page + checkout (Nov 21, 2026)
@@ -348,6 +350,7 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
     isAffiliateProgramPage ||
     isLitPage ||
     isWinniePage ||
+    isBrokerDeskPage ||
     isFarbarPage ||
     isNestPage ||
     isLampPage ||
@@ -802,6 +805,8 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
             language={normalizedPath === '/es/winnie' ? 'es' : 'en'}
             onNavigate={(path) => navigateTo(path)}
           />
+        ) : isBrokerDeskPage ? (
+          <BrokerSupportDeskPage onGoHome={() => navigateTo('/')} />
         ) : isFarbarPage ? (
           <FarbarCalculatorPage onNavigate={(path) => navigateTo(path)} />
         ) : isNestPage ? (

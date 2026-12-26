@@ -36,6 +36,12 @@ Hometown Transaction Coordinators (Hometown TC / HTC) is a South Florida-founded
 - **Pricing:** $195 per residential sale/purchase contract | $100 per residential rental/lease file
 - **Scope:** Full broker compliance review across SkySlope, Dotloop, Command, Paperless Pipeline, BrokerMint, etc., following the file through brokerage review so the Commission Disbursement Authorization (CDA/DA) can be issued.
 
+### Broker Support Desk (for brokerages)
+- **What it is:** HTC acts as a Florida brokerage's audit team. It reviews each transaction file against the broker's checklist, using HTC's File Integrity Audit, and holds approval until the agent or their TC clears what is missing. Review only: HTC does not correct documents or circulate them for signature. The broker keeps the final say and stays responsible.
+- **Pricing:** By quote, per file reviewed. Call (954) 377-8330. Not contingent on closing. Invoiced on the 1st and 15th.
+- **Page:** https://hometowntc.com/broker-support-desk/
+- Different from Broker Compliance above, which an agent hires for their own file.
+
 ### 4. Agent Setup & Systems Integration
 - **Fee:** $399, one time. Required when HTC manages your transactions (Contract-to-Close). Due at registration, before your Setup Call. Listing extras such as Listing Launch, NEST, L.A.M.P. and rental compliance need no registration or setup fee.
 - **Scope:** Brokerage portal mapping, custom compliance checklists, communication and client-touch preferences, email templates, file intake setup and Lead TC assignment.

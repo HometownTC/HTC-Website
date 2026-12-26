@@ -1,3 +1,4 @@
+import { POST_CTA_KEYS } from './data/postCtas';
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { APPROVED_BLOG_CATEGORIES } from './data/blog-categories';
@@ -27,6 +28,8 @@ const blog = defineCollection({
     disclaimer: z.string().min(1, 'disclaimer is required'),
     draft: z.boolean(),
     // Header picture (Nov 6, Michelle: every post gets one). Path under /public, 1200x630.
+    // Which call-to-action box ends the post (src/data/postCtas.ts)
+    cta: z.enum(POST_CTA_KEYS).optional(),
     heroImage: z.string().startsWith('/images/').optional(),
     heroAlt: z.string().optional(),
   }),

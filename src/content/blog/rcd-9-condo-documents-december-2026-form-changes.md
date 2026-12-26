@@ -28,6 +28,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/rcd-9-condo-documents-december-2026-form-changes/"
 disclaimer: "This article is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
 draft: false
+cta: "signature"
 ---
 *TALLAHASSEE · December 21, 2026*
 

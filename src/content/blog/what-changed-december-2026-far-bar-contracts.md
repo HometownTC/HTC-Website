@@ -30,6 +30,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/what-changed-december-2026-far-bar-contracts/"
 disclaimer: "This article is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
 draft: false
+cta: "signature"
 ---
 *TALLAHASSEE · December 17, 2026*
 

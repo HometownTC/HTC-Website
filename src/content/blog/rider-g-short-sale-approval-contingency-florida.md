@@ -21,6 +21,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/rider-g-short-sale-approval-contingency-florida/"
 disclaimer: "This article is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
 draft: false
+cta: "short-sale"
 heroImage: "/images/blog/headers/rider-g-short-sale-approval-contingency-florida.jpg"
 heroAlt: "The Hometown Brief: Rider G Short Sale Approval Contingency: How It Works in Florida"
 ---

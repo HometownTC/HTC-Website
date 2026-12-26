@@ -28,6 +28,7 @@ export const GET: APIRoute = async () => {
     { loc: 'https://hometowntc.com/transaction-coordinator-for-realtors/', changefreq: 'monthly', priority: '0.8' },
     { loc: 'https://hometowntc.com/how-htc-works/', changefreq: 'monthly', priority: '0.8' },
     { loc: 'https://hometowntc.com/why-htc/', changefreq: 'monthly', priority: '0.8' },
+    { loc: 'https://hometowntc.com/broker-support-desk/', changefreq: 'monthly', priority: '0.85' },
     { loc: 'https://hometowntc.com/who-we-support/', changefreq: 'monthly', priority: '0.75' },
     { loc: 'https://hometowntc.com/miami-transaction-coordinator/', changefreq: 'monthly', priority: '0.8' },
     { loc: 'https://hometowntc.com/miami-dade-transaction-coordinator/', changefreq: 'monthly', priority: '0.8' },

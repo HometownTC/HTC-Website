@@ -35,6 +35,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/short-sale-negotiator-vs-transaction-coordinator/"
 disclaimer: "This article is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
 draft: false
+cta: "short-sale"
 heroImage: "/images/blog/headers/short-sale-negotiator-vs-transaction-coordinator.jpg"
 heroAlt: "The Hometown Brief: Short Sale Negotiator vs. Short Sale Transaction Coordinator: What's the Difference?"
 ---
