@@ -35,6 +35,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/approved-short-sale-buyer-cancels-fannie-freddie-fha/"
 disclaimer: "This article is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
 draft: false
+cta: "short-sale"
 heroImage: "/images/blog/headers/approved-short-sale-buyer-cancels-fannie-freddie-fha.jpg"
 heroAlt: "The Hometown Brief: When an Approved Short Sale Buyer Cancels: What Fannie Mae, Freddie Mac and FHA Require"
 ---

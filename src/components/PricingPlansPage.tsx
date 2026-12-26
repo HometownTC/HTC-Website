@@ -837,6 +837,14 @@ export const PricingPlansPage: React.FC<Props> = ({
             </div>
           </div>
 
+          <p className="text-center text-base text-[#3A2E29]">
+            <a href="/broker-support-desk/" className="font-bold text-[#075960] underline underline-offset-4">
+              {language === 'es'
+                ? '¿Es broker? Revisamos los expedientes de sus agentes. Pida una cotización (página en inglés) →'
+                : 'Are you a broker? We check your agents’ files. Call for a quote →'}
+            </a>
+          </p>
+
           {/* CTAs: BOOK A 15-MINUTE FIT CALL & EXPLORE THE FLORIDA TC WORKSHOP */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <button

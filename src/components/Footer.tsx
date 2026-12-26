@@ -144,6 +144,11 @@ export const Footer: React.FC<Props> = ({
                   {language === 'es' ? 'Cómo Funciona HTC' : 'How HTC Works'}
                 </button>
               </li>
+              <li>
+                <a href="/broker-support-desk/" className="hover:text-white transition">
+                  {language === 'es' ? 'Revisión de Expedientes para Brokers' : 'Broker File Review'}
+                </a>
+              </li>
             </ul>
           </div>
 

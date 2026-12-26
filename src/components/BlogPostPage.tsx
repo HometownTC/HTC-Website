@@ -22,6 +22,8 @@ import {
 } from '../data/blog';
 import { NewsletterSignup } from './NewsletterSignup';
 
+import { POST_CTAS } from '../data/postCtas';
+
 interface Props {
   slug: string;
   onBackToBlog: () => void;
@@ -411,6 +413,7 @@ export const BlogPostPage: React.FC<Props> = ({
   const [copiedLink, setCopiedLink] = useState(false);
 
   const post = useMemo(() => getPublishedPostBySlug(slug), [slug]);
+  const cta = POST_CTAS[post?.cta ?? 'numbers'];
   const translatedCounterpart = useMemo(() => {
     if (!post) return undefined;
     return getPublishedBlogPosts().find(
@@ -760,83 +763,29 @@ export const BlogPostPage: React.FC<Props> = ({
           </section>
         )}
 
-        {/* 5. NEXT BEST RESOURCE CTA */}
+        {/* 5. CALL TO ACTION: one offer, matched to the post (src/data/postCtas.ts) */}
         <section
           aria-labelledby="next-resource-heading"
-          className="bg-[#3A2E29] text-white rounded-2xl p-8 sm:p-10 border border-[#20C5D2]/30 shadow-xl space-y-6"
+          className="bg-[#3A2E29] text-white rounded-2xl p-8 sm:p-10 shadow-xl space-y-5"
         >
-          <div className="space-y-2 border-b border-white/15 pb-4">
-            <span className="text-xs font-bold uppercase tracking-wider text-[#20C5D2]">
-              NEXT BEST RESOURCE
-            </span>
-            <h2
-              id="next-resource-heading"
-              className="text-2xl sm:text-3xl font-serif font-extrabold text-white"
-            >
-              Put These Insights Into Action
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 font-medium">
-              Practical tools and operational pathways to streamline your Florida files.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="bg-white/5 hover:bg-white/10 p-6 rounded-xl border border-white/15 flex flex-col justify-between space-y-4 transition">
-              <div className="space-y-1">
-                <span className="text-[11px] text-[#C84600] font-bold uppercase tracking-wider">
-                  RECOMMENDED NEXT STEP
-                </span>
-                <h3 className="text-lg font-serif font-bold text-white">Run the Numbers</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  See how much administrative time HTC saves you on every contract.
-                </p>
-              </div>
-              <a
-                href="/agent-business-calculator/#time-worth"
-                onClick={(e) => {
-                  if (!e.metaKey && !e.ctrlKey && onOpenCalculator) {
-                    e.preventDefault();
-                    onOpenCalculator('time-worth');
-                  }
-                }}
-                className="w-full bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black py-3 px-5 rounded-xl text-xs uppercase tracking-wider transition cursor-pointer shadow-md text-center inline-block"
-              >
-                RUN THE NUMBERS →
-              </a>
-            </div>
-
-            <div className="bg-white/5 hover:bg-white/10 p-6 rounded-xl border border-white/15 flex flex-col justify-between space-y-4 transition">
-              <div className="space-y-1">
-                <span className="text-[11px] text-[#20C5D2] font-bold uppercase tracking-wider">
-                  OPERATIONAL WORKFLOW
-                </span>
-                <h3 className="text-lg font-serif font-bold text-white">How HTC Works</h3>
-                <p className="text-xs text-slate-300 leading-relaxed">
-                  Review our complete 4-step H.O.M.E. milestone system, or schedule a 15-Minute Fit Call.
-                </p>
-              </div>
-              <div className="flex flex-col sm:flex-row gap-2">
-                <a
-                  href="/how-htc-works/"
-                  onClick={(e) => {
-                    if (!e.metaKey && !e.ctrlKey && onOpenHowItWorks) {
-                      e.preventDefault();
-                      onOpenHowItWorks();
-                    }
-                  }}
-                  className="flex-1 bg-transparent hover:bg-white/10 text-white border border-white/30 py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer text-center inline-block"
-                >
-                  HOW HTC WORKS
-                </a>
-                <button
-                  onClick={onBookCall}
-                  className="flex-1 bg-white/15 hover:bg-white/25 text-white py-3 px-4 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer text-center"
-                >
-                  FIT CALL
-                </button>
-              </div>
-            </div>
-          </div>
+          <span className="text-sm font-bold text-[#FDBB16]">{cta.eyebrow}</span>
+          <h2 id="next-resource-heading" className="text-2xl sm:text-3xl font-serif font-extrabold text-white">
+            {cta.heading}
+          </h2>
+          <p className="text-lg text-slate-100 leading-relaxed max-w-2xl">{cta.body}</p>
+          <a
+            href={cta.href}
+            className="inline-block bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black py-4 px-7 rounded-xl text-base transition text-center"
+          >
+            {cta.button} →
+          </a>
+          <p className="text-base text-slate-200 border-t border-white/15 pt-5">
+            New to HTC?{' '}
+            <a href="/how-htc-works/" className="font-bold underline underline-offset-4 hover:text-[#20C5D2]">
+              See how we work with the H.O.M.E. Close Method
+            </a>
+            .
+          </p>
         </section>
 
         {/* 6. INTERNAL OPERATIONAL DIRECTORY */}

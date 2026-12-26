@@ -20,6 +20,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/fha-short-sale-88-86-84-rule-florida/"
 disclaimer: "This article is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
 draft: false
+cta: "short-sale"
 heroImage: "/images/blog/headers/fha-short-sale-88-86-84-rule-florida.jpg"
 heroAlt: "The Hometown Brief: FHA Short Sale Process in Florida: Understanding the 88%, 86%, 84% Rule"
 ---

@@ -580,6 +580,9 @@ export const WhoWeSupportPage: React.FC<Props> = ({
               >
                 Discuss Brokerage / Title Partnership
               </button>
+              <a href="/broker-support-desk/" className="mt-4 block text-sm font-bold text-[#075960] underline underline-offset-4">
+                Broker file review: we check your agents’ files →
+              </a>
             </div>
           </div>
 

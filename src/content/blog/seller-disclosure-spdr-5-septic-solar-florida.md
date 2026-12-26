@@ -30,6 +30,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/seller-disclosure-spdr-5-septic-solar-florida/"
 disclaimer: "This article is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
 draft: false
+cta: "listing-launch"
 ---
 *TALLAHASSEE · December 18, 2026*
 

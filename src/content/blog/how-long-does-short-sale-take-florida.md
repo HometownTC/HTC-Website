@@ -25,6 +25,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/how-long-does-short-sale-take-florida/"
 disclaimer: "This article is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
 draft: false
+cta: "short-sale"
 heroImage: "/images/blog/headers/how-long-does-short-sale-take-florida.jpg"
 heroAlt: "The Hometown Brief: How Long Does a Short Sale Take in Florida?"
 ---

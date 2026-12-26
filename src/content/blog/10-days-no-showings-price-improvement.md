@@ -33,6 +33,7 @@ translationOf: null
 canonical: "https://hometowntc.com/resources/10-days-no-showings-price-improvement/"
 disclaimer: "This article is educational. Pricing decisions belong to the seller and their licensed agent."
 draft: false
+cta: "lamp"
 heroImage: "/images/blog/headers/10-days-no-showings-price-improvement.jpg"
 heroAlt: "The Hometown Brief: 10 Days, No Showings, No Appointments"
 ---
