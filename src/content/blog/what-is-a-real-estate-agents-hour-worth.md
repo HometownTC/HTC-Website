@@ -43,10 +43,8 @@ This is a planning number. It is not your take-home pay, because it does not sub
 
 The National Association of Realtors surveys its members every year. Its [2026 Member Profile](https://www.lirealtor.com/docs/default-source/default-document-library/research-and-industry-reports/2026-nar-member-profile.pdf) covers 2025. "Median" means half were above and half were below.
 
-| 2025 median | All Realtors | Sales agents |
-|---|---|---|
-| Gross income from real estate | $59,200 | $41,700 |
-| Hours worked a week | 35 | 30 |
+- **All Realtors:** $59,200 in gross income and 35 hours a week.
+- **Sales agents:** $41,700 in gross income and 30 hours a week.
 
 At 48 weeks a year, that works out to about $35 an hour for all Realtors and $29 for sales agents. That is our math, not a figure from the report.
 

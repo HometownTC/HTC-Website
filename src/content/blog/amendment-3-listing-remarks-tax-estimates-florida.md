@@ -42,10 +42,8 @@ Voters approved Amendment 3 in November. The [official text](https://flelectionf
 
 **The homestead exemption grows.** An exemption is the part of a home's assessed value that is not taxed. The larger amounts apply only to taxes outside the school district.
 
-| Owner of a homesteaded property | 2027 | 2028 |
-|---|---|---|
-| Had a permanent home in Florida by Dec. 31, 2026 | Up to $150,000 | Up to $250,000 |
-| Moved to Florida after that date | Up to $50,000 | About $50,000, adjusted for inflation |
+- **Had a permanent home in Florida by December 31, 2026:** up to $150,000 in 2027 and up to $250,000 in 2028.
+- **Moved to Florida after that date:** up to $50,000 in 2027, then adjusted for inflation.
 
 New residents reach the larger exemption in [their fifth year of homestead exemption](https://www.floridarealtors.org/news-media/news-articles/2026/11/florida-voters-approve-amendment-3).
 
