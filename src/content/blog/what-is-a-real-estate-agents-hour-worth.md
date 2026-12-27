@@ -69,11 +69,29 @@ The second number is six full work weeks.
 
 Your files may take more or less time. Track your next one and use your own number.
 
-One caution: handing off paperwork does not create income by itself. It opens up time. The gain comes from what you do with the time.
+## What Still Takes a Phone Call?
+
+Many agents are told a bot can do all of this. Software and AI can help with reminders and first drafts. But a lot of a file still needs a person to pick up the phone, ask the next question and notice what does not look right:
+
+- Asking the lender where the loan really stands
+- Getting an answer from title on an open item
+- Waiting on hold with a condo or homeowners association
+- Finding out why a signature has not come back
+
+## What Would You Do With the Time?
+
+Picture 40 minutes on hold with an association. Now picture those same 40 minutes spent another way:
+
+- **On your business:** at a networking event, showing a home, or calling back a buyer who may become your next deal.
+- **On your life:** at your child's recital, with your phone put away.
+
+Neither one is a promise of more income. Handing off paperwork only opens up the time. But being present at that recital is a win too.
 
 ## What This Means for Your File
 
-Prices and commissions differ by market, so an agent in Miami-Dade or Broward may get a much higher hourly number. Use your own. You do not need a new system to start. You need one honest week. We suggest you keep a note on your phone and write down every file task and how long it took. At the end of the week, circle what did not need you. That is your list for 2027. On Monday, put your numbers into our free [Agent Business Calculator](/agent-business-calculator/#time-worth). Then block two hours on your calendar for calls, in the time you plan to win back.
+A typical HTC client pays less than 5% of their commission for our support. Here is the math: The Hometown Signature is $495 per closed side, which is under 5% of any commission above $9,900. For that, our team makes the calls to the lender, title and the association, and follows up on the signatures. You keep the clients, the advice and the negotiating.
+
+Start with one honest week. Write down every file task and how long it took, then circle what did not need you. On Monday, put your numbers into our free [Agent Business Calculator](/agent-business-calculator/#time-worth). Then decide where those hours should go in 2027.
 
 **Related:** [Real Estate Assistant vs. Transaction Coordinator: Which Does a Florida Agent Need?](/resources/real-estate-assistant-vs-transaction-coordinator-florida/)
 
@@ -90,6 +108,10 @@ The median was 35 hours a week for all Realtors and 30 for sales agents in 2025,
 ### What should an agent hand off first?
 
 Start with repeat tasks that do not need a license, such as tracking dates, collecting documents and asking for status updates. Pricing, negotiating and client advice stay with the licensed agent.
+
+### Can AI replace a transaction coordinator?
+
+Not today, in our experience. AI can help with reminders and drafts. A person still has to call the lender, title and the association, and catch what the software misses.
 
 ### Is my hourly value the same as my pay?
 
