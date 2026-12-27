@@ -89,7 +89,7 @@ Neither one is a promise of more income. Handing off paperwork only opens up the
 
 ## What This Means for Your File
 
-A typical HTC client pays less than 5% of their commission for our support. Here is the math: The Hometown Signature is $495 per closed side, which is under 5% of any commission above $9,900. For that, our team makes the calls to the lender, title and the association, and follows up on the signatures. You keep the clients, the advice and the negotiating.
+A typical HTC client pays less than 5% of their commission for our support. Here is the math: The Hometown Signature is $495 per closed side, which is under 5% of any commission above $9,900. The one-time agent setup is separate. For that, our team makes the calls to the lender, title and the association, and follows up on the signatures. You keep the clients, the advice and the negotiating.
 
 Start with one honest week. Write down every file task and how long it took, then circle what did not need you. On Monday, put your numbers into our free [Agent Business Calculator](/agent-business-calculator/#time-worth). Then decide where those hours should go in 2027.
 
