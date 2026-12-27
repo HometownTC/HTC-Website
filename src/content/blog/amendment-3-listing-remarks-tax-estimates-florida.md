@@ -22,6 +22,10 @@ sources:
     link: "https://www.floridarealtors.org/news-media/news-articles/2026/11/florida-voters-approve-amendment-3"
   - title: "Florida Statutes, s. 689.261, disclosure of ad valorem taxes to prospective purchaser"
     link: "https://flsenate.gov/Laws/statutes/2025/689.261"
+  - title: "Miami-Dade County Property Appraiser, Tax Estimator"
+    link: "https://apps.miamidadepa.gov/PAOnlineTools/Taxes/TaxEstimator.aspx"
+  - title: "Broward County Property Appraiser, New Homebuyer's Tax Estimator"
+    link: "https://bcpa.net/taxcalc.asp"
 formRevision: "Not form-specific"
 language: "en"
 translationOf: null
@@ -71,7 +75,9 @@ Each one makes a promise about a buyer you have not met.
 - "Property taxes will change after a sale. Buyer to verify with the county property appraiser."
 - "2026 taxes reflect the current owner's exemptions."
 
-When a client asks for a number, send the link to the county property appraiser's tax estimator. Let the buyer enter their own facts.
+When a client asks for a number, send them to the county property appraiser. Many offices have an online tax estimator, including [Miami-Dade](https://apps.miamidadepa.gov/PAOnlineTools/Taxes/TaxEstimator.aspx) and [Broward](https://bcpa.net/taxcalc.asp). Let the buyer enter their own facts.
+
+Read the notes on the page first. In late December, Broward's estimator said it did not yet reflect Amendment 3. Miami-Dade's said it does not calculate every part of the amendment.
 
 ## What Is Still Open
 
@@ -79,7 +85,7 @@ The Legislature and local governments still have [implementation details to work
 
 ## What This Means for Your File
 
-A tax promise in your remarks can outlive the listing. It stays in the MLS history and in the buyer's email. HTC does not estimate taxes or give tax advice. We keep the disclosures and dates on the file, so there is a record of what the buyer received and when. Before January 1, open every active listing and search the remarks for the word "tax." Remove any amount or promise. Then save a copy of the updated remarks to the file.
+A tax promise in your remarks can outlive the listing. It stays in the MLS history and in the buyer's email. HTC does not estimate taxes or give tax advice. We highly recommend the property appraiser's own estimator. We keep the disclosures and dates on the file, so there is a record of what the buyer received and when. Before January 1, open every active listing and search the remarks for the word "tax." Remove any amount or promise. Then save a copy of the updated remarks to the file.
 
 > 🛡 SAFEGUARD YOUR LICENSE · This is how HTC operates. Your broker's license, your reputation, and your client's transaction depend on the TC honoring these boundaries. That's why we do this the way we do — every file, every time.
 

@@ -29,12 +29,12 @@ heroAlt: "The Hometown Brief: What Is an Agent's Hour Worth, and Where Is It Goi
 ---
 *MIAMI · January 1, 2027*
 
-To find what your hour is worth, divide your yearly commission income by the hours you worked. An agent who brings in $200,000 and works 2,160 hours makes about $93 an hour. That one number helps you decide which work to keep in 2027 and which work to hand off.
+To find what your hour is worth, divide your yearly commission income by the hours you worked. An agent who brings in $200,000 and works 1,920 hours makes about $104 an hour. That one number helps you decide which work to keep in 2027 and which work to hand off.
 
 ## Do the Math in Three Steps
 
 1. **Write down your commission income for 2026.** Use the total before expenses.
-2. **Count your hours.** Multiply your usual hours a week by the weeks you worked. For example, 45 hours times 48 weeks is 2,160 hours.
+2. **Count your hours.** Multiply your usual hours a week by the weeks you worked. For example, 40 hours times 48 weeks is 1,920 hours. That takes into account four weeks of vacation. With two weeks off, use 50 weeks, or 2,000 hours.
 3. **Divide the first number by the second.**
 
 This is a planning number. It is not your take-home pay, because it does not subtract your split, expenses or taxes.
@@ -46,7 +46,7 @@ The National Association of Realtors surveys its members every year. Its [2026 M
 - **All Realtors:** $59,200 in gross income and 35 hours a week.
 - **Sales agents:** $41,700 in gross income and 30 hours a week.
 
-At 48 weeks a year, that works out to about $35 an hour for all Realtors and $29 for sales agents. That is our math, not a figure from the report.
+At 48 weeks a year, with four weeks of vacation, that works out to about $35 an hour for all Realtors and $29 for sales agents. That is our math, not a figure from the report.
 
 ## Where Do the Hours Go?
 
@@ -60,15 +60,20 @@ The third list is where the time hides. It rarely feels like much, because it co
 
 ## What Is Paperwork Time Worth?
 
-Take the agent above. Say they close 24 sides a year and spend six hours of paperwork on each one. That is 144 hours a year, or more than three full work weeks. At $93 an hour, that time is worth about $13,300.
+HTC's working estimate is 6 to 10 hours of paperwork per file. Take the agent above, and say they close 24 sides a year.
 
-Six hours is only an example. Track your next file and use your own number.
+- **At 6 hours a file:** 144 hours a year, worth about $15,000.
+- **At 10 hours a file:** 240 hours a year, worth about $25,000.
+
+The second number is six full work weeks.
+
+Your files may take more or less time. Track your next one and use your own number.
 
 One caution: handing off paperwork does not create income by itself. It opens up time. The gain comes from what you do with the time.
 
 ## What This Means for Your File
 
-You do not need a new system to start. You need one honest week. We suggest you keep a note on your phone and write down every file task and how long it took. At the end of the week, circle what did not need you. That is your list for 2027. On Monday, put your numbers into our free [Agent Business Calculator](/agent-business-calculator/#time-worth). Then block two hours on your calendar for calls, in the time you plan to win back.
+Prices and commissions differ by market, so an agent in Miami-Dade or Broward may get a much higher hourly number. Use your own. You do not need a new system to start. You need one honest week. We suggest you keep a note on your phone and write down every file task and how long it took. At the end of the week, circle what did not need you. That is your list for 2027. On Monday, put your numbers into our free [Agent Business Calculator](/agent-business-calculator/#time-worth). Then block two hours on your calendar for calls, in the time you plan to win back.
 
 **Related:** [Real Estate Assistant vs. Transaction Coordinator: Which Does a Florida Agent Need?](/resources/real-estate-assistant-vs-transaction-coordinator-florida/)
 
@@ -76,7 +81,7 @@ You do not need a new system to start. You need one honest week. We suggest you 
 
 ### How do I calculate my hourly value as a real estate agent?
 
-Divide your yearly commission income by the hours you worked that year. For example, $200,000 divided by 2,160 hours is about $93 an hour.
+Divide your yearly commission income by the hours you worked that year. For example, $200,000 divided by 1,920 hours is about $104 an hour. That is 40 hours a week for 48 weeks, with four weeks of vacation.
 
 ### How many hours does the typical Realtor work?
 
