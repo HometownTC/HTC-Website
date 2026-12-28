@@ -7,6 +7,7 @@ import { PHONE_NUMBER, EMAIL_ADDRESS } from '../data/content';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { trackBookDiscoveryCall, trackBookingComplete } from '../utils/analytics';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -125,9 +126,9 @@ export const BookDiscoveryCallPage: React.FC<Props> = ({
           
           {/* Breadcrumb */}
           <div className="flex items-center justify-center space-x-2 text-xs font-semibold text-[#20C5D2] tracking-widest uppercase mb-2">
-            <button onClick={onGoHome} className="hover:text-white transition cursor-pointer">
+            <NavLink to="home" onClick={onGoHome} className="hover:text-white transition cursor-pointer inline-block text-center normal-case">
               {t.k0}
-            </button>
+            </NavLink>
             <span>/</span>
             <span className="text-white">{t.k1}</span>
           </div>
@@ -255,13 +256,13 @@ export const BookDiscoveryCallPage: React.FC<Props> = ({
             </a>
           </p>
           <div className="flex items-center justify-center space-x-4 text-xs font-bold text-slate-500">
-            <button onClick={onOpenPricing} className="hover:text-[#075960] transition cursor-pointer">
+            <NavLink to="pricing" onClick={onOpenPricing} className="hover:text-[#075960] transition cursor-pointer inline-block text-center normal-case">
               {t.k17}
-            </button>
+            </NavLink>
             <span>•</span>
-            <button onClick={onOpenFaq} className="hover:text-[#075960] transition cursor-pointer">
+            <NavLink to="faq" onClick={onOpenFaq} className="hover:text-[#075960] transition cursor-pointer inline-block text-center normal-case">
               {t.k18}
-            </button>
+            </NavLink>
           </div>
         </div>
       </main>

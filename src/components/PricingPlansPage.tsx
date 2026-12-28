@@ -21,6 +21,7 @@ import { getOrganizationSchema, getFaqSchema } from '../utils/seoUtils';
 import { ScaleWaitlistModal } from './ScaleWaitlistModal';
 import { trackPricingPlanClick } from '../utils/analytics';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -455,13 +456,13 @@ export const PricingPlansPage: React.FC<Props> = ({
               </ul>
 
               <div className="pt-2">
-                <button
+                <NavLink to="submit"
                   onClick={onSubmitDeal}
-                  className="inline-flex items-center space-x-2 bg-[#075960] hover:bg-[#053d42] text-white px-7 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-sm cursor-pointer group"
+                  className="inline-flex items-center space-x-2 bg-[#075960] hover:bg-[#053d42] text-white px-7 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-sm cursor-pointer group text-center"
                 >
                   <span>{data.listingLaunch.ctaText}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -776,13 +777,13 @@ export const PricingPlansPage: React.FC<Props> = ({
               </div>
 
               <div className="pt-2">
-                <button
+                <NavLink to="submit"
                   onClick={onSubmitDeal}
-                  className="w-full inline-flex items-center justify-center space-x-2 bg-[#075960] hover:bg-[#053d42] text-white px-7 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-sm cursor-pointer group"
+                  className="w-full inline-flex items-center justify-center space-x-2 bg-[#075960] hover:bg-[#053d42] text-white px-7 py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition shadow-sm cursor-pointer group text-center"
                 >
                   <span>{data.brokerCompliance.ctaText}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -847,22 +848,22 @@ export const PricingPlansPage: React.FC<Props> = ({
 
           {/* CTAs: BOOK A 15-MINUTE FIT CALL & EXPLORE THE FLORIDA TC WORKSHOP */}
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md cursor-pointer text-center"
             >
               <PhoneCall className="w-4 h-4 text-[#1A1412]" />
               <span>{data.teamsBrokerages.ctaPrimary}</span>
-            </button>
+            </NavLink>
 
             {onOpenTcWorkshop ? (
-              <button
+              <NavLink to="workshop"
                 onClick={onOpenTcWorkshop}
-                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white hover:bg-[#EEEAEB] text-[#075960] border-2 border-[#075960] px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer group"
+                className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white hover:bg-[#EEEAEB] text-[#075960] border-2 border-[#075960] px-8 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer group text-center"
               >
                 <span>{data.teamsBrokerages.ctaSecondary}</span>
                 <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-0.5 transition-transform" />
-              </button>
+              </NavLink>
             ) : (
               <a
                 href="https://www.hometowntc.com/tcworkshop"
@@ -1027,24 +1028,24 @@ export const PricingPlansPage: React.FC<Props> = ({
                           {faq.links.map((link, idx) => {
                             if (link.action === 'bookCall') {
                               return (
-                                <button
+                                <NavLink to="book"
                                   key={idx}
                                   onClick={onBookCall}
-                                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#075960] hover:text-[#053d42] transition uppercase tracking-wider cursor-pointer"
+                                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#075960] hover:text-[#053d42] transition uppercase tracking-wider cursor-pointer text-center"
                                 >
                                   <span>{link.text}</span>
-                                </button>
+                                </NavLink>
                               );
                             }
                             if (link.action === 'roi') {
                               return (
-                                <button
+                                <NavLink to="calculator"
                                   key={idx}
                                   onClick={onOpenRoi}
-                                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#075960] hover:text-[#053d42] transition cursor-pointer"
+                                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#075960] hover:text-[#053d42] transition cursor-pointer text-center normal-case"
                                 >
                                   <span>{link.text}</span>
-                                </button>
+                                </NavLink>
                               );
                             }
                             if (link.action === 'contractToCloseSection') {
@@ -1060,13 +1061,13 @@ export const PricingPlansPage: React.FC<Props> = ({
                             }
                             if (link.action === 'tcWorkshop') {
                               return onOpenTcWorkshop ? (
-                                <button
+                                <NavLink to="workshop"
                                   key={idx}
                                   onClick={onOpenTcWorkshop}
-                                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#C84600] hover:text-[#a03700] transition uppercase tracking-wider cursor-pointer"
+                                  className="inline-flex items-center space-x-1.5 text-xs font-bold text-[#C84600] hover:text-[#a03700] transition uppercase tracking-wider cursor-pointer text-center"
                                 >
                                   <span>{link.text}</span>
-                                </button>
+                                </NavLink>
                               ) : (
                                 <a
                                   key={idx}
@@ -1100,13 +1101,13 @@ export const PricingPlansPage: React.FC<Props> = ({
                   {t.k24}
                 </p>
               </div>
-              <button
+              <NavLink to="faq"
                 onClick={onOpenFaq}
-                className="whitespace-nowrap inline-flex items-center space-x-2 bg-[#3A2E29] text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-[#251D19] transition cursor-pointer shadow-sm"
+                className="whitespace-nowrap inline-flex items-center space-x-2 bg-[#3A2E29] text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider hover:bg-[#251D19] transition cursor-pointer shadow-sm text-center"
               >
                 <span>{t.k25}</span>
                 <ArrowRight className="w-4 h-4 text-[#20C5D2]" />
-              </button>
+              </NavLink>
             </div>
           )}
 

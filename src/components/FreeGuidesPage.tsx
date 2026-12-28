@@ -19,6 +19,7 @@ import {
 import { PHONE_NUMBER } from '../data/content';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { getMainLibrarySeoData } from '../utils/seoUtils';
+import { NavLink } from './NavLink';
 
 interface Props {
   onGoHome: () => void;
@@ -227,13 +228,13 @@ export const FreeGuidesPage: React.FC<Props> = ({
       {/* Top Breadcrumb Bar */}
       <div className="bg-white border-b border-[#D8D2D4]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
-          <button 
+          <NavLink to="home" 
             onClick={onGoHome}
-            className="inline-flex items-center space-x-2 text-xs font-bold text-[#3A2E29] hover:text-[#075960] transition cursor-pointer"
+            className="inline-flex items-center space-x-2 text-xs font-bold text-[#3A2E29] hover:text-[#075960] transition cursor-pointer text-center normal-case"
           >
             <ArrowLeft className="w-4 h-4" />
             <span>BACK TO HOMETOWN TC</span>
-          </button>
+          </NavLink>
           <div className="text-xs text-[#3A2E29]/60 font-medium hidden sm:block">
             Home <span className="mx-1.5">/</span> <span className="text-[#3A2E29] font-bold">Resource Library</span>
           </div>
@@ -598,13 +599,13 @@ export const FreeGuidesPage: React.FC<Props> = ({
           </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2 cursor-pointer"
+              className="w-full sm:w-auto bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2 cursor-pointer text-center"
             >
               <span>BOOK A 15-MINUTE FIT CALL</span>
               <ArrowRight className="w-4 h-4 text-[#1A1412]" />
-            </button>
+            </NavLink>
             
             <button
               onClick={() => {

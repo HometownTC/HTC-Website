@@ -25,6 +25,7 @@ import {
   searchBriefs,
   SearchResultItem
 } from '../data/blog';
+import { NavLink } from './NavLink';
 
 interface Props {
   categorySlug: string;
@@ -562,13 +563,13 @@ export const CategoryArchivePage: React.FC<Props> = ({
             Explore HTC services or book a 15-Minute Fit Call to see whether our team fits the way you do business.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-8 py-4 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl transition inline-flex items-center space-x-2 cursor-pointer"
+              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-8 py-4 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl transition inline-flex items-center space-x-2 cursor-pointer text-center"
             >
               <span>BOOK A 15-MINUTE FIT CALL</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </NavLink>
             <a
               href="/pricing/"
               onClick={(e) => handleLinkClick(e, '/pricing/')}

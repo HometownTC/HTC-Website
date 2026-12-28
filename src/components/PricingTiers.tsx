@@ -1,5 +1,6 @@
 import React from 'react';
 import { ArrowRight, Layers, FileText, Home, Users } from 'lucide-react';
+import { NavLink } from './NavLink';
 
 interface Props {
   onBookCall?: () => void;
@@ -74,13 +75,13 @@ export const PricingTiers: React.FC<Props> = ({ onExploreServices }) => {
 
           {/* Centralized Action Button */}
           <div className="pt-4 flex items-center justify-start border-t border-[#D8D2D4]">
-            <button
+            <NavLink to="pricing"
               onClick={onExploreServices}
-              className="text-[#075960] hover:text-[#053d42] font-bold text-base sm:text-lg underline underline-offset-4 transition flex items-center space-x-2 group cursor-pointer"
+              className="text-[#075960] hover:text-[#053d42] font-bold text-base sm:text-lg underline underline-offset-4 transition flex items-center space-x-2 group cursor-pointer text-center normal-case"
             >
               <span>Explore Services + Pricing</span>
               <ArrowRight className="w-5 h-5 text-[#C84600] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
           </div>
 
         </div>

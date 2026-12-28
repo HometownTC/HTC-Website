@@ -1,6 +1,7 @@
 import React from 'react';
 import { Calendar, FileText, FolderCheck, ArrowRight } from 'lucide-react';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -115,13 +116,13 @@ export const WhatMovesOffPlate: React.FC<Props> = ({ onExploreServices, language
 
         {/* Single Next Action */}
         <div className="text-center">
-          <button
+          <NavLink to="pricing"
             onClick={scrollToPricingOrServices}
-            className="text-[#075960] hover:text-[#053d42] font-bold text-base sm:text-lg underline underline-offset-4 transition inline-flex items-center space-x-2 group cursor-pointer"
+            className="text-[#075960] hover:text-[#053d42] font-bold text-base sm:text-lg underline underline-offset-4 transition inline-flex items-center space-x-2 group cursor-pointer text-center normal-case"
           >
             <span>{t.cta}</span>
             <ArrowRight className="w-5 h-5 text-[#C84600] group-hover:translate-x-1 transition-transform" />
-          </button>
+          </NavLink>
         </div>
 
       </div>

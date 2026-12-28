@@ -45,6 +45,7 @@ import { usePageSeo } from '../hooks/usePageSeo';
 import { getResourceLandingPageSeoData } from '../utils/seoUtils';
 import { trackGuideDownload } from '../utils/analytics';
 import { useEscapeKey } from '../hooks/useEscapeKey';
+import { NavLink } from './NavLink';
 
 interface Props {
   slug: string;
@@ -164,12 +165,12 @@ export const ResourceLandingPage: React.FC<Props> = ({
           <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-slate-600 font-medium text-xs truncate max-w-xl">
             <ol className="flex items-center space-x-2 truncate">
               <li className="inline-flex items-center shrink-0">
-                <button 
+                <NavLink to="home" 
                   onClick={onGoHome}
-                  className="hover:text-[#0D9BA3] transition cursor-pointer"
+                  className="hover:text-[#0D9BA3] transition cursor-pointer inline-block text-center normal-case"
                 >
                   Home
-                </button>
+                </NavLink>
               </li>
               <li aria-hidden="true" className="text-slate-400">/</li>
               <li className="inline-flex items-center shrink-0">
@@ -182,12 +183,12 @@ export const ResourceLandingPage: React.FC<Props> = ({
               </li>
               <li aria-hidden="true" className="text-slate-400">/</li>
               <li className="inline-flex items-center shrink-0">
-                <button 
+                <NavLink to="guides" 
                   onClick={onBackToLibrary}
-                  className="hover:text-[#0D9BA3] transition cursor-pointer"
+                  className="hover:text-[#0D9BA3] transition cursor-pointer inline-block text-center normal-case"
                 >
                   Free Guides + Downloads
-                </button>
+                </NavLink>
               </li>
               <li aria-hidden="true" className="text-slate-400">/</li>
               <li aria-current="page" className="inline-flex items-center truncate text-[#3A2E29] font-bold">
@@ -197,13 +198,13 @@ export const ResourceLandingPage: React.FC<Props> = ({
           </nav>
 
           <div className="flex items-center space-x-3">
-            <button
+            <NavLink to="guides"
               onClick={onBackToLibrary}
-              className="text-xs font-bold text-[#0D9BA3] hover:text-[#FE7311] inline-flex items-center space-x-1.5 bg-white border border-[#D8D2D4] px-3 py-1.5 rounded-lg shadow-2xs transition cursor-pointer"
+              className="text-xs font-bold text-[#0D9BA3] hover:text-[#FE7311] inline-flex items-center space-x-1.5 bg-white border border-[#D8D2D4] px-3 py-1.5 rounded-lg shadow-2xs transition cursor-pointer text-center normal-case"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>Back to Library</span>
-            </button>
+            </NavLink>
           </div>
 
         </div>
@@ -739,12 +740,12 @@ export const ResourceLandingPage: React.FC<Props> = ({
               </p>
             </div>
 
-            <button
+            <NavLink to="pricing"
               onClick={onExploreServices}
-              className="bg-[#3A2E29] hover:bg-[#2B231F] text-white px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-sm whitespace-nowrap"
+              className="bg-[#3A2E29] hover:bg-[#2B231F] text-white px-6 py-3.5 rounded-xl text-xs font-bold uppercase tracking-wider transition cursor-pointer shadow-sm whitespace-nowrap inline-block text-center"
             >
               EXPLORE {resource.relatedService.name.toUpperCase()} →
-            </button>
+            </NavLink>
           </div>
         )}
 
@@ -763,12 +764,12 @@ export const ResourceLandingPage: React.FC<Props> = ({
                     : 'MORE RELATED TOOLS & DOWNLOADS'}
                 </h2>
               </div>
-              <button
+              <NavLink to="guides"
                 onClick={onBackToLibrary}
-                className="text-xs font-mono font-bold text-[#0D9BA3] hover:underline"
+                className="text-xs font-mono font-bold text-[#0D9BA3] hover:underline inline-block text-center normal-case"
               >
                 View Full Library ({RESOURCE_LIBRARY_ITEMS.length} Files) →
-              </button>
+              </NavLink>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

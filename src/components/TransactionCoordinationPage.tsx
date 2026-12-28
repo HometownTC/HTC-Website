@@ -33,6 +33,7 @@ import {
   DollarSign
 } from 'lucide-react';
 import { PHONE_NUMBER, EMAIL_ADDRESS } from '../data/content';
+import { NavLink } from './NavLink';
 
 interface Props {
   onBookCall: () => void;
@@ -190,19 +191,19 @@ export const TransactionCoordinationPage: React.FC<Props> = ({
           
           {/* Breadcrumb */}
           <div className="flex items-center space-x-3 text-xs font-semibold text-slate-300">
-            <button
+            <NavLink to="home"
               onClick={onGoHome}
-              className="hover:text-white transition flex items-center space-x-1 cursor-pointer"
+              className="hover:text-white transition flex items-center space-x-1 cursor-pointer text-center normal-case"
             >
               <span>Home</span>
-            </button>
+            </NavLink>
             <span className="text-[#0D9BA3]">/</span>
-            <button
+            <NavLink to="pricing"
               onClick={onExploreServices}
-              className="hover:text-white transition cursor-pointer"
+              className="hover:text-white transition cursor-pointer inline-block text-center normal-case"
             >
               <span>Services</span>
-            </button>
+            </NavLink>
             <span className="text-[#0D9BA3]">/</span>
             <span className="text-white font-bold">Transaction Coordination</span>
           </div>
@@ -224,22 +225,22 @@ export const TransactionCoordinationPage: React.FC<Props> = ({
               </p>
 
               <div className="pt-3 flex flex-wrap items-center gap-4">
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-8 py-4 rounded-xl font-bold text-sm uppercase tracking-wider shadow-xl hover:shadow-2xl transition inline-flex items-center space-x-2.5 cursor-pointer"
+                  className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-8 py-4 rounded-xl font-bold text-sm uppercase tracking-wider shadow-xl hover:shadow-2xl transition inline-flex items-center space-x-2.5 cursor-pointer text-center"
                 >
                   <PhoneCall className="w-4 h-4" />
                   <span>BOOK A 15-MINUTE FIT CALL</span>
                   <ArrowRight className="w-4 h-4" />
-                </button>
+                </NavLink>
 
-                <button
+                <NavLink to="submit"
                   onClick={onSubmitDeal}
-                  className="bg-white/10 hover:bg-white/20 text-white px-7 py-4 rounded-xl font-bold text-sm border border-white/20 transition inline-flex items-center space-x-2 cursor-pointer"
+                  className="bg-white/10 hover:bg-white/20 text-white px-7 py-4 rounded-xl font-bold text-sm border border-white/20 transition inline-flex items-center space-x-2 cursor-pointer text-center normal-case"
                 >
                   <FileCheck2 className="w-4 h-4 text-[#0D9BA3]" />
                   <span>Submit a New Deal</span>
-                </button>
+                </NavLink>
               </div>
 
               <div className="pt-4 flex items-center space-x-6 text-xs text-slate-300 font-medium">
@@ -529,13 +530,13 @@ export const TransactionCoordinationPage: React.FC<Props> = ({
                 >
                   <span>Choose The Hometown Signature</span>
                 </a>
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="w-full bg-white/10 hover:bg-white/20 text-white py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer flex items-center justify-center space-x-2 border border-white/20"
+                  className="w-full bg-white/10 hover:bg-white/20 text-white py-3.5 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer flex items-center justify-center space-x-2 border border-white/20 text-center"
                 >
                   <PhoneCall className="w-4 h-4" />
                   <span>Book a 15-Minute Fit Call</span>
-                </button>
+                </NavLink>
                 </div>
               </div>
             </div>
@@ -745,33 +746,33 @@ export const TransactionCoordinationPage: React.FC<Props> = ({
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-9 py-4 rounded-xl font-bold text-sm uppercase tracking-wider shadow-2xl hover:shadow-orange-500/20 transition flex items-center justify-center space-x-2.5 cursor-pointer"
+              className="w-full sm:w-auto bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-9 py-4 rounded-xl font-bold text-sm uppercase tracking-wider shadow-2xl hover:shadow-orange-500/20 transition flex items-center justify-center space-x-2.5 cursor-pointer text-center"
             >
               <PhoneCall className="w-4 h-4" />
               <span>BOOK A 15-MINUTE FIT CALL</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </NavLink>
 
-            <button
+            <NavLink to="submit"
               onClick={onSubmitDeal}
-              className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-sm border border-white/20 transition flex items-center justify-center space-x-2 cursor-pointer"
+              className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-sm border border-white/20 transition flex items-center justify-center space-x-2 cursor-pointer text-center normal-case"
             >
               <FileCheck2 className="w-4 h-4 text-[#0D9BA3]" />
               <span>Submit a New Deal</span>
-            </button>
+            </NavLink>
           </div>
 
           <div className="pt-4 flex items-center justify-center space-x-6 text-xs text-slate-400 font-medium">
             <span>Direct Phone: <strong className="text-white">{PHONE_NUMBER}</strong></span>
             <span>·</span>
-            <button
+            <NavLink to="how"
               onClick={onOpenHowItWorks}
-              className="text-[#0D9BA3] hover:underline cursor-pointer"
+              className="text-[#0D9BA3] hover:underline cursor-pointer inline-block text-center normal-case"
             >
               See How HTC Works
-            </button>
+            </NavLink>
           </div>
 
         </div>

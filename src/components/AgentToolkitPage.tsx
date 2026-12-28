@@ -5,6 +5,7 @@ import { ToolkitUnlockForm } from './ToolkitUnlockForm';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { trackHtcEvent } from '../utils/analytics';
 import { TOOLKIT_TEASER } from '../data/toolkitBanner';
+import { NavLink } from './NavLink';
 
 interface Props {
   onGoHome: () => void;
@@ -166,7 +167,7 @@ export const AgentToolkitPage: React.FC<Props> = ({ onGoHome, onBookCall, onNavi
       <header className="bg-white border-b border-[#D8D2D4]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs font-bold text-slate-500 mb-6">
-            <button onClick={onGoHome} className="hover:text-[#0D9BA3] cursor-pointer">Home</button>
+            <NavLink to="home" onClick={onGoHome} className="hover:text-[#0D9BA3] cursor-pointer inline-block text-center normal-case">Home</NavLink>
             <span aria-hidden="true">→</span>
             <span className="text-[#3A2E29]">Free Agent Toolkit</span>
           </nav>
@@ -222,13 +223,13 @@ export const AgentToolkitPage: React.FC<Props> = ({ onGoHome, onBookCall, onNavi
               Book a 15-minute fit call and see how Hometown Transaction Coordinators handles contract to close.
             </p>
           </div>
-          <button
+          <NavLink to="book"
             onClick={onBookCall}
-            className="inline-flex items-center justify-center gap-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-3.5 rounded-xl font-black text-sm uppercase tracking-wider cursor-pointer"
+            className="inline-flex items-center justify-center gap-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-3.5 rounded-xl font-black text-sm uppercase tracking-wider cursor-pointer text-center"
           >
             <PhoneCall className="w-4 h-4" aria-hidden="true" />
             <span>Book a fit call</span>
-          </button>
+          </NavLink>
         </section>
       </div>
     </main>

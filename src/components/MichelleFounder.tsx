@@ -2,6 +2,7 @@ import React from 'react';
 import { Users, ArrowRight, UserCheck, ShieldCheck, Cpu, User } from 'lucide-react';
 import { MEET_MICHELLE_IMAGE } from '../data/content';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -186,14 +187,13 @@ export const MichelleFounder: React.FC<Props> = ({ onOpenAbout, onOpenMeetTheTri
 
             {/* Direct CTA: MEET THE TRIBE */}
             <div className="pt-2">
-              <button
-                type="button"
+              <NavLink to="team"
                 onClick={handleCta}
-                className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-sans font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition inline-flex items-center space-x-2.5 cursor-pointer"
+                className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-sans font-black text-xs sm:text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition inline-flex items-center space-x-2.5 cursor-pointer text-center"
               >
                 <span>{t.cta}</span>
                 <ArrowRight className="w-4 h-4 text-[#1A1412]" />
-              </button>
+              </NavLink>
             </div>
 
           </div>

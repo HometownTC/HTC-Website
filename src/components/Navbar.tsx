@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { Menu, X, ArrowRight, ChevronDown, Calculator, BookOpen, Download, HelpCircle, CalendarClock } from 'lucide-react';
 import { HEADER_LOGO_IMAGE } from '../data/content';
 import { Language } from '../types';
+import { NavLink } from './NavLink';
 
 interface Props {
   language?: Language;
@@ -99,7 +100,7 @@ export const Navbar: React.FC<Props> = ({
         <div className="flex items-center justify-between h-20">
           
           {/* Logo */}
-          <div className="flex items-center cursor-pointer group" onClick={() => handleLink(onGoHome)}>
+          <NavLink to="home" className="flex items-center cursor-pointer group" onClick={() => handleLink(onGoHome)}>
             <img
               src={HEADER_LOGO_IMAGE}
               alt="Hometown Transaction Coordinators"
@@ -108,34 +109,34 @@ export const Navbar: React.FC<Props> = ({
               className="h-12 sm:h-14 w-auto object-contain transition group-hover:opacity-90"
               referrerPolicy="no-referrer"
             />
-          </div>
+          </NavLink>
 
           {/* Desktop Nav Links */}
           <div className="hidden lg:flex items-center space-x-7 text-xs font-bold uppercase tracking-wider text-[#3A2E29]">
             
             {/* Services + Pricing */}
-            <button
+            <NavLink to="pricing"
               onClick={() => handleLink(onOpenServicesPricing || onOpenPricingPlans, 'what-we-handle')}
-              className="hover:text-[#075960] transition cursor-pointer"
+              className="hover:text-[#075960] transition cursor-pointer inline-block text-center normal-case"
             >
               {language === 'es' ? 'Servicios y Precios' : 'Services + Pricing'}
-            </button>
+            </NavLink>
 
             {/* How HTC Works */}
-            <button
+            <NavLink to="how"
               onClick={() => handleLink(onOpenHowItWorks, 'home-method')}
-              className="hover:text-[#075960] transition cursor-pointer"
+              className="hover:text-[#075960] transition cursor-pointer inline-block text-center normal-case"
             >
               {language === 'es' ? 'Cómo Funciona' : 'How HTC Works'}
-            </button>
+            </NavLink>
 
             {/* Why HTC */}
-            <button
+            <NavLink to="why"
               onClick={() => handleLink(onOpenWhyHtc, 'choose-path')}
-              className="hover:text-[#075960] transition cursor-pointer"
+              className="hover:text-[#075960] transition cursor-pointer inline-block text-center normal-case"
             >
               {language === 'es' ? 'Por Qué HTC' : 'Why HTC'}
-            </button>
+            </NavLink>
 
             {/* For Brokers */}
             <a href="/broker-support-desk/" className="hover:text-[#075960] transition normal-case">
@@ -152,15 +153,15 @@ export const Navbar: React.FC<Props> = ({
                 <span>{language === 'es' ? 'Recursos' : 'Resources'}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${resourcesDropdownOpen ? 'rotate-180 text-[#075960]' : ''}`} />
               </button>
-              {resourcesDropdownOpen && (
-                <div
+              {/* Always in the HTML so search engines can follow these links */}
+              <div
                   onMouseLeave={() => setResourcesDropdownOpen(false)}
-                  className="absolute top-full left-0 w-80 bg-white rounded-2xl shadow-2xl border border-[#D8D2D4] p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 space-y-1"
+                  className={`absolute top-full left-0 w-80 bg-white rounded-2xl shadow-2xl border border-[#D8D2D4] p-3 z-50 animate-in fade-in slide-in-from-top-2 duration-150 space-y-1 ${resourcesDropdownOpen ? '' : 'hidden'}`}
                 >
                   {/* 1. Run the Numbers */}
-                  <button
+                  <NavLink to="calculator"
                     onClick={() => handleLink(onOpenRoi)}
-                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer"
+                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer normal-case"
                   >
                     <div className="p-2 rounded-lg bg-[#20C5D2]/10 text-[#20C5D2] group-hover:bg-[#20C5D2] group-hover:text-white transition">
                       <Calculator className="w-4 h-4" />
@@ -173,7 +174,7 @@ export const Navbar: React.FC<Props> = ({
                         Agent Business Calculator
                       </div>
                     </div>
-                  </button>
+                  </NavLink>
 
                   {/* 1b. FAR/BAR Deadline Calculator (open to everyone) */}
                   <a
@@ -195,9 +196,9 @@ export const Navbar: React.FC<Props> = ({
                   </a>
 
                   {/* 2. The Hometown Brief */}
-                  <button
+                  <NavLink to="brief"
                     onClick={() => handleLink(onOpenBlog)}
-                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer"
+                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer normal-case"
                   >
                     <div className="p-2 rounded-lg bg-[#20C5D2]/10 text-[#20C5D2] group-hover:bg-[#20C5D2] group-hover:text-white transition">
                       <BookOpen className="w-4 h-4" />
@@ -210,12 +211,12 @@ export const Navbar: React.FC<Props> = ({
                         Our ongoing blog / SEO + AEO content library
                       </div>
                     </div>
-                  </button>
+                  </NavLink>
 
                   {/* 3. Free Guides + Downloads */}
-                  <button
+                  <NavLink to="guides"
                     onClick={() => handleLink(onOpenGuides || onOpenBlog)}
-                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer"
+                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer normal-case"
                   >
                     <div className="p-2 rounded-lg bg-[#20C5D2]/10 text-[#20C5D2] group-hover:bg-[#20C5D2] group-hover:text-white transition">
                       <Download className="w-4 h-4" />
@@ -228,12 +229,12 @@ export const Navbar: React.FC<Props> = ({
                         Checklists, guides, tools, and free community resources
                       </div>
                     </div>
-                  </button>
+                  </NavLink>
 
                   {/* 4. FAQ */}
-                  <button
+                  <NavLink to="faq"
                     onClick={() => handleLink(onOpenFaq)}
-                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer"
+                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer normal-case"
                   >
                     <div className="p-2 rounded-lg bg-[#20C5D2]/10 text-[#20C5D2] group-hover:bg-[#20C5D2] group-hover:text-white transition">
                       <HelpCircle className="w-4 h-4" />
@@ -246,9 +247,8 @@ export const Navbar: React.FC<Props> = ({
                         Frequently asked questions & answers
                       </div>
                     </div>
-                  </button>
+                  </NavLink>
                 </div>
-              )}
             </div>
 
             {/* Meet the Team Dropdown */}
@@ -261,15 +261,15 @@ export const Navbar: React.FC<Props> = ({
                 <span>{language === 'es' ? 'Nuestro Equipo' : 'Meet the Team'}</span>
                 <ChevronDown className={`w-3.5 h-3.5 transition-transform ${teamDropdownOpen ? 'rotate-180 text-[#075960]' : ''}`} />
               </button>
-              {teamDropdownOpen && (
-                <div
+              {/* Always in the HTML so search engines can follow these links */}
+              <div
                   onMouseLeave={() => setTeamDropdownOpen(false)}
-                  className="absolute top-full right-0 w-64 bg-white rounded-2xl shadow-2xl border border-[#D8D2D4] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 space-y-1"
+                  className={`absolute top-full right-0 w-64 bg-white rounded-2xl shadow-2xl border border-[#D8D2D4] p-2 z-50 animate-in fade-in slide-in-from-top-2 duration-150 space-y-1 ${teamDropdownOpen ? '' : 'hidden'}`}
                 >
                   {/* Meet Michelle */}
-                  <button
+                  <NavLink to="about"
                     onClick={() => handleLink(onOpenMeetMichelle || onOpenAbout, 'michelle')}
-                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer"
+                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer normal-case"
                   >
                     <div>
                       <div className="text-xs font-bold text-[#3A2E29] group-hover:text-[#075960] transition normal-case">
@@ -279,12 +279,12 @@ export const Navbar: React.FC<Props> = ({
                         {language === 'es' ? 'Historia de la fundadora con +30 años en Florida' : 'Founder story & 30+ year Florida roots'}
                       </div>
                     </div>
-                  </button>
+                  </NavLink>
 
                   {/* Meet the Tribe */}
-                  <button
+                  <NavLink to="team"
                     onClick={() => handleLink(onOpenMeetTheTribe)}
-                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer"
+                    className="w-full text-left p-3 rounded-xl hover:bg-[#EEEAEB] transition group flex items-start space-x-3 cursor-pointer normal-case"
                   >
                     <div>
                       <div className="text-xs font-bold text-[#3A2E29] group-hover:text-[#075960] transition normal-case">
@@ -294,31 +294,30 @@ export const Navbar: React.FC<Props> = ({
                         {language === 'es' ? 'Su TC principal y equipo dedicado en Florida' : 'Your Lead TC & Dedicated Hometown Team'}
                       </div>
                     </div>
-                  </button>
+                  </NavLink>
                 </div>
-              )}
             </div>
           </div>
 
           {/* Action CTAs */}
           <div className="hidden lg:flex items-center space-x-4">
-            <button
+            <NavLink to="book"
               onClick={() => handleLink(onBookCall)}
-              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center space-x-2 cursor-pointer"
+              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-5 py-2.5 rounded-xl font-black text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center space-x-2 cursor-pointer text-center"
             >
               <span>{language === 'es' ? 'AGENDAR LLAMADA DE 15 MIN' : 'BOOK A 15-MINUTE FIT CALL'}</span>
               <ArrowRight className="w-3.5 h-3.5 text-[#1A1412]" />
-            </button>
+            </NavLink>
           </div>
 
           {/* Mobile Menu Toggle */}
           <div className="flex lg:hidden items-center space-x-2.5">
-            <button
+            <NavLink to="book"
               onClick={() => handleLink(onBookCall)}
-              className="min-h-[44px] px-3.5 py-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] text-xs font-black rounded-xl uppercase tracking-wider shadow-sm flex items-center justify-center transition active:scale-95 cursor-pointer"
+              className="min-h-[44px] px-3.5 py-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] text-xs font-black rounded-xl uppercase tracking-wider shadow-sm flex items-center justify-center transition active:scale-95 cursor-pointer text-center"
             >
               {language === 'es' ? 'Agendar Llamada' : 'Book Fit Call'}
-            </button>
+            </NavLink>
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
@@ -335,26 +334,26 @@ export const Navbar: React.FC<Props> = ({
       {mobileMenuOpen && (
         <div className="lg:hidden bg-[#EEEAEB] border-b border-[#D8D2D4] px-4 pt-3 pb-6 space-y-4 max-h-[80vh] overflow-y-auto">
           <div className="space-y-2 text-sm font-bold text-[#3A2E29]">
-            <button
+            <NavLink to="pricing"
               onClick={() => handleLink(onOpenServicesPricing || onOpenPricingPlans, 'what-we-handle')}
               className="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-white transition text-xs uppercase tracking-wider"
             >
               {language === 'es' ? 'Servicios y Precios' : 'Services + Pricing'}
-            </button>
+            </NavLink>
 
-            <button
+            <NavLink to="how"
               onClick={() => handleLink(onOpenHowItWorks, 'home-method')}
               className="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-white transition text-xs uppercase tracking-wider"
             >
               {language === 'es' ? 'Cómo Funciona' : 'How HTC Works'}
-            </button>
+            </NavLink>
 
-            <button
+            <NavLink to="why"
               onClick={() => handleLink(onOpenWhyHtc, 'choose-path')}
               className="block w-full text-left py-2.5 px-3 rounded-lg hover:bg-white transition text-xs uppercase tracking-wider"
             >
               {language === 'es' ? 'Por Qué HTC' : 'Why HTC'}
-            </button>
+            </NavLink>
 
             <a
               href="/broker-support-desk/"
@@ -368,9 +367,9 @@ export const Navbar: React.FC<Props> = ({
                 {language === 'es' ? 'Recursos' : 'Resources'}
               </div>
               <div className="space-y-1">
-                <button
+                <NavLink to="calculator"
                   onClick={() => handleLink(onOpenRoi)}
-                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition"
+                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition normal-case"
                 >
                   <div className="text-xs font-bold text-[#3A2E29]">
                     {language === 'es' ? 'Calculadora de Negocio' : 'Run the Numbers'}
@@ -378,7 +377,7 @@ export const Navbar: React.FC<Props> = ({
                   <div className="text-[11px] text-slate-500">
                     {language === 'es' ? 'Calculadora de ROI para Agentes' : 'Agent Business Calculator'}
                   </div>
-                </button>
+                </NavLink>
 
                 <a
                   href="/farbar-timeline-calculator/"
@@ -392,19 +391,19 @@ export const Navbar: React.FC<Props> = ({
                   </div>
                 </a>
 
-                <button
+                <NavLink to="brief"
                   onClick={() => handleLink(onOpenBlog)}
-                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition"
+                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition normal-case"
                 >
                   <div className="text-xs font-bold text-[#3A2E29]">The Hometown Brief</div>
                   <div className="text-[11px] text-slate-500">
                     {language === 'es' ? 'Biblioteca de artículos operativos para Florida' : 'Our ongoing blog / SEO + AEO content library'}
                   </div>
-                </button>
+                </NavLink>
 
-                <button
+                <NavLink to="guides"
                   onClick={() => handleLink(onOpenGuides || onOpenBlog)}
-                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition"
+                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition normal-case"
                 >
                   <div className="text-xs font-bold text-[#3A2E29]">
                     {language === 'es' ? 'Guías y Recursos Gratis' : 'Free Guides + Downloads'}
@@ -412,11 +411,11 @@ export const Navbar: React.FC<Props> = ({
                   <div className="text-[11px] text-slate-500">
                     {language === 'es' ? 'Listas de control, plantillas y herramientas' : 'Checklists, guides, tools, and free community resources'}
                   </div>
-                </button>
+                </NavLink>
 
-                <button
+                <NavLink to="faq"
                   onClick={() => handleLink(onOpenFaq)}
-                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition"
+                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition normal-case"
                 >
                   <div className="text-xs font-bold text-[#3A2E29]">
                     {language === 'es' ? 'Preguntas Frecuentes (FAQ)' : 'FAQ'}
@@ -424,7 +423,7 @@ export const Navbar: React.FC<Props> = ({
                   <div className="text-[11px] text-slate-500">
                     {language === 'es' ? 'Respuestas a dudas comunes sobre el servicio' : 'Frequently asked questions & answers'}
                   </div>
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -433,9 +432,9 @@ export const Navbar: React.FC<Props> = ({
                 {language === 'es' ? 'Nuestro Equipo' : 'Meet the Team'}
               </div>
               <div className="space-y-1">
-                <button
+                <NavLink to="about"
                   onClick={() => handleLink(onOpenMeetMichelle || onOpenAbout, 'michelle')}
-                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition"
+                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition normal-case"
                 >
                   <div className="text-xs font-bold text-[#3A2E29]">
                     {language === 'es' ? 'Conoce a Michelle' : 'Meet Michelle'}
@@ -443,11 +442,11 @@ export const Navbar: React.FC<Props> = ({
                   <div className="text-[11px] text-slate-500">
                     {language === 'es' ? 'Fundadora y +30 años de raíces en Florida' : 'Founder & 30+ year Florida roots'}
                   </div>
-                </button>
+                </NavLink>
 
-                <button
+                <NavLink to="team"
                   onClick={() => handleLink(onOpenMeetTheTribe)}
-                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition"
+                  className="block w-full text-left py-2 px-3 rounded-lg hover:bg-white transition normal-case"
                 >
                   <div className="text-xs font-bold text-[#3A2E29]">
                     {language === 'es' ? 'Conoce al Equipo' : 'Meet the Tribe'}
@@ -455,18 +454,18 @@ export const Navbar: React.FC<Props> = ({
                   <div className="text-[11px] text-slate-500">
                     {language === 'es' ? 'Su TC principal y equipo dedicado' : 'Your Lead TC & Dedicated Hometown Team'}
                   </div>
-                </button>
+                </NavLink>
               </div>
             </div>
 
             <div className="pt-2">
-              <button
+              <NavLink to="book"
                 onClick={() => handleLink(onBookCall)}
-                className="w-full bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] py-3 rounded-xl font-black text-xs uppercase tracking-wider text-center shadow-md cursor-pointer"
+                className="w-full bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] py-3 rounded-xl font-black text-xs uppercase tracking-wider text-center shadow-md cursor-pointer inline-block"
                 aria-label="Book a 15-Minute Fit Call"
               >
                 {language === 'es' ? 'AGENDAR LLAMADA DE 15 MIN' : 'BOOK A 15-MINUTE FIT CALL'}
-              </button>
+              </NavLink>
             </div>
           </div>
         </div>

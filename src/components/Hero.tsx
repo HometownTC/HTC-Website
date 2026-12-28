@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { FOUNDER_IMAGE } from '../data/content';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -89,21 +90,21 @@ export const Hero: React.FC<Props> = ({ onBookCall, onExploreServices, onSeeHowI
 
             {/* Actions */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-              <button
+              <NavLink to="book"
                 onClick={onBookCall}
-                className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2 group cursor-pointer"
+                className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2 group cursor-pointer text-center"
               >
                 <span>{t.cta}</span>
                 <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-              </button>
+              </NavLink>
 
-              <button
+              <NavLink to="pricing"
                 onClick={handleSecondaryClick}
-                className="text-[#3A2E29] hover:text-[#075960] font-bold text-sm underline underline-offset-4 transition flex items-center justify-center space-x-1.5 py-2 cursor-pointer"
+                className="text-[#3A2E29] hover:text-[#075960] font-bold text-sm underline underline-offset-4 transition flex items-center justify-center space-x-1.5 py-2 cursor-pointer text-center normal-case"
               >
                 <span>{t.cta2}</span>
                 <ArrowRight className="w-4 h-4 text-[#075960]" />
-              </button>
+              </NavLink>
             </div>
 
           </div>

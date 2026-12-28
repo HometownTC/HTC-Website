@@ -2,6 +2,7 @@ import React from 'react';
 import { CalendarDays, Check, PhoneCall, X } from 'lucide-react';
 import { PHONE_NUMBER } from '../data/content';
 import { BROKER_DESK_ANSWER, BROKER_DESK_FAQS } from '../data/brokerSupportDesk';
+import { NavLink } from './NavLink';
 
 interface Props {
   onGoHome: () => void;
@@ -59,7 +60,7 @@ export const BrokerSupportDeskPage: React.FC<Props> = ({ onGoHome }) => (
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center">
         <div className="space-y-6">
           <nav aria-label="Breadcrumb" className="text-sm text-[#20C5D2]">
-            <button onClick={onGoHome} className="hover:text-white cursor-pointer">Home</button>
+            <NavLink to="home" onClick={onGoHome} className="hover:text-white cursor-pointer inline-block text-center normal-case">Home</NavLink>
             <span className="mx-2">/</span>
             <span className="text-white">Broker Support Desk</span>
           </nav>

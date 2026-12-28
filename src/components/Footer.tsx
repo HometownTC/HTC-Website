@@ -2,6 +2,8 @@ import React from 'react';
 import { Phone, Mail, Clock, ArrowRight } from 'lucide-react';
 import { PHONE_NUMBER, EMAIL_ADDRESS, OFFICE_HOURS, FOOTER_LOGO_IMAGE } from '../data/content';
 import { Language } from '../types';
+import { NavLink } from './NavLink';
+import { SERVICE_AREA_LINKS } from '../data/serviceAreas';
 
 interface Props {
   onBookCall: () => void;
@@ -31,6 +33,8 @@ interface Props {
   onOpenTcWorkshop?: () => void;
   language?: Language;
   onLanguageChange?: (lang: Language) => void;
+  /** The same page in the other language, when it has one. */
+  languageHref?: string;
 }
 
 export const Footer: React.FC<Props> = ({
@@ -60,7 +64,8 @@ export const Footer: React.FC<Props> = ({
   onOpenGuides,
   onOpenTcWorkshop,
   language = 'en',
-  onLanguageChange
+  onLanguageChange,
+  languageHref
 }) => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
@@ -77,7 +82,7 @@ export const Footer: React.FC<Props> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-[#20C5D2]/30">
           
           {/* Brand Info & Founder Sign-Off */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="lg:col-span-3 space-y-5">
             <div
               className="flex items-center cursor-pointer group"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -117,7 +122,8 @@ export const Footer: React.FC<Props> = ({
             </div>
             <ul className="space-y-2 text-slate-300 font-medium text-xs">
               <li>
-                <button
+                <NavLink
+                  to="pricing"
                   onClick={() => {
                     if (onOpenPricingPlans) {
                       onOpenPricingPlans();
@@ -125,13 +131,14 @@ export const Footer: React.FC<Props> = ({
                       onOpenServicesPricing();
                     }
                   }}
-                  className="hover:text-white transition cursor-pointer text-left"
+                  className="hover:text-white transition cursor-pointer inline-block text-left"
                 >
                   {language === 'es' ? 'Servicios y Precios' : 'Services + Pricing'}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
+                <NavLink
+                  to="how"
                   onClick={() => {
                     if (onOpenHowItWorks) {
                       onOpenHowItWorks();
@@ -139,15 +146,25 @@ export const Footer: React.FC<Props> = ({
                       scrollToSection('home-method');
                     }
                   }}
-                  className="hover:text-white transition cursor-pointer text-left"
+                  className="hover:text-white transition cursor-pointer inline-block text-left"
                 >
                   {language === 'es' ? 'Cómo Funciona HTC' : 'How HTC Works'}
-                </button>
+                </NavLink>
               </li>
               <li>
                 <a href="/broker-support-desk/" className="hover:text-white transition">
                   {language === 'es' ? 'Revisión de Expedientes para Brokers' : 'Broker File Review'}
                 </a>
+              </li>
+              <li>
+                <NavLink to="realtorTc" onClick={onOpenRealtorTc} className="hover:text-white transition">
+                  {language === 'es' ? 'Para Realtors' : 'For Realtors'}
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="whoWeSupport" onClick={onOpenWhoWeSupport} className="hover:text-white transition">
+                  {language === 'es' ? 'A Quién Apoyamos' : 'Who We Support'}
+                </NavLink>
               </li>
             </ul>
           </div>
@@ -159,7 +176,8 @@ export const Footer: React.FC<Props> = ({
             </div>
             <ul className="space-y-2 text-slate-300 font-medium text-xs">
               <li>
-                <button
+                <NavLink
+                  to="why"
                   onClick={() => {
                     if (onOpenWhyHtc) {
                       onOpenWhyHtc();
@@ -167,13 +185,14 @@ export const Footer: React.FC<Props> = ({
                       scrollToSection('choose-path');
                     }
                   }}
-                  className="hover:text-white transition cursor-pointer text-left"
+                  className="hover:text-white transition cursor-pointer inline-block text-left"
                 >
                   {language === 'es' ? 'Por Qué HTC' : 'Why HTC'}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
+                <NavLink
+                  to="about"
                   onClick={() => {
                     if (onOpenMeetMichelle) {
                       onOpenMeetMichelle();
@@ -183,13 +202,14 @@ export const Footer: React.FC<Props> = ({
                       scrollToSection('michelle');
                     }
                   }}
-                  className="hover:text-white transition cursor-pointer text-left"
+                  className="hover:text-white transition cursor-pointer inline-block text-left"
                 >
                   {language === 'es' ? 'Conoce a Michelle' : 'Meet Michelle'}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
+                <NavLink
+                  to="team"
                   onClick={() => {
                     if (onOpenMeetTheTribe) {
                       onOpenMeetTheTribe();
@@ -199,34 +219,42 @@ export const Footer: React.FC<Props> = ({
                       scrollToSection('michelle');
                     }
                   }}
-                  className="hover:text-white transition cursor-pointer text-left text-[#20C5D2] font-bold"
+                  className="hover:text-white transition cursor-pointer inline-block text-left text-[#20C5D2] font-bold"
                 >
                   {language === 'es' ? 'Conoce al Equipo' : 'Meet the Tribe'}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
+                <NavLink
+                  to="brief"
                   onClick={onOpenBlog || onOpenRoi}
-                  className="hover:text-white transition cursor-pointer text-left"
+                  className="hover:text-white transition cursor-pointer inline-block text-left"
                 >
                   The Hometown Brief
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
+                <NavLink
+                  to="guides"
                   onClick={onOpenGuides || onOpenBlog}
-                  className="hover:text-white transition cursor-pointer text-left text-[#20C5D2] font-bold"
+                  className="hover:text-white transition cursor-pointer inline-block text-left text-[#20C5D2] font-bold"
                 >
                   {language === 'es' ? 'Guías Gratis y Descargas' : 'Free Guides + Downloads'}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
+                <NavLink
+                  to="calculator"
                   onClick={onOpenRoi}
-                  className="hover:text-white transition cursor-pointer text-left"
+                  className="hover:text-white transition cursor-pointer inline-block text-left"
                 >
                   {language === 'es' ? 'Calculadora de ROI' : 'Run the Numbers'}
-                </button>
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="reviews" onClick={onOpenReviews} className="hover:text-white transition">
+                  {language === 'es' ? 'Reseñas de Agentes' : 'Agent Reviews'}
+                </NavLink>
               </li>
             </ul>
           </div>
@@ -238,26 +266,28 @@ export const Footer: React.FC<Props> = ({
             </div>
             <ul className="space-y-2 text-slate-300 font-medium text-xs">
               <li>
-                <button
+                <NavLink
+                  to="submit"
                   onClick={onSubmitDeal}
-                  className="hover:text-white transition cursor-pointer text-left text-[#FE7311] font-bold"
+                  className="hover:text-white transition cursor-pointer inline-block text-left text-[#FE7311] font-bold"
                 >
                   {language === 'es' ? 'Enviar una Transacción' : 'Submit a New Deal'}
-                </button>
+                </NavLink>
               </li>
               <li>
-                <button
+                <NavLink
+                  href={languageHref ?? (language === 'es' ? '/' : '/es/')}
                   onClick={() => onLanguageChange && onLanguageChange(language === 'en' ? 'es' : 'en')}
-                  className="hover:text-white transition cursor-pointer text-left text-slate-300 font-medium"
+                  className="hover:text-white transition cursor-pointer inline-block text-left text-slate-300 font-medium"
                 >
                   {language === 'es' ? 'English (Inglés)' : 'Español (Spanish)'}
-                </button>
+                </NavLink>
               </li>
             </ul>
           </div>
 
           {/* Column 4: Contact */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <div className="font-sans font-extrabold text-white text-xs uppercase tracking-wider">
               {language === 'es' ? 'Contacto' : 'Contact'}
             </div>
@@ -275,7 +305,7 @@ export const Footer: React.FC<Props> = ({
                 <Mail className="w-3.5 h-3.5 text-[#FE7311] flex-shrink-0" />
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
-                  className="hover:text-white transition truncate"
+                  className="hover:text-white transition min-w-0 [overflow-wrap:anywhere]"
                 >
                   {EMAIL_ADDRESS}
                 </a>
@@ -290,6 +320,22 @@ export const Footer: React.FC<Props> = ({
           </div>
 
         </div>
+
+        {/* Areas We Serve: real links so people and search engines can reach every local page */}
+        <nav aria-label={language === 'es' ? 'Áreas que servimos' : 'Areas we serve'} className="space-y-3">
+          <div className="font-sans font-extrabold text-white text-xs uppercase tracking-wider">
+            {language === 'es' ? 'Áreas Que Servimos' : 'Areas We Serve'}
+          </div>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2 text-slate-300 font-medium text-xs">
+            {SERVICE_AREA_LINKS.map((area) => (
+              <li key={area.href}>
+                <a href={area.href} className="hover:text-white transition inline-block py-0.5">
+                  {area.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         {/* Legal & Administrative Disclaimer */}
         <div className="pt-6 pb-4 border-t border-white/10 text-[11px] text-slate-400 leading-relaxed font-normal space-y-2">
