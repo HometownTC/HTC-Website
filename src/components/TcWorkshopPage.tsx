@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import { EMAIL_ADDRESS } from '../data/content';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 interface Props {
   language?: Language;
@@ -269,13 +270,13 @@ export const TcWorkshopPage: React.FC<Props> = ({ language = 'en', onGoHome, onB
       {/* Top Breadcrumb Nav */}
       <div className="bg-[#3A2E29] text-white py-3 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between text-xs">
-          <button
+          <NavLink to="home"
             onClick={onGoHome}
-            className="flex items-center space-x-2 text-slate-300 hover:text-white transition cursor-pointer"
+            className="flex items-center space-x-2 text-slate-300 hover:text-white transition cursor-pointer text-center normal-case"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>{c.back}</span>
-          </button>
+          </NavLink>
           <div className="flex items-center space-x-4">
             <a href={language === 'es' ? '/es/tcworkshop/afiliados/' : '/tcworkshop/affiliates/'} className="text-[#FDBB16] hover:underline font-bold">{c.affNav}</a>
             <span className="text-slate-400 hidden sm:inline">{c.questions}</span>
@@ -307,13 +308,13 @@ export const TcWorkshopPage: React.FC<Props> = ({ language = 'en', onGoHome, onB
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
             <EnrollButton />
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4 rounded-xl font-bold text-sm tracking-wide transition cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4 rounded-xl font-bold text-sm tracking-wide transition cursor-pointer text-center normal-case"
             >
               <MessageSquare className="w-4 h-4 text-[#0D9BA3]" />
               <span>{c.askFirst}</span>
-            </button>
+            </NavLink>
           </div>
           <p className="text-xs sm:text-sm text-[#FDBB16] font-semibold">{c.ctaNote}</p>
 

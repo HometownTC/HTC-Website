@@ -25,6 +25,7 @@ import {
   AlertCircle
 } from 'lucide-react';
 import { PHONE_NUMBER, EMAIL_ADDRESS, MEET_MICHELLE_IMAGE } from '../data/content';
+import { NavLink } from './NavLink';
 
 interface Props {
   onBookCall: () => void;
@@ -67,7 +68,7 @@ export const BrowardTransactionCoordinatorPage: React.FC<Props> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
           <div className="flex items-center space-x-2 text-xs font-semibold text-[#20C5D2] tracking-widest uppercase mb-4">
-            <button onClick={onGoHome} className="hover:text-white transition cursor-pointer">Home</button>
+            <NavLink to="home" onClick={onGoHome} className="hover:text-white transition cursor-pointer inline-block text-center normal-case">Home</NavLink>
             <span>/</span>
             <span className="text-white">Broward County Transaction Coordinator</span>
           </div>
@@ -88,21 +89,21 @@ export const BrowardTransactionCoordinatorPage: React.FC<Props> = ({
             </p>
 
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-              <button
+              <NavLink to="book"
                 onClick={onBookCall}
-                className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-7 py-4 rounded-xl font-bold text-sm tracking-wide transition shadow-xl hover:shadow-[#FE7311]/25 transform hover:-translate-y-0.5 cursor-pointer"
+                className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-7 py-4 rounded-xl font-bold text-sm tracking-wide transition shadow-xl hover:shadow-[#FE7311]/25 transform hover:-translate-y-0.5 cursor-pointer text-center normal-case"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>BOOK A 15-MINUTE FIT CALL</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
-              </button>
-              <button
+              </NavLink>
+              <NavLink to="submit"
                 onClick={onSubmitDeal}
-                className="inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4 rounded-xl font-bold text-sm tracking-wide transition cursor-pointer backdrop-blur-sm"
+                className="inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4 rounded-xl font-bold text-sm tracking-wide transition cursor-pointer backdrop-blur-sm text-center normal-case"
               >
                 <FileCheck2 className="w-4 h-4 text-[#075960]" />
                 <span>Submit a New Deal</span>
-              </button>
+              </NavLink>
             </div>
           </div>
         </div>
@@ -183,13 +184,13 @@ export const BrowardTransactionCoordinatorPage: React.FC<Props> = ({
               </div>
 
               <div className="pt-4 border-t border-[#D8D2D4]">
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="text-xs font-bold text-[#075960] hover:text-[#0b8288] inline-flex items-center space-x-1.5 group cursor-pointer"
+                  className="text-xs font-bold text-[#075960] hover:text-[#0b8288] inline-flex items-center space-x-1.5 group cursor-pointer text-center normal-case"
                 >
                   <span>Discuss Solo Agent Workflow</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -220,13 +221,13 @@ export const BrowardTransactionCoordinatorPage: React.FC<Props> = ({
               </div>
 
               <div className="pt-4 border-t border-[#D8D2D4]">
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="text-xs font-bold text-[#C84600] hover:text-[#d45e0c] inline-flex items-center space-x-1.5 group cursor-pointer"
+                  className="text-xs font-bold text-[#C84600] hover:text-[#d45e0c] inline-flex items-center space-x-1.5 group cursor-pointer text-center normal-case"
                 >
                   <span>BOOK A 15-MINUTE FIT CALL</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -388,36 +389,36 @@ export const BrowardTransactionCoordinatorPage: React.FC<Props> = ({
             {onOpenMiamiDadeTc && (
               <div className="flex-shrink-0">
                 Operating across Miami-Dade?{' '}
-                <button
+                <NavLink to="miamiDade"
                   onClick={onOpenMiamiDadeTc}
-                  className="text-[#FE7311] font-bold hover:underline cursor-pointer"
+                  className="text-[#FE7311] font-bold hover:underline cursor-pointer inline-block text-center normal-case"
                 >
                   Miami-Dade County TC →
-                </button>
+                </NavLink>
               </div>
             )}
             {onOpenMiamiDadeTc && onOpenMiamiTc && <span className="hidden sm:inline-block text-slate-300">•</span>}
             {onOpenMiamiTc && (
               <div className="flex-shrink-0">
                 Downtown Miami Condos?{' '}
-                <button
+                <NavLink to="miami"
                   onClick={onOpenMiamiTc}
-                  className="text-[#20C5D2] font-bold hover:underline cursor-pointer"
+                  className="text-[#20C5D2] font-bold hover:underline cursor-pointer inline-block text-center normal-case"
                 >
                   City of Miami TC →
-                </button>
+                </NavLink>
               </div>
             )}
             {onOpenSouthFloridaTc && <span className="hidden sm:inline-block text-slate-300">•</span>}
             {onOpenSouthFloridaTc && (
               <div className="flex-shrink-0">
                 Regional Hub:{' '}
-                <button
+                <NavLink to="southFlorida"
                   onClick={onOpenSouthFloridaTc}
-                  className="text-[#3A2E29] font-bold hover:underline cursor-pointer"
+                  className="text-[#3A2E29] font-bold hover:underline cursor-pointer inline-block text-center normal-case"
                 >
                   South Florida Regional TC →
-                </button>
+                </NavLink>
               </div>
             )}
           </div>
@@ -446,24 +447,24 @@ export const BrowardTransactionCoordinatorPage: React.FC<Props> = ({
             </p>
 
             <div className="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
-              <button
+              <NavLink to="book"
                 onClick={onBookCall}
-                className="w-full sm:w-auto px-8 py-4 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-xl hover:shadow-[#FE7311]/25 cursor-pointer"
+                className="w-full sm:w-auto px-8 py-4 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-xl hover:shadow-[#FE7311]/25 cursor-pointer inline-block text-center"
               >
                 BOOK A 15-MINUTE FIT CALL
-              </button>
-              <button
+              </NavLink>
+              <NavLink to="submit"
                 onClick={onSubmitDeal}
-                className="w-full sm:w-auto px-7 py-4 bg-[#20C5D2] hover:bg-[#0b868d] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer shadow-md"
+                className="w-full sm:w-auto px-7 py-4 bg-[#20C5D2] hover:bg-[#0b868d] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer shadow-md inline-block text-center"
               >
                 Submit a New Deal
-              </button>
-              <button
+              </NavLink>
+              <NavLink to="pricing"
                 onClick={onOpenPricing}
-                className="w-full sm:w-auto px-7 py-4 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer border border-white/20"
+                className="w-full sm:w-auto px-7 py-4 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer border border-white/20 inline-block text-center"
               >
                 View The Hometown Signature ($495)
-              </button>
+              </NavLink>
             </div>
 
             <div className="pt-4 flex flex-wrap justify-center items-center gap-4 text-xs text-slate-400">

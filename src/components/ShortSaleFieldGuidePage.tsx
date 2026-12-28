@@ -3,6 +3,7 @@ import { Download, PhoneCall, CheckCircle2 } from 'lucide-react';
 import { ToolkitUnlockForm } from './ToolkitUnlockForm';
 import { usePageSeo } from '../hooks/usePageSeo';
 import { trackHtcEvent } from '../utils/analytics';
+import { NavLink } from './NavLink';
 
 interface Props {
   // 'guide' = the 15-page Field Guide page; 'log' = the one-page Weekly Follow-Up Log page
@@ -132,7 +133,7 @@ export const ShortSaleFieldGuidePage: React.FC<Props> = ({ variant = 'guide', on
       <header className="border-b border-[#D8D2D4] bg-[#FAF8F5]">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 mb-6">
-            <button onClick={onGoHome} className="hover:text-[#0D9BA3] cursor-pointer">Home</button>
+            <NavLink to="home" onClick={onGoHome} className="hover:text-[#0D9BA3] cursor-pointer inline-block text-center normal-case">Home</NavLink>
             <span aria-hidden="true">→</span>
             <a href="/resources/free-guides-downloads/" onClick={go('/resources/free-guides-downloads/')} className="hover:text-[#0D9BA3]">Free Agent Toolkit</a>
             <span aria-hidden="true">→</span>

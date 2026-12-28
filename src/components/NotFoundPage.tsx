@@ -1,5 +1,6 @@
 import React from 'react';
 import { Home, ArrowRight, HelpCircle, PhoneCall, FileText } from 'lucide-react';
+import { NavLink } from './NavLink';
 
 interface Props {
   onGoHome: () => void;
@@ -45,24 +46,24 @@ export const NotFoundPage: React.FC<Props> = ({
 
         {/* Primary CTA: Go to Home Page */}
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
+          <NavLink to="home"
             onClick={onGoHome}
             id="not-found-return-home-btn"
-            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#FE7311]/90 text-[#1A1412] font-black font-bold px-7 py-3.5 rounded-xl shadow-md transition-colors text-sm"
+            className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#FE7311]/90 text-[#1A1412] font-black font-bold px-7 py-3.5 rounded-xl shadow-md transition-colors text-sm text-center normal-case"
           >
             <Home className="w-4 h-4" />
             <span>Return to Home Page</span>
-          </button>
+          </NavLink>
 
           {onBookCall && (
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
               id="not-found-book-call-btn"
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#3A2E29] hover:bg-[#3A2E29]/90 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#3A2E29] hover:bg-[#3A2E29]/90 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm text-center normal-case"
             >
               <PhoneCall className="w-4 h-4" />
               <span>Book a 15-Minute Fit Call</span>
-            </button>
+            </NavLink>
           )}
         </div>
 
@@ -73,30 +74,30 @@ export const NotFoundPage: React.FC<Props> = ({
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 text-xs sm:text-sm font-semibold">
             {onOpenPricing && (
-              <button
+              <NavLink to="pricing"
                 onClick={onOpenPricing}
-                className="inline-flex items-center space-x-1.5 text-[#3A2E29] hover:text-[#FE7311] transition py-1.5 px-3 rounded-lg hover:bg-slate-100"
+                className="inline-flex items-center space-x-1.5 text-[#3A2E29] hover:text-[#FE7311] transition py-1.5 px-3 rounded-lg hover:bg-slate-100 text-center normal-case"
               >
                 <FileText className="w-3.5 h-3.5 text-[#20C5D2]" />
                 <span>Services & Pricing</span>
-              </button>
+              </NavLink>
             )}
             {onOpenFaq && (
-              <button
+              <NavLink to="faq"
                 onClick={onOpenFaq}
-                className="inline-flex items-center space-x-1.5 text-[#3A2E29] hover:text-[#FE7311] transition py-1.5 px-3 rounded-lg hover:bg-slate-100"
+                className="inline-flex items-center space-x-1.5 text-[#3A2E29] hover:text-[#FE7311] transition py-1.5 px-3 rounded-lg hover:bg-slate-100 text-center normal-case"
               >
                 <HelpCircle className="w-3.5 h-3.5 text-[#20C5D2]" />
                 <span>Frequently Asked Questions</span>
-              </button>
+              </NavLink>
             )}
-            <button
+            <NavLink to="home"
               onClick={onGoHome}
-              className="inline-flex items-center space-x-1 text-[#20C5D2] hover:underline py-1.5 px-3"
+              className="inline-flex items-center space-x-1 text-[#20C5D2] hover:underline py-1.5 px-3 text-center normal-case"
             >
               <span>Explore All Pages</span>
               <ArrowRight className="w-3 h-3" />
-            </button>
+            </NavLink>
           </div>
         </div>
 

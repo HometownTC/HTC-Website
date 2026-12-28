@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { LocationPageConfig } from '../data/locationData';
 import { PHONE_NUMBER, EMAIL_ADDRESS } from '../data/content';
+import { NavLink } from './NavLink';
 
 interface Props {
   data: LocationPageConfig;
@@ -37,9 +38,9 @@ export const DynamicLocationPage: React.FC<Props> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb */}
           <div className="flex items-center space-x-2 text-xs font-semibold text-[#20C5D2] tracking-widest uppercase mb-4">
-            <button onClick={onGoHome} className="hover:text-white transition cursor-pointer">
+            <NavLink to="home" onClick={onGoHome} className="hover:text-white transition cursor-pointer inline-block text-center normal-case">
               Home
-            </button>
+            </NavLink>
             <span>/</span>
             <span className="text-white">{data.breadcrumbLabel}</span>
           </div>
@@ -60,19 +61,19 @@ export const DynamicLocationPage: React.FC<Props> = ({
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-2">
-              <button
+              <NavLink to="book"
                 onClick={onBookCall}
-                className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition shadow-lg flex items-center justify-center space-x-2 cursor-pointer"
+                className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider transition shadow-lg flex items-center justify-center space-x-2 cursor-pointer text-center"
               >
                 <span>BOOK A 15-MINUTE FIT CALL</span>
                 <ArrowRight className="w-4 h-4 text-[#1A1412]" />
-              </button>
-              <button
+              </NavLink>
+              <NavLink to="submit"
                 onClick={onSubmitDeal}
-                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center space-x-2 cursor-pointer"
+                className="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider transition flex items-center justify-center space-x-2 cursor-pointer text-center"
               >
                 <span>SUBMIT A DEAL</span>
-              </button>
+              </NavLink>
             </div>
           </div>
         </div>
@@ -443,18 +444,18 @@ export const DynamicLocationPage: React.FC<Props> = ({
             Start with a 15-minute Fit Call. Set up your business preferences once, then submit files as you close.
           </p>
           <div className="pt-2 flex flex-col sm:flex-row justify-center gap-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-lg cursor-pointer"
+              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-lg cursor-pointer inline-block text-center"
             >
               BOOK A 15-MINUTE FIT CALL
-            </button>
-            <button
+            </NavLink>
+            <NavLink to="pricing"
               onClick={onOpenPricing}
-              className="bg-white/10 hover:bg-white/20 text-white px-6 py-4 rounded-xl font-bold text-xs uppercase tracking-wider border border-white/20 transition cursor-pointer"
+              className="bg-white/10 hover:bg-white/20 text-white px-6 py-4 rounded-xl font-bold text-xs uppercase tracking-wider border border-white/20 transition cursor-pointer inline-block text-center"
             >
               EXPLORE PRICING
-            </button>
+            </NavLink>
           </div>
         </div>
       </section>

@@ -2,6 +2,7 @@ import React, { useState, useEffect, lazy, Suspense } from 'react';
 import { TopBar } from './components/TopBar';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
+import { NavLanguageProvider } from './components/NavLink';
 import { EnglishHomeView } from './components/EnglishHomeView';
 
 // Modals (Code-Split / Lazy)
@@ -390,6 +391,7 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
   const submitPath = isEs ? '/es/enviar-transaccion/' : '/submit-deal/';
 
   return (
+    <NavLanguageProvider value={language}>
     <div className="min-h-screen flex flex-col font-sans bg-[#EEEAEB] text-[#3A2E29]">
       
       {/* Banner Landmark wrapping TopBar and Navbar */}
@@ -895,6 +897,7 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
         onOpenGuides={() => navigateTo('/free-guides-downloads/')}
         onOpenTcWorkshop={() => navigateTo('/tcworkshop/')}
         language={language}
+        languageHref={isAffiliateProgramPage ? (language === 'es' ? '/tcworkshop/affiliates/' : '/es/tcworkshop/afiliados/') : undefined}
         onLanguageChange={handleLanguageToggle}
       />
 
@@ -926,6 +929,7 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
       </Suspense>
 
     </div>
+    </NavLanguageProvider>
   );
 }
 

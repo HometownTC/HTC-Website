@@ -284,6 +284,7 @@ import {
   MARY_MARTINEZ_IMAGE,
   FOUNDER_IMAGE
 } from '../data/content';
+import { NavLink } from './NavLink';
 
 interface Props {
   onBookCall: () => void;
@@ -502,12 +503,12 @@ export const MeetTheTribePage: React.FC<Props> = ({
           
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-semibold text-[#075960] tracking-widest uppercase">
-            <button
+            <NavLink to="home"
               onClick={onGoHome}
-              className="hover:text-[#3A2E29] transition cursor-pointer"
+              className="hover:text-[#3A2E29] transition cursor-pointer inline-block text-center normal-case"
             >
               {t.k0}
-            </button>
+            </NavLink>
             <span className="text-[#D8D2D4]">/</span>
             <span className="text-[#3A2E29]">{t.k1}</span>
           </nav>
@@ -535,22 +536,22 @@ export const MeetTheTribePage: React.FC<Props> = ({
 
               {/* CTAs */}
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2 cursor-pointer group"
+                  className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition flex items-center justify-center space-x-2 cursor-pointer group text-center"
                 >
                   <PhoneCall className="w-4 h-4 text-[#1A1412]" />
                   <span>{t.k5}</span>
                   <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
 
-                <button
+                <NavLink to="how"
                   onClick={onOpenHowItWorks}
-                  className="inline-flex items-center justify-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm uppercase tracking-wider transition py-2 cursor-pointer group underline underline-offset-4"
+                  className="inline-flex items-center justify-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm uppercase tracking-wider transition py-2 cursor-pointer group underline underline-offset-4 text-center"
                 >
                   <span>{t.k6}</span>
                   <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
 
               {/* 4 Fast Facts Badges */}
@@ -701,13 +702,13 @@ export const MeetTheTribePage: React.FC<Props> = ({
               </div>
 
               <div className="pt-3 border-t border-[#D8D2D4]/60">
-                <button
+                <NavLink to="about"
                   onClick={onOpenAboutMichelle}
-                  className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group"
+                  className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group text-center"
                 >
                   <span>{t.k33}</span>
                   <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -989,13 +990,13 @@ export const MeetTheTribePage: React.FC<Props> = ({
 
           {/* Link to H.O.M.E. Close Method */}
           <div className="pt-2 flex justify-center">
-            <button
+            <NavLink to="how"
               onClick={onOpenHowItWorks}
-              className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group underline underline-offset-4"
+              className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group underline underline-offset-4 text-center"
             >
               <span>{t.k70}</span>
               <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
           </div>
 
         </div>
@@ -1182,13 +1183,13 @@ export const MeetTheTribePage: React.FC<Props> = ({
                 </div>
 
                 <div className="pt-2">
-                  <button
+                  <NavLink to="about"
                     onClick={onOpenAboutMichelle}
-                    className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group underline underline-offset-4"
+                    className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group underline underline-offset-4 text-center"
                   >
                     <span>{t.k33}</span>
                     <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </NavLink>
                 </div>
 
               </div>
@@ -1277,24 +1278,24 @@ export const MeetTheTribePage: React.FC<Props> = ({
                       <p>{faq.a}</p>
                       {faq.linkAction === 'about' && (
                         <div>
-                          <button
+                          <NavLink to="about"
                             onClick={onOpenAboutMichelle}
-                            className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group underline underline-offset-4"
+                            className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group underline underline-offset-4 text-center"
                           >
                             <span>{faq.linkText}</span>
                             <ArrowRight className="w-3.5 h-3.5 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                          </button>
+                          </NavLink>
                         </div>
                       )}
                       {faq.linkAction === 'how-it-works-setup' && (
                         <div>
-                          <button
+                          <NavLink to="how"
                             onClick={onOpenHowItWorks}
-                            className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group underline underline-offset-4"
+                            className="inline-flex items-center space-x-1.5 text-xs font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group underline underline-offset-4 text-center"
                           >
                             <span>{faq.linkText}</span>
                             <ArrowRight className="w-3.5 h-3.5 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                          </button>
+                          </NavLink>
                         </div>
                       )}
                     </div>
@@ -1322,22 +1323,22 @@ export const MeetTheTribePage: React.FC<Props> = ({
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer group"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer group text-center"
             >
               <PhoneCall className="w-4 h-4 text-[#1A1412]" />
               <span>{t.k5}</span>
               <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
 
-            <button
+            <NavLink to="how"
               onClick={onOpenHowItWorks}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#EEEAEB] hover:bg-[#D8D2D4]/70 text-[#3A2E29] px-7 py-4 rounded-xl font-bold text-sm uppercase tracking-wider border border-[#D8D2D4] transition cursor-pointer group"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#EEEAEB] hover:bg-[#D8D2D4]/70 text-[#3A2E29] px-7 py-4 rounded-xl font-bold text-sm uppercase tracking-wider border border-[#D8D2D4] transition cursor-pointer group text-center"
             >
               <span>{t.k6}</span>
               <ArrowRight className="w-4 h-4 text-[#3A2E29] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
           </div>
 
           <div className="pt-2 text-xs text-slate-500 font-normal">

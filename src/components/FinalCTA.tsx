@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, ShieldCheck, PhoneCall } from 'lucide-react';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -48,24 +49,24 @@ export const FinalCTA: React.FC<Props> = ({ onBookCall, onSubmitDeal, language =
         <div className="pt-4 space-y-4">
           {/* One Orange Button */}
           <div>
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-9 py-4.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-2xl transition inline-flex items-center space-x-2.5 cursor-pointer transform hover:-translate-y-0.5"
+              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-9 py-4.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-2xl transition inline-flex items-center space-x-2.5 cursor-pointer transform hover:-translate-y-0.5 text-center"
             >
               <PhoneCall className="w-4 h-4 text-[#1A1412]" />
               <span>{t.cta}</span>
               <ArrowRight className="w-4 h-4 text-[#1A1412]" />
-            </button>
+            </NavLink>
           </div>
 
           {/* Quiet Secondary Text */}
           <div>
-            <button
+            <NavLink to="submit"
               onClick={onSubmitDeal}
-              className="text-slate-300 hover:text-white text-xs font-semibold tracking-wide transition cursor-pointer inline-flex items-center space-x-1 border-b border-slate-500/40 pb-0.5 hover:border-white"
+              className="text-slate-300 hover:text-white text-xs font-semibold tracking-wide transition cursor-pointer inline-flex items-center space-x-1 border-b border-slate-500/40 pb-0.5 hover:border-white text-center normal-case"
             >
               <span>{t.client}</span>
-            </button>
+            </NavLink>
           </div>
         </div>
 

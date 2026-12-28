@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { PHONE_NUMBER } from '../data/content';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -457,12 +458,12 @@ You stay in control of client relationships and negotiations, while we handle ev
           
           {/* Breadcrumb / Home Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-bold text-slate-500 mb-8">
-            <button
+            <NavLink to="home"
               onClick={onGoHome}
-              className="hover:text-[#075960] transition cursor-pointer"
+              className="hover:text-[#075960] transition cursor-pointer inline-block text-center normal-case"
             >
               {t.k0}
-            </button>
+            </NavLink>
             <span className="text-slate-400">→</span>
             <span className="text-[#3A2E29]">{t.k1}</span>
           </nav>
@@ -489,22 +490,22 @@ You stay in control of client relationships and negotiations, while we handle ev
 
               {/* CTAs */}
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4">
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer group text-center"
                 >
                   <PhoneCall className="w-4 h-4 text-[#1A1412]" />
                   <span>{t.k5}</span>
                   <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
 
-                <button
+                <NavLink to="pricing"
                   onClick={onExploreServices}
-                  className="inline-flex items-center justify-center sm:justify-start space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm tracking-wide transition py-2 cursor-pointer group underline underline-offset-4"
+                  className="inline-flex items-center justify-center sm:justify-start space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm tracking-wide transition py-2 cursor-pointer group underline underline-offset-4 text-center normal-case"
                 >
                   <span>{t.k6}</span>
                   <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
 
             </div>
@@ -668,13 +669,13 @@ You stay in control of client relationships and negotiations, while we handle ev
                 </div>
 
                 <div className="pt-2">
-                  <button
+                  <NavLink to="book"
                     onClick={onBookCall}
-                    className="inline-flex items-center space-x-2 text-[#C84600] hover:text-[#9e3700] font-bold text-sm uppercase tracking-wider transition cursor-pointer group"
+                    className="inline-flex items-center space-x-2 text-[#C84600] hover:text-[#9e3700] font-bold text-sm uppercase tracking-wider transition cursor-pointer group text-center"
                   >
                     <span>{t.k5}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </NavLink>
                 </div>
               </div>
 
@@ -699,13 +700,13 @@ You stay in control of client relationships and negotiations, while we handle ev
                 </div>
 
                 <div className="pt-2">
-                  <button
+                  <NavLink to="pricing"
                     onClick={onExploreServices}
-                    className="inline-flex items-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm tracking-wide transition cursor-pointer group underline underline-offset-4"
+                    className="inline-flex items-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm tracking-wide transition cursor-pointer group underline underline-offset-4 text-center normal-case"
                   >
                     <span>{t.k19}</span>
                     <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </NavLink>
                 </div>
               </div>
 
@@ -730,13 +731,13 @@ You stay in control of client relationships and negotiations, while we handle ev
                 </div>
 
                 <div className="pt-2">
-                  <button
+                  <NavLink to="submit"
                     onClick={onSubmitDeal}
-                    className="inline-flex items-center space-x-2 text-[#C84600] hover:text-[#9e3700] font-bold text-sm uppercase tracking-wider transition cursor-pointer group"
+                    className="inline-flex items-center space-x-2 text-[#C84600] hover:text-[#9e3700] font-bold text-sm uppercase tracking-wider transition cursor-pointer group text-center"
                   >
                     <span>{t.k22}</span>
                     <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </NavLink>
                 </div>
               </div>
 
@@ -787,13 +788,13 @@ You stay in control of client relationships and negotiations, while we handle ev
               </div>
 
               <div className="pt-4 border-t border-[#D8D2D4]">
-                <button
+                <NavLink to="listingCoordination"
                   onClick={onOpenListingCoordination || onExploreServices}
-                  className="inline-flex items-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-xs uppercase tracking-wider transition cursor-pointer group-hover:translate-x-0.5 underline underline-offset-4"
+                  className="inline-flex items-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-xs uppercase tracking-wider transition cursor-pointer group-hover:translate-x-0.5 underline underline-offset-4 text-center"
                 >
                   <span>{t.k30}</span>
                   <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -817,13 +818,13 @@ You stay in control of client relationships and negotiations, while we handle ev
               </div>
 
               <div className="pt-4 border-t border-[#D8D2D4]">
-                <button
+                <NavLink to="contractToClose"
                   onClick={onOpenContractToClose || onExploreServices}
-                  className="inline-flex items-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-xs uppercase tracking-wider transition cursor-pointer group-hover:translate-x-0.5 underline underline-offset-4"
+                  className="inline-flex items-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-xs uppercase tracking-wider transition cursor-pointer group-hover:translate-x-0.5 underline underline-offset-4 text-center"
                 >
                   <span>{t.k35}</span>
                   <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -847,13 +848,13 @@ You stay in control of client relationships and negotiations, while we handle ev
               </div>
 
               <div className="pt-4 border-t border-[#D8D2D4]">
-                <button
+                <NavLink to="pricing"
                   onClick={onOpenBrokerCompliance || onExploreServices}
-                  className="inline-flex items-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-xs uppercase tracking-wider transition cursor-pointer group-hover:translate-x-0.5 underline underline-offset-4"
+                  className="inline-flex items-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-xs uppercase tracking-wider transition cursor-pointer group-hover:translate-x-0.5 underline underline-offset-4 text-center"
                 >
                   <span>{t.k40}</span>
                   <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -917,13 +918,13 @@ You stay in control of client relationships and negotiations, while we handle ev
 
           {/* Action Link Under Process */}
           <div className="pt-2">
-            <button
+            <NavLink to="pricing"
               onClick={onCompareBasePro || onExploreServices}
-              className="inline-flex items-center space-x-2 text-[#C84600] hover:text-[#9e3700] font-bold text-sm uppercase tracking-wider transition cursor-pointer group underline underline-offset-4"
+              className="inline-flex items-center space-x-2 text-[#C84600] hover:text-[#9e3700] font-bold text-sm uppercase tracking-wider transition cursor-pointer group underline underline-offset-4 text-center"
             >
               <span>{t.k43}</span>
               <ArrowRight className="w-4 h-4 text-[#C84600] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
           </div>
 
         </div>
@@ -994,13 +995,13 @@ You stay in control of client relationships and negotiations, while we handle ev
                 {t.k47}
               </p>
             </div>
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2 cursor-pointer flex-shrink-0 group"
+              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2 cursor-pointer flex-shrink-0 group text-center"
             >
               <span>{t.k5}</span>
               <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
           </div>
 
         </div>
@@ -1026,22 +1027,22 @@ You stay in control of client relationships and negotiations, while we handle ev
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-9 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-2xl transition flex items-center justify-center space-x-2.5 cursor-pointer group"
+              className="w-full sm:w-auto bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-9 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-2xl transition flex items-center justify-center space-x-2.5 cursor-pointer group text-center"
             >
               <PhoneCall className="w-4 h-4 text-[#1A1412]" />
               <span>{t.k5}</span>
               <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
 
-            <button
+            <NavLink to="pricing"
               onClick={onExploreServices}
-              className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-sm border border-white/20 transition flex items-center justify-center space-x-2 cursor-pointer"
+              className="w-full sm:w-auto bg-white/10 hover:bg-white/20 text-white px-8 py-4 rounded-xl font-bold text-sm border border-white/20 transition flex items-center justify-center space-x-2 cursor-pointer text-center normal-case"
             >
               <span>{t.k6}</span>
               <ArrowRight className="w-4 h-4 text-[#20C5D2]" />
-            </button>
+            </NavLink>
           </div>
 
           <div className="pt-2 flex items-center justify-center space-x-6 text-xs text-slate-400 font-medium">

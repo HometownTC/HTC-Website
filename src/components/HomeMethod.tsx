@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, ShieldCheck, CheckCircle2, Clock, FileSpreadsheet, KeyRound } from 'lucide-react';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -170,21 +171,21 @@ export const HomeMethod: React.FC<Props> = ({ onSeeHowItWorks, onOpenAbout, lang
 
           {/* CTA Row */}
           <div className="pt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-t border-[#D8D2D4]">
-            <button
+            <NavLink to="how"
               onClick={onSeeHowItWorks}
-              className="bg-[#20C5D2] hover:bg-[#0b8288] text-white font-sans font-extrabold text-sm sm:text-base px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center space-x-3 cursor-pointer group"
+              className="bg-[#20C5D2] hover:bg-[#0b8288] text-white font-sans font-extrabold text-sm sm:text-base px-8 py-4 rounded-xl shadow-md hover:shadow-lg transition-all inline-flex items-center justify-center space-x-3 cursor-pointer group text-center normal-case"
             >
               <span>{t.cta}</span>
               <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform text-[#C84600]" />
-            </button>
+            </NavLink>
 
             {onOpenAbout && (
-              <button
+              <NavLink to="about"
                 onClick={onOpenAbout}
-                className="text-xs sm:text-sm text-slate-600 hover:text-[#3A2E29] font-semibold underline underline-offset-4 transition cursor-pointer text-left sm:text-right"
+                className="text-xs sm:text-sm text-slate-600 hover:text-[#3A2E29] font-semibold underline underline-offset-4 transition cursor-pointer text-left sm:text-right inline-block normal-case"
               >
                 {t.about}
-              </button>
+              </NavLink>
             )}
           </div>
 

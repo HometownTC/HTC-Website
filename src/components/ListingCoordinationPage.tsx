@@ -30,6 +30,7 @@ import {
   Compass
 } from 'lucide-react';
 import { PHONE_NUMBER, EMAIL_ADDRESS } from '../data/content';
+import { NavLink } from './NavLink';
 
 interface Props {
   onBookCall: () => void;
@@ -90,9 +91,9 @@ export const ListingCoordinationPage: React.FC<Props> = ({
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           {/* Breadcrumb / Category */}
           <div className="flex items-center space-x-2 text-xs font-semibold text-[#20C5D2] tracking-widest uppercase mb-4">
-            <button onClick={onGoHome} className="hover:text-white transition">Home</button>
+            <NavLink to="home" onClick={onGoHome} className="hover:text-white transition inline-block text-center normal-case">Home</NavLink>
             <span>/</span>
-            <button onClick={onExploreServices} className="hover:text-white transition">Services</button>
+            <NavLink to="pricing" onClick={onExploreServices} className="hover:text-white transition inline-block text-center normal-case">Services</NavLink>
             <span>/</span>
             <span className="text-white">Listing Coordination</span>
           </div>
@@ -114,21 +115,21 @@ export const ListingCoordinationPage: React.FC<Props> = ({
               </p>
 
               <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-7 py-4 rounded-xl font-bold text-sm tracking-wide transition shadow-xl hover:shadow-[#FE7311]/25 transform hover:-translate-y-0.5 cursor-pointer"
+                  className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-7 py-4 rounded-xl font-bold text-sm tracking-wide transition shadow-xl hover:shadow-[#FE7311]/25 transform hover:-translate-y-0.5 cursor-pointer text-center normal-case"
                 >
                   <PhoneCall className="w-4 h-4" />
                   <span>BOOK A 15-MINUTE FIT CALL</span>
                   <ArrowRight className="w-4 h-4 ml-1" />
-                </button>
-                <button
+                </NavLink>
+                <NavLink to="submit"
                   onClick={onSubmitDeal}
-                  className="inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4 rounded-xl font-bold text-sm tracking-wide transition cursor-pointer backdrop-blur-sm"
+                  className="inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4 rounded-xl font-bold text-sm tracking-wide transition cursor-pointer backdrop-blur-sm text-center normal-case"
                 >
                   <Send className="w-4 h-4 text-[#075960]" />
                   <span>Submit Listing File</span>
-                </button>
+                </NavLink>
               </div>
 
               {/* Trust Indicators */}
@@ -192,12 +193,12 @@ export const ListingCoordinationPage: React.FC<Props> = ({
                   <p>You review the complete draft and click "Make Active." HTC never activates listings without your final sign-off.</p>
                 </div>
 
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
                   className="w-full py-3 bg-white text-[#3A2E29] hover:bg-slate-100 rounded-xl font-bold text-xs uppercase tracking-wider transition text-center block cursor-pointer"
                 >
                   Schedule Listing Consultation
-                </button>
+                </NavLink>
               </div>
             </div>
           </div>
@@ -621,13 +622,13 @@ export const ListingCoordinationPage: React.FC<Props> = ({
               <ShieldCheck className="w-4 h-4 text-[#075960]" />
               <span>Full compliance with Florida Real Estate Commission (FREC) administrative guidelines.</span>
             </span>
-            <button
+            <NavLink to="why"
               onClick={onOpenWhyHtc}
-              className="text-[#20C5D2] hover:text-white font-bold transition flex items-center space-x-1 cursor-pointer"
+              className="text-[#20C5D2] hover:text-white font-bold transition flex items-center space-x-1 cursor-pointer text-center normal-case"
             >
               <span>Learn Why High-Volume Agents Trust HTC</span>
               <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+            </NavLink>
           </div>
         </div>
       </section>
@@ -682,13 +683,13 @@ export const ListingCoordinationPage: React.FC<Props> = ({
               </div>
 
               <div className="pt-2">
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="inline-flex items-center space-x-2 text-xs font-bold text-[#075960] hover:text-[#3A2E29] transition uppercase tracking-wider cursor-pointer"
+                  className="inline-flex items-center space-x-2 text-xs font-bold text-[#075960] hover:text-[#3A2E29] transition uppercase tracking-wider cursor-pointer text-center"
                 >
                   <span>Ask about HOA Research on your fit call</span>
                   <ArrowRight className="w-3.5 h-3.5 ml-1" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -826,12 +827,12 @@ export const ListingCoordinationPage: React.FC<Props> = ({
               <p className="text-xs text-slate-500">All registered HTC clients get instant access to our streamlined intake portal.</p>
             </div>
           </div>
-          <button
+          <NavLink to="submit"
             onClick={onSubmitDeal}
-            className="px-6 py-3 bg-[#20C5D2] hover:bg-[#0b868d] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition flex-shrink-0 cursor-pointer shadow-md"
+            className="px-6 py-3 bg-[#20C5D2] hover:bg-[#0b868d] text-white font-bold text-xs uppercase tracking-wider rounded-xl transition flex-shrink-0 cursor-pointer shadow-md inline-block text-center"
           >
             Submit a New Deal
-          </button>
+          </NavLink>
         </div>
       </section>
 
@@ -865,19 +866,19 @@ export const ListingCoordinationPage: React.FC<Props> = ({
               </div>
 
               <div className="pt-4 flex flex-wrap gap-4 items-center">
-                <button
+                <NavLink to="pricing"
                   onClick={onExploreServices}
-                  className="px-6 py-3.5 bg-white text-[#3A2E29] hover:bg-slate-100 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer"
+                  className="px-6 py-3.5 bg-white text-[#3A2E29] hover:bg-slate-100 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer inline-block text-center"
                 >
                   View Complete Services & Pricing
-                </button>
+                </NavLink>
                 {onOpenTransactionCoordination && (
-                  <button
+                  <NavLink to="transactionCoordination"
                     onClick={onOpenTransactionCoordination}
-                    className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer border border-white/20"
+                    className="px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer border border-white/20 inline-block text-center"
                   >
                     Explore Contract Coordination
-                  </button>
+                  </NavLink>
                 )}
               </div>
             </div>
@@ -987,21 +988,21 @@ export const ListingCoordinationPage: React.FC<Props> = ({
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-8 py-4 rounded-xl font-bold text-sm tracking-wide transition shadow-xl hover:shadow-[#FE7311]/25 transform hover:-translate-y-0.5 cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-8 py-4 rounded-xl font-bold text-sm tracking-wide transition shadow-xl hover:shadow-[#FE7311]/25 transform hover:-translate-y-0.5 cursor-pointer text-center normal-case"
             >
               <PhoneCall className="w-4 h-4" />
               <span>BOOK A 15-MINUTE FIT CALL</span>
               <ArrowRight className="w-4 h-4 ml-1" />
-            </button>
-            <button
+            </NavLink>
+            <NavLink to="submit"
               onClick={onSubmitDeal}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-xl font-bold text-sm tracking-wide transition cursor-pointer"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-xl font-bold text-sm tracking-wide transition cursor-pointer text-center normal-case"
             >
               <Send className="w-4 h-4 text-[#075960]" />
               <span>Submit Listing File</span>
-            </button>
+            </NavLink>
           </div>
 
           <div className="pt-6 flex items-center justify-center space-x-6 text-xs text-slate-400">

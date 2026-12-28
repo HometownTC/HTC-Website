@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { PHONE_NUMBER, EMAIL_ADDRESS } from '../data/content';
 import { usePageSeo } from '../hooks/usePageSeo';
+import { NavLink } from './NavLink';
 
 interface Props {
   onBookCall: () => void;
@@ -797,9 +798,9 @@ export const FaqPage: React.FC<Props> = ({
           
           {/* Breadcrumb */}
           <nav aria-label="Breadcrumb" className="flex items-center justify-center space-x-2 text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500">
-            <button onClick={onGoHome} className="hover:text-[#075960] transition cursor-pointer">
+            <NavLink to="home" onClick={onGoHome} className="hover:text-[#075960] transition cursor-pointer inline-block text-center normal-case">
               Home
-            </button>
+            </NavLink>
             <span>/</span>
             <span className="text-[#3A2E29]">FAQ</span>
           </nav>
@@ -1078,12 +1079,12 @@ export const FaqPage: React.FC<Props> = ({
               >
                 Reset Search
               </button>
-              <button
+              <NavLink to="book"
                 onClick={onBookCall}
-                className="px-4 py-2 bg-[#20C5D2] hover:bg-[#087177] text-white rounded-xl text-xs font-bold transition cursor-pointer"
+                className="px-4 py-2 bg-[#20C5D2] hover:bg-[#087177] text-white rounded-xl text-xs font-bold transition cursor-pointer inline-block text-center normal-case"
               >
                 Ask Michelle Directly
-              </button>
+              </NavLink>
             </div>
           </div>
         ) : activeCategory === 'all' && !searchQuery ? (
@@ -1260,9 +1261,9 @@ export const FaqPage: React.FC<Props> = ({
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-left">
-            <button
+            <NavLink to="pricing"
               onClick={onOpenPricing}
-              className="p-4 bg-[#FAF8F5] rounded-xl border border-[#D8D2D4] hover:border-[#075960] transition text-left space-y-1.5 group cursor-pointer shadow-2xs"
+              className="p-4 bg-[#FAF8F5] rounded-xl border border-[#D8D2D4] hover:border-[#075960] transition text-left space-y-1.5 group cursor-pointer shadow-2xs inline-block normal-case"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-sans font-bold text-[#3A2E29] group-hover:text-[#075960] transition">
@@ -1273,11 +1274,11 @@ export const FaqPage: React.FC<Props> = ({
               <p className="text-[11px] text-slate-600 leading-relaxed">
                 The Hometown Signature ($495), Listing Launch, SCALE and add-ons.
               </p>
-            </button>
+            </NavLink>
 
-            <button
+            <NavLink to="how"
               onClick={onOpenHowItWorks}
-              className="p-4 bg-[#FAF8F5] rounded-xl border border-[#D8D2D4] hover:border-[#075960] transition text-left space-y-1.5 group cursor-pointer shadow-2xs"
+              className="p-4 bg-[#FAF8F5] rounded-xl border border-[#D8D2D4] hover:border-[#075960] transition text-left space-y-1.5 group cursor-pointer shadow-2xs inline-block normal-case"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-sans font-bold text-[#3A2E29] group-hover:text-[#075960] transition">
@@ -1288,11 +1289,11 @@ export const FaqPage: React.FC<Props> = ({
               <p className="text-[11px] text-slate-600 leading-relaxed">
                 The customer journey from Fit Call and Setup through file submission and supported service.
               </p>
-            </button>
+            </NavLink>
 
-            <button
+            <NavLink to="southFlorida"
               onClick={onOpenSouthFloridaTc}
-              className="p-4 bg-[#FAF8F5] rounded-xl border border-[#D8D2D4] hover:border-[#075960] transition text-left space-y-1.5 group cursor-pointer shadow-2xs"
+              className="p-4 bg-[#FAF8F5] rounded-xl border border-[#D8D2D4] hover:border-[#075960] transition text-left space-y-1.5 group cursor-pointer shadow-2xs inline-block normal-case"
             >
               <div className="flex items-center justify-between">
                 <span className="text-xs font-sans font-bold text-[#3A2E29] group-hover:text-[#075960] transition">
@@ -1303,7 +1304,7 @@ export const FaqPage: React.FC<Props> = ({
               <p className="text-[11px] text-slate-600 leading-relaxed">
                 Tri-County Miami-Dade, Broward, Palm Beach, and statewide.
               </p>
-            </button>
+            </NavLink>
           </div>
         </div>
       </section>
@@ -1332,20 +1333,20 @@ export const FaqPage: React.FC<Props> = ({
 
             {/* ONLY Book a Call & Direct Contacts — STRICTLY NO SUBMIT DEAL CTA */}
             <div className="pt-2 flex flex-col sm:flex-row justify-center items-center gap-3">
-              <button
+              <NavLink to="book"
                 onClick={onBookCall}
-                className="w-full sm:w-auto px-7 py-3.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black font-sans font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-md hover:shadow-[#FE7311]/25 cursor-pointer flex items-center justify-center space-x-2"
+                className="w-full sm:w-auto px-7 py-3.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black font-sans font-bold text-xs uppercase tracking-wider rounded-xl transition shadow-md hover:shadow-[#FE7311]/25 cursor-pointer flex items-center justify-center space-x-2 text-center"
               >
                 <PhoneCall className="w-4 h-4" />
                 <span>BOOK A 15-MINUTE FIT CALL</span>
-              </button>
+              </NavLink>
 
-              <button
+              <NavLink to="pricing"
                 onClick={onOpenPricing}
-                className="w-full sm:w-auto px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-sans font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer border border-white/20"
+                className="w-full sm:w-auto px-6 py-3.5 bg-white/10 hover:bg-white/20 text-white font-sans font-bold text-xs uppercase tracking-wider rounded-xl transition cursor-pointer border border-white/20 inline-block text-center"
               >
                 <span>View Plans & Pricing</span>
-              </button>
+              </NavLink>
             </div>
 
             {/* Direct Phone and Email */}

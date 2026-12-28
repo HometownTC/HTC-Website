@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, FileCheck, Home, FileText } from 'lucide-react';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -71,13 +72,13 @@ export const ChooseYourPath: React.FC<Props> = ({ onSubmitDeal, onExploreService
             </div>
 
             <div>
-              <button
+              <NavLink to="pricing"
                 onClick={handleExploreServices}
-                className="text-[#075960] hover:text-[#053d42] font-bold text-sm underline underline-offset-4 transition flex items-center space-x-1.5 cursor-pointer"
+                className="text-[#075960] hover:text-[#053d42] font-bold text-sm underline underline-offset-4 transition flex w-fit items-center space-x-1.5 cursor-pointer text-center normal-case"
               >
                 <span>{t.p1c}</span>
                 <ArrowRight className="w-4 h-4 text-[#C84600]" />
-              </button>
+              </NavLink>
             </div>
           </div>
 
@@ -93,13 +94,13 @@ export const ChooseYourPath: React.FC<Props> = ({ onSubmitDeal, onExploreService
             </div>
 
             <div>
-              <button
+              <NavLink to="pricing"
                 onClick={handleExploreServices}
-                className="text-[#075960] hover:text-[#053d42] font-bold text-sm underline underline-offset-4 transition flex items-center space-x-1.5 cursor-pointer"
+                className="text-[#075960] hover:text-[#053d42] font-bold text-sm underline underline-offset-4 transition flex w-fit items-center space-x-1.5 cursor-pointer text-center normal-case"
               >
                 <span>{t.p2c}</span>
                 <ArrowRight className="w-4 h-4 text-[#C84600]" />
-              </button>
+              </NavLink>
             </div>
           </div>
 
@@ -115,13 +116,13 @@ export const ChooseYourPath: React.FC<Props> = ({ onSubmitDeal, onExploreService
             </div>
 
             <div className="space-y-3">
-              <button
+              <NavLink to="submit"
                 onClick={onSubmitDeal}
-                className="bg-[#075960] hover:bg-[#053d42] text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow transition flex items-center space-x-2 cursor-pointer"
+                className="bg-[#075960] hover:bg-[#053d42] text-white px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider shadow transition flex w-fit items-center space-x-2 cursor-pointer text-center"
               >
                 <span>{t.p3c}</span>
                 <ArrowRight className="w-4 h-4 text-[#20C5D2]" />
-              </button>
+              </NavLink>
               <p className="text-[11px] text-slate-300 font-medium leading-normal">
                 {t.p3n}
               </p>

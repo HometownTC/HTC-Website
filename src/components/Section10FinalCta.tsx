@@ -1,6 +1,7 @@
 import React from 'react';
 import { ArrowRight, PhoneCall, ShieldCheck } from 'lucide-react';
 import { PHONE_NUMBER } from '../data/content';
+import { NavLink } from './NavLink';
 
 interface Props {
   onBookCall: () => void;
@@ -49,22 +50,22 @@ export const Section10FinalCta: React.FC<Props> = ({
         {/* Action Buttons: Primary & Secondary */}
         <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
           {/* Primary CTA */}
-          <button
+          <NavLink to="book"
             onClick={onBookCall}
             className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl text-xs sm:text-sm font-sans font-black uppercase tracking-wider transition cursor-pointer shadow-lg hover:shadow-xl text-center flex items-center justify-center space-x-2 group"
           >
             <PhoneCall className="w-4 h-4 text-[#1A1412]" />
             <span>BOOK A 15-MINUTE FIT CALL</span>
-          </button>
+          </NavLink>
 
           {/* Secondary CTA */}
-          <button
+          <NavLink to="pricing"
             onClick={onExploreServices}
             className="bg-transparent hover:bg-white/10 text-white border border-white/30 hover:border-white/60 px-6 py-4 rounded-xl text-xs sm:text-sm font-sans font-bold uppercase tracking-wider transition cursor-pointer text-center flex items-center justify-center space-x-2 group"
           >
             <span>EXPLORE SERVICES + PRICING</span>
             <ArrowRight className="w-4 h-4 text-white group-hover:translate-x-1 transition-transform" />
-          </button>
+          </NavLink>
         </div>
 
         <div className="pt-1 text-xs text-slate-400">

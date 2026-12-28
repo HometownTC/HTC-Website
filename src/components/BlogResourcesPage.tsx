@@ -22,6 +22,7 @@ import {
   searchBriefs,
   SearchResultItem
 } from '../data/blog';
+import { NavLink } from './NavLink';
 
 interface Props {
   onGoHome: () => void;
@@ -561,12 +562,12 @@ export const BlogResourcesPage: React.FC<Props> = ({
               >
                 LAUNCH RUN THE NUMBERS
               </a>
-              <button
+              <NavLink to="book"
                 onClick={onBookCall}
-                className="px-5 py-2.5 bg-[#20C5D2] hover:bg-[#0b8289] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer shadow-xs"
+                className="px-5 py-2.5 bg-[#20C5D2] hover:bg-[#0b8289] text-white text-xs font-bold uppercase tracking-wider rounded-xl transition-colors cursor-pointer shadow-xs inline-block text-center"
               >
                 BOOK A 15-MINUTE FIT CALL
-              </button>
+              </NavLink>
             </div>
           </div>
         </section>
@@ -697,13 +698,13 @@ export const BlogResourcesPage: React.FC<Props> = ({
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-8 py-4 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl transition inline-flex items-center space-x-2 cursor-pointer"
+              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-8 py-4 rounded-xl font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl transition inline-flex items-center space-x-2 cursor-pointer text-center"
             >
               <span>BOOK A 15-MINUTE FIT CALL</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </NavLink>
             <a
               href="/pricing/"
               onClick={(e) => handleLinkClick(e, '/pricing/')}

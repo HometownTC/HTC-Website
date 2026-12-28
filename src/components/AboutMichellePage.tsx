@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { FOUNDER_IMAGE, MEET_MICHELLE_IMAGE } from '../data/content';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -221,7 +222,7 @@ export const AboutMichellePage: React.FC<Props> = ({
           
           {/* Breadcrumb */}
           <div className="flex items-center space-x-2 text-xs font-semibold text-[#075960] tracking-widest uppercase mb-8">
-            <button onClick={onGoHome} className="hover:text-[#3A2E29] transition cursor-pointer">{t.k0}</button>
+            <NavLink to="home" onClick={onGoHome} className="hover:text-[#3A2E29] transition cursor-pointer inline-block text-center normal-case">{t.k0}</NavLink>
             <span>→</span>
             <span className="text-[#3A2E29]">{t.k1}</span>
           </div>
@@ -264,30 +265,30 @@ export const AboutMichellePage: React.FC<Props> = ({
               {/* CTAs */}
               <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 {onOpenMeetTheTribe ? (
-                  <button
+                  <NavLink to="team"
                     onClick={onOpenMeetTheTribe}
-                    className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group"
+                    className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group text-center"
                   >
                     <span>{t.k9}</span>
                     <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </NavLink>
                 ) : (
-                  <button
+                  <NavLink to="book"
                     onClick={onBookCall}
-                    className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group"
+                    className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group text-center"
                   >
                     <span>{t.k10}</span>
                     <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </NavLink>
                 )}
 
-                <button
+                <NavLink to="why"
                   onClick={onOpenWhyHtc}
-                  className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-slate-50 text-[#3A2E29] border border-[#D8D2D4] px-6 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer group"
+                  className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-slate-50 text-[#3A2E29] border border-[#D8D2D4] px-6 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer group text-center"
                 >
                   <span>{t.k11}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
 
             </div>
@@ -457,13 +458,13 @@ export const AboutMichellePage: React.FC<Props> = ({
               {t.k25}
             </p>
             <div>
-              <button
+              <NavLink to="how"
                 onClick={onOpenHowItWorks}
-                className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#0a7f86] transition cursor-pointer group"
+                className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#0a7f86] transition cursor-pointer group text-center"
               >
                 <span>{t.k26}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </NavLink>
             </div>
           </div>
 
@@ -645,29 +646,29 @@ export const AboutMichellePage: React.FC<Props> = ({
 
               <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
                 {onOpenMeetTheTribe ? (
-                  <button
+                  <NavLink to="team"
                     onClick={onOpenMeetTheTribe}
-                    className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group"
+                    className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group text-center"
                   >
                     <span>{t.k9}</span>
                     <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </NavLink>
                 ) : (
-                  <button
+                  <NavLink to="book"
                     onClick={onBookCall}
-                    className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group"
+                    className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group text-center"
                   >
                     <span>{t.k10}</span>
                     <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-                  </button>
+                  </NavLink>
                 )}
-                <button
+                <NavLink to="why"
                   onClick={onOpenWhyHtc}
-                  className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-slate-50 text-[#3A2E29] border border-[#D8D2D4] px-6 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer group"
+                  className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-slate-50 text-[#3A2E29] border border-[#D8D2D4] px-6 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer group text-center"
                 >
                   <span>{t.k11}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
 
             </div>
@@ -707,23 +708,23 @@ export const AboutMichellePage: React.FC<Props> = ({
 
           {/* Actions */}
           <div className="pt-4 flex flex-col sm:flex-row justify-center items-center gap-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group"
+              className="inline-flex items-center justify-center space-x-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-xs uppercase tracking-wider transition shadow-md hover:shadow-lg cursor-pointer group text-center"
             >
               <PhoneCall className="w-4 h-4 text-[#1A1412]" />
               <span>{t.k10}</span>
               <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
             
             {onOpenMeetTheTribe && (
-              <button
+              <NavLink to="team"
                 onClick={onOpenMeetTheTribe}
-                className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-slate-50 text-[#3A2E29] border border-[#D8D2D4] px-6 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer group"
+                className="inline-flex items-center justify-center space-x-2 bg-white hover:bg-slate-50 text-[#3A2E29] border border-[#D8D2D4] px-6 py-4 rounded-xl font-bold text-xs uppercase tracking-wider transition cursor-pointer group text-center"
               >
                 <span>{t.k9}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </NavLink>
             )}
           </div>
 

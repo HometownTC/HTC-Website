@@ -2,6 +2,7 @@ import React from 'react';
 import { Star, Quote, ArrowRight, ShieldCheck, Phone } from 'lucide-react';
 import { REAL_REVIEWS, Review } from '../data/reviews';
 import { ReviewerPhoto } from './ReviewerPhoto';
+import { NavLink } from './NavLink';
 
 interface Props {
   onGoHome: () => void;
@@ -39,13 +40,13 @@ export const ReviewsPage: React.FC<Props> = ({
           </p>
 
           <div className="pt-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-6 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center space-x-2 mx-auto cursor-pointer"
+              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-6 py-3 rounded-xl font-bold text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex w-fit items-center space-x-2 mx-auto cursor-pointer text-center"
             >
               <span>BOOK A 15-MINUTE FIT CALL</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </NavLink>
           </div>
         </div>
       </section>
@@ -154,13 +155,13 @@ export const ReviewsPage: React.FC<Props> = ({
           </p>
           
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto px-8 py-4 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black font-extrabold text-sm uppercase tracking-wider rounded-xl transition shadow-xl hover:shadow-[#FE7311]/25 flex items-center justify-center space-x-2 cursor-pointer"
+              className="w-full sm:w-auto px-8 py-4 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black font-extrabold text-sm uppercase tracking-wider rounded-xl transition shadow-xl hover:shadow-[#FE7311]/25 flex items-center justify-center space-x-2 cursor-pointer text-center"
             >
               <Phone className="w-4 h-4" />
               <span>BOOK A 15-MINUTE FIT CALL</span>
-            </button>
+            </NavLink>
           </div>
         </div>
       </section>

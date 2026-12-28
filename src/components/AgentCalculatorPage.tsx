@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { PRICING_CONFIG } from '../data/content';
 import { trackCalculatorComplete } from '../utils/analytics';
+import { NavLink } from './NavLink';
 
 interface Props {
   onBookCall: () => void;
@@ -448,21 +449,21 @@ export const AgentCalculatorPage: React.FC<Props> = ({
       <div className="bg-[#3A2E29] text-white py-3.5 px-4 sm:px-8 border-b border-white/10">
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <div className="flex items-center space-x-2 text-xs font-medium">
-            <button
+            <NavLink to="home"
               onClick={onGoHome}
-              className="inline-flex items-center space-x-1.5 text-slate-300 hover:text-white transition cursor-pointer focus:ring-1 focus:ring-[#FE7311] focus:outline-none rounded"
+              className="inline-flex items-center space-x-1.5 text-slate-300 hover:text-white transition cursor-pointer focus:ring-1 focus:ring-[#FE7311] focus:outline-none rounded text-center normal-case"
               aria-label="Return to Homepage"
             >
               <ArrowLeft className="w-3.5 h-3.5 text-[#FE7311]" />
               <span>Home</span>
-            </button>
+            </NavLink>
             <span className="text-slate-500">→</span>
-            <button
+            <NavLink to="brief"
               onClick={onOpenResources || onGoHome}
-              className="text-slate-300 hover:text-white transition cursor-pointer focus:ring-1 focus:ring-[#FE7311] focus:outline-none rounded"
+              className="text-slate-300 hover:text-white transition cursor-pointer focus:ring-1 focus:ring-[#FE7311] focus:outline-none rounded inline-block text-center normal-case"
             >
               Resources
-            </button>
+            </NavLink>
             <span className="text-slate-500">→</span>
             <span className="text-[#20C5D2] font-semibold">Run the Numbers</span>
           </div>
@@ -812,20 +813,20 @@ export const AgentCalculatorPage: React.FC<Props> = ({
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                      <button
+                      <NavLink to="book"
                         onClick={onBookCall}
-                        className="flex-1 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-white focus:outline-none shadow-sm"
+                        className="flex-1 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-white focus:outline-none shadow-sm text-center"
                       >
                         <PhoneCall className="w-4 h-4" />
                         <span>BOOK A 15-MINUTE FIT CALL</span>
-                      </button>
+                      </NavLink>
 
-                      <button
+                      <NavLink to="pricing"
                         onClick={onExploreServices}
-                        className="flex-1 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-1.5 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-[#20C5D2] focus:outline-none"
+                        className="flex-1 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-1.5 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-[#20C5D2] focus:outline-none text-center"
                       >
                         <span>See The Hometown Signature →</span>
-                      </button>
+                      </NavLink>
                     </div>
                   </div>
                 </div>
@@ -1097,20 +1098,20 @@ export const AgentCalculatorPage: React.FC<Props> = ({
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                      <button
+                      <NavLink to="book"
                         onClick={onBookCall}
-                        className="flex-1 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-white focus:outline-none shadow-sm"
+                        className="flex-1 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-white focus:outline-none shadow-sm text-center"
                       >
                         <PhoneCall className="w-4 h-4" />
                         <span>BOOK A 15-MINUTE FIT CALL</span>
-                      </button>
+                      </NavLink>
 
-                      <button
+                      <NavLink to="pricing"
                         onClick={onExploreServices}
-                        className="flex-1 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-1.5 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-[#20C5D2] focus:outline-none"
+                        className="flex-1 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-1.5 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-[#20C5D2] focus:outline-none text-center"
                       >
                         <span>See The Hometown Signature →</span>
-                      </button>
+                      </NavLink>
                     </div>
                   </div>
                 </div>
@@ -1375,20 +1376,20 @@ export const AgentCalculatorPage: React.FC<Props> = ({
                     </div>
 
                     <div className="flex flex-col sm:flex-row gap-2.5 pt-1">
-                      <button
+                      <NavLink to="book"
                         onClick={onBookCall}
-                        className="flex-1 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-white focus:outline-none shadow-sm"
+                        className="flex-1 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] font-black px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-2 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-white focus:outline-none shadow-sm text-center"
                       >
                         <PhoneCall className="w-4 h-4" />
                         <span>BOOK A 15-MINUTE FIT CALL</span>
-                      </button>
+                      </NavLink>
 
-                      <button
+                      <NavLink to="pricing"
                         onClick={onExploreServices}
-                        className="flex-1 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-1.5 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-[#20C5D2] focus:outline-none"
+                        className="flex-1 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-4 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition flex items-center justify-center space-x-1.5 cursor-pointer min-h-[44px] focus:ring-2 focus:ring-[#20C5D2] focus:outline-none text-center"
                       >
                         <span>See The Hometown Signature →</span>
-                      </button>
+                      </NavLink>
                     </div>
                   </div>
                 </div>
@@ -1466,13 +1467,13 @@ export const AgentCalculatorPage: React.FC<Props> = ({
                     <p>{faq.a}</p>
                     {faq.hasLink && (
                       <div className="pt-1">
-                        <button
+                        <NavLink to="pricing"
                           onClick={onExploreServices}
-                          className="inline-flex items-center space-x-1 text-xs font-bold text-[#075960] hover:text-[#0b7c82] transition cursor-pointer group uppercase tracking-wider"
+                          className="inline-flex items-center space-x-1 text-xs font-bold text-[#075960] hover:text-[#0b7c82] transition cursor-pointer group uppercase tracking-wider text-center"
                         >
                           <span>SEE THE HOMETOWN SIGNATURE</span>
                           <span className="transition-transform group-hover:translate-x-0.5">→</span>
-                        </button>
+                        </NavLink>
                       </div>
                     )}
                   </div>

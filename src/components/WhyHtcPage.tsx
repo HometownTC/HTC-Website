@@ -18,6 +18,7 @@ import {
 import { PHONE_NUMBER } from '../data/content';
 import { FloridaClosedDealsHeatMap } from './FloridaClosedDealsHeatMap';
 import type { Language } from '../types';
+import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
@@ -405,12 +406,12 @@ We invite you to book a 15-Minute Fit Call to see how HTC can support your busin
           
           {/* Breadcrumb Navigation */}
           <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-xs font-bold text-slate-500 mb-8">
-            <button
+            <NavLink to="home"
               onClick={onGoHome}
-              className="hover:text-[#0D9BA3] transition cursor-pointer"
+              className="hover:text-[#0D9BA3] transition cursor-pointer inline-block text-center normal-case"
             >
               {t.k0}
-            </button>
+            </NavLink>
             <span className="text-slate-400">→</span>
             <span className="text-[#3A2E29]">{t.k1}</span>
           </nav>
@@ -438,22 +439,22 @@ We invite you to book a 15-Minute Fit Call to see how HTC can support your busin
 
               {/* Primary CTA & Secondary Link */}
               <div className="pt-2 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6">
-                <button
+                <NavLink to="book"
                   onClick={onBookCall}
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer group"
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer group text-center"
                 >
                   <PhoneCall className="w-4 h-4 text-[#1A1412]" />
                   <span>{t.k5}</span>
                   <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
 
-                <button
+                <NavLink to="how"
                   onClick={onOpenHowItWorks}
-                  className="inline-flex items-center justify-center sm:justify-start space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm tracking-wide transition py-2 cursor-pointer group underline underline-offset-4"
+                  className="inline-flex items-center justify-center sm:justify-start space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm tracking-wide transition py-2 cursor-pointer group underline underline-offset-4 text-center normal-case"
                 >
                   <span>{t.k6}</span>
                   <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
 
             </div>
@@ -587,13 +588,13 @@ We invite you to book a 15-Minute Fit Call to see how HTC can support your busin
                 </p>
               </div>
               <div className="pt-3">
-                <button
+                <NavLink to="about"
                   onClick={onOpenAbout}
-                  className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group"
+                  className="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group text-center"
                 >
                   <span>{t.k24}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
             </div>
 
@@ -657,13 +658,13 @@ We invite you to book a 15-Minute Fit Call to see how HTC can support your busin
 
               {/* Text Link */}
               <div className="pt-2">
-                <button
+                <NavLink to="how"
                   onClick={onOpenHowItWorks}
-                  className="inline-flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group"
+                  className="inline-flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group text-center"
                 >
                   <span>{t.k32}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </button>
+                </NavLink>
               </div>
 
             </div>
@@ -781,13 +782,13 @@ We invite you to book a 15-Minute Fit Call to see how HTC can support your busin
 
           {/* Bottom Link Underneath */}
           <div className="pt-6 border-t border-white/10">
-            <button
+            <NavLink to="how"
               onClick={onOpenHowItWorks}
-              className="inline-flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-[#20C5D2] hover:text-white transition cursor-pointer group"
+              className="inline-flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-[#20C5D2] hover:text-white transition cursor-pointer group text-center"
             >
               <span>{t.k6}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
           </div>
 
         </div>
@@ -851,13 +852,13 @@ We invite you to book a 15-Minute Fit Call to see how HTC can support your busin
               </div>
 
               {/* Primary Link */}
-              <button
+              <NavLink to="pricing"
                 onClick={onExploreServices}
-                className="inline-flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group"
+                className="inline-flex items-center space-x-2 text-sm font-bold uppercase tracking-wider text-[#075960] hover:text-[#053d42] transition cursor-pointer group text-center"
               >
                 <span>{t.k60}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
+              </NavLink>
             </div>
 
           </div>
@@ -1136,14 +1137,14 @@ We invite you to book a 15-Minute Fit Call to see how HTC can support your busin
               </p>
             </div>
             
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center space-x-2.5 cursor-pointer group flex-shrink-0"
+              className="bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-3.5 rounded-xl font-black text-xs sm:text-sm uppercase tracking-wider shadow-md hover:shadow-lg transition flex items-center space-x-2.5 cursor-pointer group flex-shrink-0 text-center"
             >
               <PhoneCall className="w-4 h-4 text-[#1A1412]" />
               <span>{t.k5}</span>
               <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
           </div>
 
         </div>
@@ -1164,22 +1165,22 @@ We invite you to book a 15-Minute Fit Call to see how HTC can support your busin
           </p>
 
           <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-5 sm:gap-8">
-            <button
+            <NavLink to="book"
               onClick={onBookCall}
-              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer group"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-8 py-4 rounded-xl font-black text-sm uppercase tracking-wider shadow-lg hover:shadow-xl transition cursor-pointer group text-center"
             >
               <PhoneCall className="w-4 h-4 text-[#1A1412]" />
               <span>{t.k5}</span>
               <ArrowRight className="w-4 h-4 text-[#1A1412] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
 
-            <button
+            <NavLink to="pricing"
               onClick={onExploreServices}
-              className="inline-flex items-center justify-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm uppercase tracking-wider transition py-2 cursor-pointer group underline underline-offset-4"
+              className="inline-flex items-center justify-center space-x-1.5 text-[#075960] hover:text-[#053d42] font-bold text-sm uppercase tracking-wider transition py-2 cursor-pointer group underline underline-offset-4 text-center"
             >
               <span>{t.k60}</span>
               <ArrowRight className="w-4 h-4 text-[#075960] group-hover:translate-x-1 transition-transform" />
-            </button>
+            </NavLink>
           </div>
 
         </div>

@@ -2,6 +2,7 @@ import React from 'react';
 import { Phone, Clock, Globe, ArrowRight } from 'lucide-react';
 import { PHONE_NUMBER, OFFICE_HOURS } from '../data/content';
 import { Language } from '../types';
+import { NavLink } from './NavLink';
 
 interface Props {
   language: Language;
@@ -55,13 +56,13 @@ export const TopBar: React.FC<Props> = ({
           <span className="text-[#0D9BA3]">•</span>
 
           {/* Current Client CTA - Subtle link so it does not compete visually with prospect CTAs */}
-          <button
+          <NavLink to="submit"
             onClick={onSubmitDeal}
-            className="text-slate-300 hover:text-white text-[11px] font-medium underline underline-offset-2 transition flex items-center space-x-1 cursor-pointer"
+            className="text-slate-300 hover:text-white text-[11px] font-medium underline underline-offset-2 transition flex items-center space-x-1 cursor-pointer text-center normal-case"
           >
             <span>{language === 'es' ? '¿Ya es Cliente? Enviar Transacción' : 'Current Client? Submit a Deal'}</span>
             <ArrowRight className="w-3 h-3 text-[#0D9BA3]" />
-          </button>
+          </NavLink>
         </div>
 
       </div>
