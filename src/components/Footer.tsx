@@ -82,7 +82,7 @@ export const Footer: React.FC<Props> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 pb-12 border-b border-[#20C5D2]/30">
           
           {/* Brand Info & Founder Sign-Off */}
-          <div className="lg:col-span-4 space-y-5">
+          <div className="lg:col-span-3 space-y-5">
             <div
               className="flex items-center cursor-pointer group"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -287,7 +287,7 @@ export const Footer: React.FC<Props> = ({
           </div>
 
           {/* Column 4: Contact */}
-          <div className="lg:col-span-2 space-y-3">
+          <div className="lg:col-span-3 space-y-3">
             <div className="font-sans font-extrabold text-white text-xs uppercase tracking-wider">
               {language === 'es' ? 'Contacto' : 'Contact'}
             </div>
@@ -305,7 +305,7 @@ export const Footer: React.FC<Props> = ({
                 <Mail className="w-3.5 h-3.5 text-[#FE7311] flex-shrink-0" />
                 <a
                   href={`mailto:${EMAIL_ADDRESS}`}
-                  className="hover:text-white transition truncate"
+                  className="hover:text-white transition min-w-0 [overflow-wrap:anywhere]"
                 >
                   {EMAIL_ADDRESS}
                 </a>
