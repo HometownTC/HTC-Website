@@ -196,6 +196,13 @@
 /es/book-online             /es/agendar/                301
 /es/book-online/            /es/agendar/                301
 
+# 2023 Power of Leverage class page + one old Wix PDF -> Free Guides (Michelle, Dec 29, 2026)
+/powerofleverage /resources/free-guides-downloads/ 301
+/powerofleverage/ /resources/free-guides-downloads/ 301
+/es/powerofleverage /resources/free-guides-downloads/ 301
+/es/powerofleverage/ /resources/free-guides-downloads/ 301
+/_files/ugd/36c332_c3546d0cb65e4a238fef858819b3533d.pdf /resources/free-guides-downloads/ 301
+
 # ---- WILDCARD RULES (*) GO LAST ----
 # Cloudflare Pages counts every rule after the first wildcard toward a 100-rule
 # limit and silently ignores the rest. Add new plain rules ABOVE this line.

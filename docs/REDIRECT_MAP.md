@@ -105,6 +105,9 @@ Found in Google Analytics "Page Not Found" views, old HTC emails and search resu
 | `/es/commonquestions` | `/faq/` | **301** |
 | `/es/booking` | `/es/agendar/` | **301** |
 | `/es/book-online` | `/es/agendar/` | **301** |
+| `/powerofleverage` | `/resources/free-guides-downloads/` | **301** |
+| `/es/powerofleverage` | `/resources/free-guides-downloads/` | **301** |
+| `/_files/ugd/36c332_c3546d0cb65e4a238fef858819b3533d.pdf` | `/resources/free-guides-downloads/` | **301** |
 | `/post/*` | `/resources/` | **301** |
 
 ---
