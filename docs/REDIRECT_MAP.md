@@ -110,6 +110,19 @@ Found in Google Analytics "Page Not Found" views, old HTC emails and search resu
 | `/_files/ugd/36c332_c3546d0cb65e4a238fef858819b3533d.pdf` | `/resources/free-guides-downloads/` | **301** |
 | `/post/*` | `/resources/` | **301** |
 
+Added Dec 30, 2026 from the Not Found list in Google Search Console:
+
+| Old address | New destination | HTTP Status |
+| :--- | :--- | :--- |
+| `/es/about` | `/es/equipo/` | **301** |
+| `/fr` | `/` | **301** |
+| `/fr/about` | `/about/` | **301** |
+| `/fr/booking` | `/book/` | **301** |
+| `/fr/mytclifeblog` | `/resources/` | **301** |
+| `/_files/ugd/36c332_1ba6ef6aa21d442ead524d5dac572349.pdf` | `/resources/free-guides-downloads/` | **301** |
+
+Left as 404 on purpose: `/tcmarkethunt` (a 2023 sales page for Hunter) and `/bttcoursegift` (purpose unknown), including their `/es/` versions. Neither has a matching page today.
+
 ---
 
 ## 7. Edge Verification Test Status
