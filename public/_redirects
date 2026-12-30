@@ -162,3 +162,40 @@
 /farbar-calculator/ /farbar-timeline-calculator/ 301
 /contract-deadline-calculator /farbar-timeline-calculator/ 301
 /contract-deadline-calculator/ /farbar-timeline-calculator/ 301
+
+# Old Wix addresses still used in emails, bookmarks and search (Dec 29, 2026)
+/neworder                   /submit-deal/               301
+/neworder/                  /submit-deal/               301
+/new-transaction-upload     /submit-deal/               301
+/new-transaction-upload/    /submit-deal/               301
+/commonquestions            /faq/                       301
+/commonquestions/           /faq/                       301
+/booking                    /book/                      301
+/booking/                   /book/                      301
+/book-online                /book/                      301
+/book-online/               /book/                      301
+/request-proposal           /book/                      301
+/request-proposal/          /book/                      301
+/contactus                  /book/                      301
+/contactus/                 /book/                      301
+/contacto                   /es/agendar/                301
+/contacto/                  /es/agendar/                301
+/blank-1                    /resources/free-guides-downloads/ 301
+/blank-1/                   /resources/free-guides-downloads/ 301
+/mytclifeblog               /resources/                 301
+/mytclifeblog/              /resources/                 301
+
+# Old Wix Spanish versions of the same pages
+/es/neworder                /es/enviar-transaccion/     301
+/es/neworder/               /es/enviar-transaccion/     301
+/es/new-transaction-upload  /es/enviar-transaccion/     301
+/es/new-transaction-upload/ /es/enviar-transaccion/     301
+/es/commonquestions         /faq/                       301
+/es/commonquestions/        /faq/                       301
+/es/booking                 /es/agendar/                301
+/es/booking/                /es/agendar/                301
+/es/book-online             /es/agendar/                301
+/es/book-online/            /es/agendar/                301
+
+# Old Wix blog posts -> The Hometown Brief
+/post/*                     /resources/                 301
