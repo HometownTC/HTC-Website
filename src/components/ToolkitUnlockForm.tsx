@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Lock, Send, AlertCircle } from 'lucide-react';
 import { saveToolkitUnlocked } from '../data/agentToolkit';
-import { trackHtcEvent } from '../utils/analytics';
+import { trackLead } from '../utils/analytics';
 
 interface Props {
   source: string; // where the form was used, e.g. "Toolkit page"
@@ -39,7 +39,7 @@ export const ToolkitUnlockForm: React.FC<Props> = ({ source, onUnlocked, kind, e
 
   const unlock = () => {
     saveToolkitUnlocked();
-    trackHtcEvent('guide_download', { source, status: 'unlocked' });
+    trackLead(source);
     onUnlocked();
   };
 

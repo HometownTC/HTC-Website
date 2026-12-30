@@ -226,7 +226,13 @@
   // Track which link people tap (GA4 event: link_in_bio_click).
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[data-link]');
-    if (a && window.gtag) gtag('event', 'link_in_bio_click', { link_name: a.getAttribute('data-link') });
+    if (!a || !window.gtag) return;
+    var name = a.getAttribute('data-link'), p = { page_path: '/links/', page_language: 'en', link_area: 'page' };
+    gtag('event', 'link_in_bio_click', { link_name: name });
+    // Same lead events as the rest of the site (src/utils/analytics.ts).
+    if (name === 'fit-call') gtag('event', 'book_call_click', p);
+    if (name === 'call') gtag('event', 'phone_click', p);
+    if (name === 'email') gtag('event', 'email_click', p);
   });
 </script>
 </body>

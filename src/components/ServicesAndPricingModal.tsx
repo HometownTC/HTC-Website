@@ -241,6 +241,7 @@ export const ServicesAndPricingModal: React.FC<Props> = ({ isOpen, onClose, onBo
             </div>
             <div className="pt-1">
               <button
+                data-track="book_call"
                 onClick={() => {
                   onClose();
                   onBookCall();
@@ -284,6 +285,7 @@ export const ServicesAndPricingModal: React.FC<Props> = ({ isOpen, onClose, onBo
               </button>
             )}
             <button
+              data-track="book_call"
               onClick={() => {
                 onClose();
                 onBookCall();

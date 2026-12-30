@@ -60,11 +60,7 @@ import {
 } from './data/blog';
 import { LOCATION_PAGES } from './data/locationData';
 import { Language } from './types';
-import { 
-  trackBookDiscoveryCall, 
-  trackDealIntakeStart, 
-  trackLanguageSwitch 
-} from './utils/analytics';
+import { startClickTracking, trackLanguageSwitch } from './utils/analytics';
 
 interface AppProps {
   initialPath?: string;
@@ -111,6 +107,9 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
+
+  // Fit Call, deal form, phone and email clicks (Google Analytics)
+  useEffect(() => startClickTracking(), []);
 
   const navigateTo = (path: string) => {
     if (typeof window !== 'undefined') {
@@ -406,11 +405,9 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
         <Navbar
           language={language}
           onBookCall={() => {
-            trackBookDiscoveryCall('navbar');
             navigateTo(bookPath);
           }}
           onSubmitDeal={() => {
-            trackDealIntakeStart('navbar');
             navigateTo(language === 'es' ? '/es/enviar-transaccion/' : '/submit-deal/');
           }}
           onOpenRoi={() => navigateTo('/agent-business-calculator/')}
@@ -850,7 +847,6 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
             onOpenFaq={() => navigateTo('/faq/')}
             onBookCall={() => navigateTo(bookPath)}
             onSubmitDeal={() => {
-              trackDealIntakeStart('not_found');
               navigateTo(submitPath);
             }}
             requestedPath={currentPath}

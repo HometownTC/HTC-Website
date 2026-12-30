@@ -239,6 +239,7 @@ export const FloridaPositioning: React.FC<Props> = ({ onBookCall, onOpenMiamiTc,
                 {t.ready}
               </div>
               <button
+                data-track="book_call"
                 onClick={() => {
                   setModalOpen(false);
                   onBookCall();

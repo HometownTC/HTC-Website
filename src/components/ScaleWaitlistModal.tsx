@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { trackLead } from '../utils/analytics';
 import { X, Zap, CheckCircle2, ArrowRight, ShieldCheck, Mail, Phone, Building, Send, Sparkles, Info } from 'lucide-react';
 
 interface Props {
@@ -149,6 +150,7 @@ export const ScaleWaitlistModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
       if (hasExplicitSuccess) {
         setStatus('success');
+        trackLead('SCALE waitlist');
       } else {
         console.error('FormSubmit response rejected (missing or non-truthy success field):', result);
         setStatus('error');

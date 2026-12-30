@@ -171,6 +171,7 @@ export const AboutHtcModal: React.FC<Props> = ({ isOpen, onClose, onBookCall }) 
             Ready to experience the H.O.M.E. advantage?
           </div>
           <button
+            data-track="book_call"
             onClick={() => {
               onClose();
               onBookCall();

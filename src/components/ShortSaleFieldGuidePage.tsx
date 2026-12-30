@@ -232,8 +232,8 @@ export const ShortSaleFieldGuidePage: React.FC<Props> = ({ variant = 'guide', on
             <p className="mt-2 text-sm text-[#D8D2D4]">Book a short sale Fit Call. We track the approval and keep the file on schedule while you and the negotiator work.</p>
           </div>
           <button
+            data-track="book_call"
             onClick={() => {
-              trackHtcEvent('short_sale_fit_call', { source: v.source });
               onBookCall();
             }}
             className="inline-flex items-center justify-center gap-2 bg-[#FE7311] hover:bg-[#e05f03] text-[#1A1412] px-7 py-3.5 rounded-xl font-black text-sm uppercase tracking-wider cursor-pointer"

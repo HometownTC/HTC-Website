@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { CheckCircle2, Download, FileText, Lock, Send, AlertCircle, ArrowRight } from 'lucide-react';
 import type { Language } from '../types';
 import { usePageSeo } from '../hooks/usePageSeo';
-import { trackHtcEvent } from '../utils/analytics';
+import { trackHtcEvent, trackLead } from '../utils/analytics';
 import { NavLink } from './NavLink';
 
 interface Props {
@@ -137,7 +137,6 @@ export const ThreeSixtyFiveGuidePage: React.FC<Props> = ({ language = 'en', onGo
   const update = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [k]: e.target.value });
   const unlock = () => {
     saveUnlocked();
-    trackHtcEvent('guide_download', { source, status: 'unlocked' });
     setUnlocked(true);
   };
 
@@ -175,8 +174,7 @@ export const ThreeSixtyFiveGuidePage: React.FC<Props> = ({ language = 'en', onGo
       })
       .catch(() => false)
       .finally(() => clearTimeout(timer));
-    if (await toHunter) { unlock(); return; }
-    if (await toEmail) { unlock(); return; }
+    if ((await toHunter) || (await toEmail)) { trackLead(source); unlock(); return; }
     setStatus('error');
   };
 
