@@ -423,11 +423,11 @@ export const AgentCalculatorPage: React.FC<Props> = ({
   useEffect(() => {
     const timer = setTimeout(() => {
       if (activeMode === 'time-value' && m1.annualSides > 0 && m1GciPerHour > 0) {
-        trackCalculatorComplete('time-value', m1.annualSides, m1GciPerHour);
+        trackCalculatorComplete('time-value');
       } else if (activeMode === 'in-house' && m2.annualSides > 0 && m2LoadedInHouseCost > 0) {
-        trackCalculatorComplete('in-house', m2.annualSides, m2LoadedInHouseCost);
+        trackCalculatorComplete('in-house');
       } else if (activeMode === 'growth-scenario' && m3.currentSides > 0 && m3ProjectedGci > 0) {
-        trackCalculatorComplete('growth-scenario', m3.currentSides, m3ProjectedGci);
+        trackCalculatorComplete('growth-scenario');
       }
     }, 500);
 

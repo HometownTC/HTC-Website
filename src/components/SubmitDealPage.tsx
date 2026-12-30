@@ -1,7 +1,6 @@
 import React, { useEffect } from 'react';
 import { ShieldCheck, Clock, Phone, Mail, FileText, Users, AlertCircle } from 'lucide-react';
 import { usePageSeo } from '../hooks/usePageSeo';
-import { trackDealIntakeStart, trackSubmitDealComplete } from '../utils/analytics';
 import type { Language } from '../types';
 
 const COPY = {
@@ -90,7 +89,6 @@ export const SubmitDealPage: React.FC<Props> = ({
   });
 
   useEffect(() => {
-    trackDealIntakeStart('submit_deal_page');
     document.title = t.k11;
 
   }, [language]);
@@ -155,7 +153,6 @@ export const SubmitDealPage: React.FC<Props> = ({
           <p className="text-sm sm:text-base text-slate-600 max-w-lg mx-auto leading-relaxed">{t.k5}</p>
           <a
             href="https://team.hometowntc.com/homebase/submit.html"
-            onClick={() => trackDealIntakeStart('submit_deal_home_base_form')}
             className="inline-flex items-center justify-center w-full sm:w-auto bg-[#FE7311] hover:bg-[#FF8C13] text-white font-black text-lg px-10 py-5 rounded-2xl shadow-lg transition"
           >
             {t.k6}

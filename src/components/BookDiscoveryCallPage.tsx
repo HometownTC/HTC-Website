@@ -1,11 +1,10 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import {
   Clock,
   Play
 } from 'lucide-react';
 import { PHONE_NUMBER, EMAIL_ADDRESS } from '../data/content';
 import { usePageSeo } from '../hooks/usePageSeo';
-import { trackBookDiscoveryCall, trackBookingComplete } from '../utils/analytics';
 import type { Language } from '../types';
 import { NavLink } from './NavLink';
 
@@ -94,29 +93,6 @@ export const BookDiscoveryCallPage: React.FC<Props> = ({
       { name: t.k1, url: es ? 'https://hometowntc.com/es/agendar/' : 'https://hometowntc.com/book/' }
     ]
   });
-
-  useEffect(() => {
-    trackBookDiscoveryCall('book_page');
-
-    // Cross-origin iframe postMessage listener for booking completion
-    const handleCalendarMessage = (event: MessageEvent) => {
-      try {
-        if (
-          (typeof event.origin === 'string' && event.origin.includes('google.com')) ||
-          event.data?.type === 'booking_complete' ||
-          event.data?.event === 'calendar_booking_complete' ||
-          (typeof event.data === 'string' && event.data.includes('booking_complete'))
-        ) {
-          trackBookingComplete('15_min_fit_call');
-        }
-      } catch {
-        // Ignore cross-origin deserialization errors
-      }
-    };
-
-    window.addEventListener('message', handleCalendarMessage);
-    return () => window.removeEventListener('message', handleCalendarMessage);
-  }, []);
 
   return (
     <div className="bg-[#EEEAEB] text-[#3A2E29] min-h-screen">

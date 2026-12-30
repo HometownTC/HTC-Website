@@ -1157,7 +1157,8 @@ export const FaqPage: React.FC<Props> = ({
 {item.actionLink && (
                                 <div className="pt-2">
                                   <button
-                                    onClick={item.actionLink.action}
+                                    data-track={item.actionLink.action === onBookCall ? 'book_call' : undefined}
+                            onClick={item.actionLink.action}
                                     className="inline-flex items-center space-x-1.5 text-xs font-sans font-extrabold uppercase tracking-wider text-[#075960] hover:text-[#C84600] transition cursor-pointer"
                                   >
                                     <span>{item.actionLink.label}</span>
@@ -1229,6 +1230,7 @@ export const FaqPage: React.FC<Props> = ({
 {item.actionLink && (
                         <div className="pt-2">
                           <button
+                            data-track={item.actionLink.action === onBookCall ? 'book_call' : undefined}
                             onClick={item.actionLink.action}
                             className="inline-flex items-center space-x-1.5 text-xs font-sans font-extrabold uppercase tracking-wider text-[#075960] hover:text-[#C84600] transition cursor-pointer"
                           >

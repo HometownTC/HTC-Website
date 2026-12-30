@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { trackLead } from '../utils/analytics';
 import {
   ArrowLeft,
   ArrowRight,
@@ -346,7 +347,7 @@ export const AffiliateProgramPage: React.FC<Props> = ({ language = 'en', onGoHom
       const d = await res.json().catch(() => ({}));
       if (res.ok && d.ok) {
         setState('sent');
-        try { (window as any).gtag?.('event', 'generate_lead', { form: 'affiliate_application', language }); } catch { /* analytics optional */ }
+        trackLead('Affiliate application');
         return;
       }
       setState('idle');
