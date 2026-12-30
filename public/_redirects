@@ -55,7 +55,6 @@
 # Resource & Blog Aliases
 /blog                       /resources/                 301
 /blog/                      /resources/                 301
-/blog/*                     /resources/:splat           301
 /guides                     /resources/free-guides-downloads/ 301
 /guides/                    /resources/free-guides-downloads/ 301
 /free-guides-downloads      /resources/free-guides-downloads/ 301
@@ -197,5 +196,9 @@
 /es/book-online             /es/agendar/                301
 /es/book-online/            /es/agendar/                301
 
+# ---- WILDCARD RULES (*) GO LAST ----
+# Cloudflare Pages counts every rule after the first wildcard toward a 100-rule
+# limit and silently ignores the rest. Add new plain rules ABOVE this line.
+/blog/*                     /resources/:splat           301
 # Old Wix blog posts -> The Hometown Brief
 /post/*                     /resources/                 301
