@@ -6,7 +6,7 @@ import { NavLink } from './NavLink';
 
 const COPY = {
   "en": {
-    "eyebrow": "BOUTIQUE REAL ESTATE SUPPORT AGENCY",
+    "eyebrow": "TRANSACTION COORDINATORS FOR FLORIDA REALTORS",
     "h1": "Smooth Closings.",
     "h1b": "Period.",
     "p1": "We provide organized listing and contract support behind your real estate business so you can stay client-facing.",
@@ -18,7 +18,7 @@ const COPY = {
     "since": "Serving Realtors since 1995"
   },
   "es": {
-    "eyebrow": "AGENCIA BOUTIQUE DE APOYO INMOBILIARIO",
+    "eyebrow": "COORDINADORES DE TRANSACCIONES PARA REALTORS EN FLORIDA",
     "h1": "Cierres Impecables.",
     "h1b": "Punto.",
     "p1": "Brindamos apoyo organizado de listados y contratos detrás de su negocio inmobiliario para que usted pueda enfocarse en sus clientes.",
@@ -62,9 +62,9 @@ export const Hero: React.FC<Props> = ({ onBookCall, onExploreServices, onSeeHowI
           <div className="lg:col-span-7 space-y-6">
             
             {/* Eyebrow */}
-            <div className="inline-flex items-center space-x-2 bg-[#3A2E29]/5 border border-[#3A2E29]/15 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-widest text-[#3A2E29]">
-              <span className="w-2 h-2 rounded-full bg-[#075960]" />
-              <span>{t.eyebrow}</span>
+            <div className="inline-flex items-center space-x-2 bg-[#3A2E29]/5 border border-[#3A2E29]/15 px-3.5 py-1.5 rounded-full text-[11px] font-bold uppercase tracking-normal sm:tracking-widest text-[#3A2E29]">
+              <span className="w-2 h-2 shrink-0 rounded-full bg-[#075960]" />
+              <span className="text-balance">{t.eyebrow}</span>
             </div>
 
             {/* Main Headline */}
