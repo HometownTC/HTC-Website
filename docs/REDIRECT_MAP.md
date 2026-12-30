@@ -120,8 +120,10 @@ Added Dec 30, 2026 from the Not Found list in Google Search Console:
 | `/fr/booking` | `/book/` | **301** |
 | `/fr/mytclifeblog` | `/resources/` | **301** |
 | `/_files/ugd/36c332_1ba6ef6aa21d442ead524d5dac572349.pdf` | `/resources/free-guides-downloads/` | **301** |
-
-Left as 404 on purpose: `/tcmarkethunt` (a 2023 sales page for Hunter) and `/bttcoursegift` (purpose unknown), including their `/es/` versions. Neither has a matching page today.
+| `/tcmarkethunt` | `/resources/free-guides-downloads/` | **301** |
+| `/es/tcmarkethunt` | `/resources/free-guides-downloads/` | **301** |
+| `/bttcoursegift` | `/resources/free-guides-downloads/` | **301** |
+| `/es/bttcoursegift` | `/resources/free-guides-downloads/` | **301** |
 
 ---
 
