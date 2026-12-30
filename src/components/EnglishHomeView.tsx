@@ -45,8 +45,8 @@ export const EnglishHomeView: React.FC<Props> = ({
   const es = language === 'es';
   usePageSeo({
     title: es
-      ? 'Hometown TC en Español | Agencia Boutique de Apoyo Inmobiliario para Realtors en Florida'
-      : 'Hometown TC | Boutique Real Estate Support Agency for Florida Realtors',
+      ? 'Hometown TC | Coordinadores de Transacciones para Realtors en Florida'
+      : 'Hometown Transaction Coordinators for Florida Realtors',
     description: es
       ? 'Apoyo inmobiliario boutique para Realtors en Florida: Lanzamiento de Listados, De Contrato a Cierre y Post-Cierre. Fundada en el Sur de Florida, con servicio en todo el estado.'
       : 'Boutique real estate support for Florida Realtors — from Listing Launch to Contract-to-Close and Post-Close. South Florida-founded, serving statewide.',
