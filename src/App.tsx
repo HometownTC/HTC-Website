@@ -849,6 +849,10 @@ export default function App({ initialPath, initialLanguage, publishedPosts }: Ap
             onOpenPricing={() => navigateTo('/pricing/')}
             onOpenFaq={() => navigateTo('/faq/')}
             onBookCall={() => navigateTo(bookPath)}
+            onSubmitDeal={() => {
+              trackDealIntakeStart('not_found');
+              navigateTo(submitPath);
+            }}
             requestedPath={currentPath}
           />
         ) : (

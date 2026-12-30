@@ -1,5 +1,5 @@
 import React from 'react';
-import { Home, ArrowRight, HelpCircle, PhoneCall, FileText } from 'lucide-react';
+import { Home, ArrowRight, HelpCircle, PhoneCall, FileText, FileUp } from 'lucide-react';
 import { NavLink } from './NavLink';
 
 interface Props {
@@ -7,6 +7,7 @@ interface Props {
   onOpenPricing?: () => void;
   onOpenFaq?: () => void;
   onBookCall?: () => void;
+  onSubmitDeal?: () => void;
   requestedPath?: string;
 }
 
@@ -15,6 +16,7 @@ export const NotFoundPage: React.FC<Props> = ({
   onOpenPricing,
   onOpenFaq,
   onBookCall,
+  onSubmitDeal,
   requestedPath
 }) => {
   return (
@@ -45,7 +47,7 @@ export const NotFoundPage: React.FC<Props> = ({
         </div>
 
         {/* Primary CTA: Go to Home Page */}
-        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="pt-2 flex flex-col sm:flex-row sm:flex-wrap items-center justify-center gap-4">
           <NavLink to="home"
             onClick={onGoHome}
             id="not-found-return-home-btn"
@@ -63,6 +65,17 @@ export const NotFoundPage: React.FC<Props> = ({
             >
               <PhoneCall className="w-4 h-4" />
               <span>Book a 15-Minute Fit Call</span>
+            </NavLink>
+          )}
+
+          {onSubmitDeal && (
+            <NavLink to="submit"
+              onClick={onSubmitDeal}
+              id="not-found-submit-deal-btn"
+              className="w-full sm:w-auto inline-flex items-center justify-center space-x-2.5 bg-[#3A2E29] hover:bg-[#3A2E29]/90 text-white font-bold px-7 py-3.5 rounded-xl transition-colors text-sm text-center normal-case"
+            >
+              <FileUp className="w-4 h-4" />
+              <span>Submit a Deal</span>
             </NavLink>
           )}
         </div>

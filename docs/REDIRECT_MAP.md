@@ -84,7 +84,35 @@ All redirects are configured at the edge via Cloudflare Pages `_redirects` and e
 
 ---
 
-## 6. Edge Verification Test Status
+## 6. Old Wix Addresses Added Dec 29, 2026
+
+Found in Google Analytics "Page Not Found" views, old HTC emails and search results. Each works with and without the ending slash.
+
+| Old address | New destination | HTTP Status |
+| :--- | :--- | :--- |
+| `/neworder` | `/submit-deal/` | **301** |
+| `/new-transaction-upload` | `/submit-deal/` | **301** |
+| `/commonquestions` | `/faq/` | **301** |
+| `/booking` | `/book/` | **301** |
+| `/book-online` | `/book/` | **301** |
+| `/request-proposal` | `/book/` | **301** |
+| `/contactus` | `/book/` | **301** |
+| `/contacto` | `/es/agendar/` | **301** |
+| `/blank-1` | `/resources/free-guides-downloads/` | **301** |
+| `/mytclifeblog` | `/resources/` | **301** |
+| `/es/neworder` | `/es/enviar-transaccion/` | **301** |
+| `/es/new-transaction-upload` | `/es/enviar-transaccion/` | **301** |
+| `/es/commonquestions` | `/faq/` | **301** |
+| `/es/booking` | `/es/agendar/` | **301** |
+| `/es/book-online` | `/es/agendar/` | **301** |
+| `/powerofleverage` | `/resources/free-guides-downloads/` | **301** |
+| `/es/powerofleverage` | `/resources/free-guides-downloads/` | **301** |
+| `/_files/ugd/36c332_c3546d0cb65e4a238fef858819b3533d.pdf` | `/resources/free-guides-downloads/` | **301** |
+| `/post/*` | `/resources/` | **301** |
+
+---
+
+## 7. Edge Verification Test Status
 
 Every rule above is verified active in `public/_redirects` on Cloudflare Pages.
 Edge tests confirm:

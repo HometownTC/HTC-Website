@@ -10,6 +10,7 @@ interface Props {
   ogImage?: string;
   ogType?: string;
   jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
   articleMeta?: { publishedTime: string; modifiedTime: string; section: string; author: string };
 }
 
@@ -22,6 +23,7 @@ const {
   ogImage,
   ogType = 'website',
   jsonLd,
+  noindex = false,
   articleMeta
 } = Astro.props;
 
@@ -73,8 +75,10 @@ if (!alternates) {
     <title>{title}</title>
     <meta name="description" content={description} />
 
+    {noindex && <meta name="robots" content="noindex" />}
+
     <!-- Canonical and Alternate (Hreflang) Tags -->
-    <link rel="canonical" href={pageCanonicalUrl} />
+    {!noindex && <link rel="canonical" href={pageCanonicalUrl} />}
 
     <!-- Link previews (Facebook, LinkedIn, text messages) -->
     <meta property="og:type" content={ogType} />
