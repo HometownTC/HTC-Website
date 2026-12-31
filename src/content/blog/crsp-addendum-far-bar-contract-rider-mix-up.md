@@ -27,7 +27,7 @@ language: "en"
 translationOf: null
 canonical: "https://hometowntc.com/resources/crsp-addendum-far-bar-contract-rider-mix-up/"
 disclaimer: "This column is educational and does not constitute legal advice. Consult a Florida real estate attorney for guidance on your specific situation."
-draft: true
+draft: false
 cta: "signature"
 heroImage: "/images/blog/headers/crsp-addendum-far-bar-contract-rider-mix-up.jpg"
 heroAlt: "The Hometown Brief: Can You Use a CRSP Addendum With a FAR/BAR Contract?"
