@@ -98,8 +98,8 @@ const EN: Copy = {
   colPrice: 'Enrollment',
   colEarn: 'Your 20% commission',
   earn: [
-    { price: '$399', label: 'Pre-launch, paid in full', note: 'Through December 15, 2026', amount: '$79.80' },
-    { price: '$499', label: 'Paid in full (save $100)', note: 'Starting December 16, 2026', amount: '$99.80' },
+    { price: '$399', label: 'Pre-launch, paid in full', note: 'Through January 15, 2027', amount: '$79.80' },
+    { price: '$499', label: 'Paid in full (save $100)', note: 'Starting January 16, 2027', amount: '$99.80' },
     { price: '$599', label: 'Payment plan', note: '$199 down, then $200 two weeks later and $200 two weeks after that', amount: '$119.80' }
   ],
   earnNote: 'Commission is 20% of what the student actually pays for their first course. On the payment plan, you earn on each payment as it comes in. Each payment is held for 30 days, then paid on the next 1st or 15th once your signed affiliate packet is on file.',
@@ -203,8 +203,8 @@ const ES: Copy = {
   colPrice: 'Matrícula',
   colEarn: 'Tu comisión del 20%',
   earn: [
-    { price: '$399', label: 'Preventa, pago completo', note: 'Hasta el 15 de diciembre de 2026', amount: '$79.80' },
-    { price: '$499', label: 'Pago completo (ahorra $100)', note: 'A partir del 16 de diciembre de 2026', amount: '$99.80' },
+    { price: '$399', label: 'Preventa, pago completo', note: 'Hasta el 15 de enero de 2027', amount: '$79.80' },
+    { price: '$499', label: 'Pago completo (ahorra $100)', note: 'A partir del 16 de enero de 2027', amount: '$99.80' },
     { price: '$599', label: 'Plan de pagos', note: '$199 de entrada, luego $200 a las dos semanas y $200 dos semanas después', amount: '$119.80' }
   ],
   earnNote: 'La comisión es el 20% de lo que el estudiante realmente paga por su primer curso. En el plan de pagos, ganas sobre cada pago a medida que entra. Cada pago se retiene 30 días y luego se paga el siguiente 1 o 15 del mes, una vez que tu paquete de afiliado firmado esté en archivo.',
