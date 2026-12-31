@@ -5,7 +5,7 @@ description: "Florida has no TC license. An unlicensed TC may do administrative 
 author: "The Hometown Brief Desk"
 reviewer: "Michelle Martinez"
 publishDate: "2026-11-03"
-modifiedDate: "2026-11-03"
+modifiedDate: "2026-12-31"
 category: "Transaction Coordination"
 tags:
   - "safeguard-your-license"
@@ -24,6 +24,8 @@ sources:
     link: "https://blue-soho.mydigitalpublication.com/article/LAW+%26+ETHICS/3452734/609554/article.html"
   - title: "Fla. Admin. Code R. 61J2-5.016 (License Status of Active Officers and Directors)"
     link: "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61J2-5-016"
+  - title: "Florida Realtors/Florida Bar AS IS Residential Contract, ASIS-7x redline (Feb. 2026), Paragraph 18, Standard O and Broker section"
+    link: "https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf"
 formRevision: "Not form-specific"
 language: "en"
 translationOf: null
@@ -87,6 +89,22 @@ HTC operates strictly within the unlicensed assistant boundary. We prepare docum
 > 🛡 SAFEGUARD YOUR LICENSE · This is how HTC operates. Your broker's license, your reputation, and your client's transaction depend on the TC honoring these boundaries. That's why we do this the way we do — every file, every time.
 
 ## Frequently Asked Questions
+
+### Can a licensed transaction coordinator negotiate for an agent?
+
+Not just because they have a license. A TC who negotiates for you needs all three of these:
+
+- An active Florida real estate license
+- Registration with the same brokerage as you, because Florida does not let a sales associate [work for anyone but their registered employer](https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All)
+- Their name in the contract, in the broker section, as a licensee for your side
+
+If one is missing, the TC handles the paperwork and you handle the negotiating. HTC never negotiates for an agent.
+
+### Can a transaction coordinator give notice under the FAR/BAR contract?
+
+Do not count on it. In the FAR/BAR AS IS contract, [Standard O of Paragraph 18](https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf) says who can give notice. It counts when it comes from the buyer or seller, or from the attorney or broker who represents them, "including such broker's real estate licensee." It does not mention a TC.
+
+So the licensee, the attorney or the party sends the notice. The TC tracks the deadline, gets the paperwork ready for you and saves the proof.
 
 ### Is there a transaction coordinator license in Florida?
 
