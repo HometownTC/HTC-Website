@@ -70,6 +70,8 @@ The state's [informal list for unlicensed assistants](https://pinellasrealtor.or
 
 Ask two questions about any task. Does it need a license? Does it need the broker's judgment? If both answers are no, you can probably hand it off. If either answer is yes, keep it.
 
+When a task needs a license, any license will not do. The person must be registered with your brokerage. If they will negotiate, they should also be named in the contract.
+
 ## What This Means for Your File
 
 Brokers often do every review themselves because it feels safer. It is only safer if you have the time to do it well. HTC checks the file against your list and tells the agent what is missing. We do not fix documents, touch your escrow account or approve anything in your name. That stays with you. On Monday, write down everything you did for compliance last week. Put a B next to what only the broker can do. Look at how much is left.

@@ -5,7 +5,7 @@ description: "Florida has no TC license. An unlicensed TC may do administrative 
 author: "The Hometown Brief Desk"
 reviewer: "Michelle Martinez"
 publishDate: "2026-11-03"
-modifiedDate: "2026-11-03"
+modifiedDate: "2026-12-31"
 category: "Transaction Coordination"
 tags:
   - "safeguard-your-license"
@@ -87,6 +87,16 @@ HTC operates strictly within the unlicensed assistant boundary. We prepare docum
 > 🛡 SAFEGUARD YOUR LICENSE · This is how HTC operates. Your broker's license, your reputation, and your client's transaction depend on the TC honoring these boundaries. That's why we do this the way we do — every file, every time.
 
 ## Frequently Asked Questions
+
+### Can a licensed transaction coordinator negotiate for an agent?
+
+Not just because they have a license. A TC who negotiates for you needs all three of these:
+
+- An active Florida real estate license
+- Registration with the same brokerage as you, because Florida does not let a sales associate [work for anyone but their registered employer](https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All)
+- Their name in the contract, next to yours, as an agent for your side
+
+The law sets the first two. Naming them in the contract is the standard we follow, so everyone knows who speaks for whom. If one is missing, the TC handles the paperwork and you handle the negotiating. HTC never negotiates for an agent.
 
 ### Is there a transaction coordinator license in Florida?
 

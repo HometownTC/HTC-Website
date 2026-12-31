@@ -33,7 +33,7 @@ You stay in control by splitting the work before you hand off the file. The tran
 
 ## What Should You Keep?
 
-Some work needs a license. Under [Chapter 475](https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All), an unlicensed TC cannot negotiate or advise. Keep these:
+Some work needs a license. Under [Chapter 475](https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All), an unlicensed TC cannot negotiate or advise. A license alone does not change that. A licensed TC would also need to be registered with your brokerage and named in the contract. Keep these:
 
 - Price, terms and strategy
 - Offers, counter-offers and repair talks
@@ -85,7 +85,13 @@ No, if you set the rules first. Decide who speaks to the client and what needs y
 
 ### Can a TC negotiate for me?
 
-Not without a license. In Florida, negotiating real estate terms for pay is licensed work.
+Not just because they have a license. A TC who negotiates for you needs all three of these:
+
+- An active Florida real estate license
+- Registration with the same brokerage as you, because Florida does not let a sales associate [work for anyone but their registered employer](https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All)
+- Their name in the contract, next to yours, as an agent for your side
+
+The law sets the first two. Naming them in the contract is the standard we follow, so everyone knows who speaks for whom. If one is missing, the TC handles the paperwork and you handle the negotiating. HTC never negotiates for an agent.
 
 ### When should I send my file to a TC?
 

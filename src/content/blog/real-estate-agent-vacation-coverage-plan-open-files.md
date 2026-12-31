@@ -29,17 +29,19 @@ heroAlt: "The Hometown Brief: Can You Take a Real Vacation With Files Open? A Co
 ---
 *MIAMI · March 24, 2027*
 
-Yes, if you choose two people before you go. A licensed agent covers advice, offers and showings. A transaction coordinator (TC) or assistant covers dates, documents and follow-up. Write down who does what, tell your clients, and then put the phone away.
+Yes, if you choose two people before you go. A licensed agent from your own brokerage covers advice, offers and showings. A transaction coordinator (TC) or assistant covers dates, documents and follow-up. Write down who does what, tell your clients, and then put the phone away.
 
 ## Why Two People?
 
 Because the work splits in two.
 
-**A licensed agent must handle** offers, negotiating, showings, advice and any question that needs judgment. In Florida, that is [licensed work](https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All).
+**A licensed agent at your brokerage must handle** offers, negotiating, showings, advice and any question that needs judgment. In Florida, that is [licensed work](https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All).
 
 **A TC or assistant can handle** [support tasks](https://pinellasrealtor.org/wp-content/uploads/2021/02/PERMITTED-ACTIVITIES-OF-UNLICENSED-ASSISTANTS_amended11-2018-11.pdf), such as tracking dates, collecting documents, following up on the loan and scheduling.
 
 If you only have one, make it the licensed agent.
+
+**A license alone is not enough.** The person who negotiates for you should be registered with the same brokerage as you and named in the contract. Ask your broker how to add them before you leave.
 
 ## Two Weeks Before
 
@@ -91,7 +93,7 @@ Your clients can handle you being away. What they can't handle is silence. HTC k
 
 ### Can a transaction coordinator cover for me while I'm on vacation?
 
-For dates, documents and follow-up, yes. Offers, advice and showings need a licensed agent.
+For dates, documents and follow-up, yes. Offers, advice and showings need a licensed agent from your brokerage. A TC with a license at another brokerage cannot step in and negotiate for you.
 
 ### Do I need to tell my clients I'm going away?
 
