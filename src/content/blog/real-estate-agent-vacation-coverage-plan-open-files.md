@@ -17,6 +17,8 @@ sources:
     link: "https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All"
   - title: "FREC, Permissible Activities of Unlicensed Assistants (updated Nov. 2018)"
     link: "https://pinellasrealtor.org/wp-content/uploads/2021/02/PERMITTED-ACTIVITIES-OF-UNLICENSED-ASSISTANTS_amended11-2018-11.pdf"
+  - title: "Florida Realtors/Florida Bar AS IS Residential Contract, ASIS-7x redline (Feb. 2026), Paragraph 18, Standard O and Broker section"
+    link: "https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf"
 formRevision: "Not form-specific"
 language: "en"
 translationOf: null
@@ -41,13 +43,14 @@ Because the work splits in two.
 
 If you only have one, make it the licensed agent.
 
-**A license alone is not enough.** The person who negotiates for you should be registered with the same brokerage as you and named in the contract. Ask your broker how to add them before you leave.
+**A license alone is not enough.** The person who negotiates or sends notices for you should be registered with the same brokerage as you and named in the contract. Under the [FAR/BAR AS IS contract](https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf), notice can come from the party, their attorney, or their broker, including the broker's licensee. A TC is not on that list. Ask your broker how to add your covering agent before you leave.
 
 ## Two Weeks Before
 
 - List every open file and every deadline while you're gone, plus five days after
 - Ask your broker who can cover you, and agree on how they'll be paid
 - Look for closings and inspections that fall on your trip
+- Mark any date that may need a formal notice, and write which licensee will send it
 - Ask for early signatures on anything you can
 
 ## One Week Before

@@ -17,6 +17,8 @@ sources:
     link: "https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All"
   - title: "FREC, Permissible Activities of Unlicensed Assistants (updated Nov. 2018)"
     link: "https://pinellasrealtor.org/wp-content/uploads/2021/02/PERMITTED-ACTIVITIES-OF-UNLICENSED-ASSISTANTS_amended11-2018-11.pdf"
+  - title: "Florida Realtors/Florida Bar AS IS Residential Contract, ASIS-7x redline (Feb. 2026), Paragraph 18, Standard O and Broker section"
+    link: "https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf"
 formRevision: "Not form-specific"
 language: "en"
 translationOf: null
@@ -40,6 +42,7 @@ Some work needs a license. Under [Chapter 475](https://www.flsenate.gov/Laws/Sta
 - Advice to the buyer or seller
 - Any answer that starts with "It depends"
 - The decision to extend, cancel or close
+- Every formal notice under the contract
 
 ## What Can You Hand Off?
 
@@ -50,6 +53,20 @@ The Florida Real Estate Commission has an [informal list of tasks](https://pinel
 - Following up on the loan status after the contract is signed
 - Putting closing documents together
 - Scheduling appointments for you
+
+## Who Can Give Notice Under the Contract?
+
+This is where a handoff can go wrong. Cancelling, objecting to title and reporting on the loan all take written notice.
+
+In the FAR/BAR AS IS contract, [Standard O of Paragraph 18](https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf) covers it. Notice counts when it is given by or to:
+
+- The buyer or the seller
+- The attorney representing that person
+- The broker representing that person, including the broker's licensee
+
+It must be in writing, and sent by mail, fax, personal delivery or email. A TC is not on the list. The broker section of the contract names the sales associates and brokers on each side, so everyone can see who they are.
+
+So the TC reminds you, and *you* send the notice.
 
 ## Four Rules to Set First
 
@@ -89,9 +106,15 @@ Not just because they have a license. A TC who negotiates for you needs all thre
 
 - An active Florida real estate license
 - Registration with the same brokerage as you, because Florida does not let a sales associate [work for anyone but their registered employer](https://www.flsenate.gov/Laws/Statutes/2026/Chapter475/All)
-- Their name in the contract, next to yours, as an agent for your side
+- Their name in the contract, in the broker section, as a licensee for your side
 
-The law sets the first two. Naming them in the contract is the standard we follow, so everyone knows who speaks for whom. If one is missing, the TC handles the paperwork and you handle the negotiating. HTC never negotiates for an agent.
+If one is missing, the TC handles the paperwork and you handle the negotiating. HTC never negotiates for an agent.
+
+### Can my TC send a cancellation or other contract notice for me?
+
+Do not count on it. In the FAR/BAR AS IS contract, [Standard O of Paragraph 18](https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf) says who can give notice. It counts when it comes from the buyer or seller, or from the attorney or broker who represents them, "including such broker's real estate licensee." It does not mention a TC.
+
+So the licensee, the attorney or the party sends the notice. The TC tracks the deadline, gets the paperwork ready for you and saves the proof.
 
 ### When should I send my file to a TC?
 

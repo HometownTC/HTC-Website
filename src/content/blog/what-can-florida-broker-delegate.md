@@ -21,6 +21,8 @@ sources:
     link: "https://www.law.cornell.edu/regulations/florida/Fla-Admin-Code-Ann-R-61J2-10-026"
   - title: "FREC, Permissible Activities of Unlicensed Assistants (updated Nov. 2018)"
     link: "https://pinellasrealtor.org/wp-content/uploads/2021/02/PERMITTED-ACTIVITIES-OF-UNLICENSED-ASSISTANTS_amended11-2018-11.pdf"
+  - title: "Florida Realtors/Florida Bar AS IS Residential Contract, ASIS-7x redline (Feb. 2026), Paragraph 18, Standard O and Broker section"
+    link: "https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf"
 formRevision: "Not form-specific"
 language: "en"
 translationOf: null
@@ -70,7 +72,7 @@ The state's [informal list for unlicensed assistants](https://pinellasrealtor.or
 
 Ask two questions about any task. Does it need a license? Does it need the broker's judgment? If both answers are no, you can probably hand it off. If either answer is yes, keep it.
 
-When a task needs a license, any license will not do. The person must be registered with your brokerage. If they will negotiate, they should also be named in the contract.
+When a task needs a license, any license will not do. The person must be registered with your brokerage. If they will negotiate or send contract notices, they should also be named in the contract. The [FAR/BAR AS IS contract](https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf) counts notice from a party, the party's attorney, or the party's broker, including the broker's licensee. Support staff are not on that list.
 
 ## What This Means for Your File
 

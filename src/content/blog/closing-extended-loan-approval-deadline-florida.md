@@ -35,7 +35,7 @@ Probably not, unless your addendum says so. The Closing Date and the Loan Approv
 ## Two Dates, Two Paragraphs
 
 - **Closing Date:** Paragraph 4. It is a date on the calendar.
-- **Loan Approval Period:** [Paragraph 8(b)](https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined[1].pdf). It counts from the Effective Date. If the blank is empty, it is 30 days.
+- **Loan Approval Period:** [Paragraph 8(b)](https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf). It counts from the Effective Date. If the blank is empty, it is 30 days.
 
 They do not talk to each other. Moving one does not move the other.
 
@@ -47,7 +47,9 @@ Only in a narrow case. Paragraph 5(a) can extend closing by up to seven days whe
 
 The loan deadline is tied to the buyer's protection, and to the notices the buyer must send. Once it passes, the buyer's position can change, and so can the seller's rights.
 
-What that means on a real file depends on the notices that were sent. That is a question for the broker or a Florida real estate attorney.
+Those notices must be in writing. Under [Standard O](https://www.floridarealtors.org/sites/default/files/2026-02/AS%20IS%20Residential%20Contract%20for%20Sale%20and%20Purchase%20%28FloridaRealtors-FloridaBar-ASIS-7x%29_Redlined%5B1%5D.pdf), they count when they come from the buyer, the buyer's attorney, or the buyer's broker, including the broker's licensee. An assistant or transaction coordinator is not on that list.
+
+What the deadline means on a real file depends on the notices that were sent. That is a question for the broker or a Florida real estate attorney.
 
 ## An Example
 
