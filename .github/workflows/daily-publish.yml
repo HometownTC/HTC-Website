@@ -7,14 +7,15 @@ name: Daily publish
 
 on:
   schedule:
-    # Posts go live at 9:00 AM Eastern. Cron runs in UTC, so 13:00 and 14:00 UTC
-    # cover 9:00 AM in both daylight and standard time; runs before 9:00 AM Eastern
-    # exit without publishing. GitHub can start scheduled runs late, so two later
-    # tries catch a missed run. A run does nothing if today's posts were already published.
-    - cron: '0 13 * * *'   # 9:00 AM Eastern (daylight) / 8:00 AM (standard, exits)
-    - cron: '0 14 * * *'   # 9:00 AM Eastern (standard) / 10:00 AM (daylight)
-    - cron: '30 14 * * *'  # retry
-    - cron: '30 15 * * *'  # retry
+    # GitHub often starts scheduled runs hours late (1 to 6 PM Eastern in Dec 2026). So these
+    # start overnight, and a run that arrives early waits until 9:00 AM Eastern to publish.
+    # It waits only on days with a post due. Later runs are backups; a run does nothing if
+    # today's posts were already published.
+    - cron: '7 7 * * *'    # 2:07 AM Eastern (standard) / 3:07 AM (daylight)
+    - cron: '7 9 * * *'
+    - cron: '7 11 * * *'
+    - cron: '7 13 * * *'
+    - cron: '7 15 * * *'
   workflow_dispatch: {}
 
 permissions:
@@ -27,6 +28,7 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
         with:
@@ -35,16 +37,18 @@ jobs:
       - name: Rebuild if a post is due today
         run: |
           TODAY=$(TZ=America/New_York date +%F)
-          HOUR=$(TZ=America/New_York date +%-H)
-          if [ "$HOUR" -lt 9 ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
-            echo "Before 9:00 AM Eastern; waiting for the next run"; exit 0
-          fi
           DUE=$(grep -l "^publishDate: \"$TODAY" src/content/blog/*.md | xargs -r grep -L '^draft: true' || true)
           if [ -z "$DUE" ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
             echo "Nothing scheduled for $TODAY"; exit 0
           fi
-          if [ "${{ github.event_name }}" != "workflow_dispatch" ] && git log --since="$TODAY 00:00" --format=%s | grep -q "^Publish scheduled posts for $TODAY"; then
-            echo "Already published for $TODAY"; exit 0
+          if [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
+            WAIT=$(( $(TZ=America/New_York date -d "$TODAY 09:00" +%s) - $(date +%s) ))
+            if [ "$WAIT" -gt 20400 ]; then echo "Too early; a later run will publish"; exit 0; fi
+            if [ "$WAIT" -gt 0 ]; then echo "Waiting $WAIT seconds for 9:00 AM Eastern"; sleep "$WAIT"; fi
+            git pull -q --ff-only origin main
+            if git log --since="$TODAY 00:00 -0500" --format=%s | grep -q "^Publish scheduled posts for $TODAY"; then
+              echo "Already published for $TODAY"; exit 0
+            fi
           fi
           echo "Publishing for $TODAY:"; echo "${DUE:-manual run}"
           git config user.name "github-actions[bot]"

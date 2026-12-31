@@ -60,7 +60,7 @@ const EN: Copy = {
   h1: 'The TC who knows the contract protects everyone at the table.',
   sub: 'Guardian of the File 2026 is the practical Florida TC course: the documents, the deadlines and the compliance framework, so you can monitor, track and report with confidence on every file.',
   cta: `Enroll now — ${PRICE} pre-launch`,
-  ctaNote: `Pre-launch price through December 15, 2026. Then ${REGULAR_PRICE}.`,
+  ctaNote: `Pre-launch price through January 15, 2027. Then ${REGULAR_PRICE}.`,
   askFirst: 'Questions First? Book a Call',
   pills: ['Guardian of the File 2026', 'English or Spanish', 'FAR/BAR Focus', 'New Modules Every Week', '30+ Years of Experience'],
   forYouTag: 'Is this for you?',
@@ -113,7 +113,7 @@ const EN: Copy = {
     '7 days of Coach\'s Corner with Michelle',
     '24 months of access'
   ],
-  regular: `Pre-launch price through December 15, 2026. Regular price ${REGULAR_PRICE}.`,
+  regular: `Pre-launch price through January 15, 2027. Regular price ${REGULAR_PRICE}.`,
   guaranteeH: 'Our Guarantee',
   guarantee: 'If any template or form is outdated, we\'ll update it and send you a corrected version within 48 hours. All sales are final.',
   questionsFirst: 'Questions first?',
@@ -128,7 +128,7 @@ const EN: Copy = {
   faqs: [
     { q: 'Do I need a real estate license to take this course or work as a TC in Florida?', a: "No license required. Transaction coordination is an administrative role in Florida, and unlicensed professionals can perform TC duties under the state's unlicensed assistant guidelines. The course covers exactly what is and isn't allowable in Florida for both unlicensed TCs and licensed agents performing coordination duties — so you'll know precisely where your boundaries are and how to operate with confidence." },
     { q: 'Can I take the course in Spanish?', a: 'Yes. The 2026 course is available in English and in Spanish. You choose your language at checkout, and the whole portal follows that language.' },
-    { q: 'What does "pre-launch" mean?', a: `You enroll now at the pre-launch price of ${PRICE} (paid in full) and start right away. New modules open every week as they're released. The pre-launch price ends December 15, 2026; after that the course is ${REGULAR_PRICE}.` },
+    { q: 'What does "pre-launch" mean?', a: `You enroll now at the pre-launch price of ${PRICE} (paid in full) and start right away. New modules open every week as they're released. The pre-launch price ends January 15, 2027; after that the course is ${REGULAR_PRICE}.` },
     { q: 'How do I get in after I pay?', a: 'You create your password at checkout, so your login works the moment your payment goes through — day or night. You also get an email receipt with the link to sign in.' },
     { q: 'How long do I have access to the course materials?', a: '24 months from enrollment. Your lessons, templates and resources stay in your My TC Workshop portal during that time, so you can come back to any module before a tricky file. Access ends after 24 months.' },
     { q: "What is Coach's Corner and how does it work?", a: "Coach's Corner is 7 days of direct access to Michelle. Send your questions as you work through the material and Michelle answers them. It's real support from the person who built the course." },
@@ -153,7 +153,7 @@ const ES: Copy = {
   h1: 'El TC que conoce el contrato protege a todos en la mesa.',
   sub: 'Guardianes del Expediente 2026 es el curso práctico para TCs en Florida: los documentos, los plazos y el marco de cumplimiento, para que puedas supervisar, dar seguimiento y reportar con confianza en cada expediente.',
   cta: `Inscríbete ahora — ${PRICE} pre-lanzamiento`,
-  ctaNote: `Precio de pre-lanzamiento hasta el 15 de diciembre de 2026. Después, ${REGULAR_PRICE}.`,
+  ctaNote: `Precio de pre-lanzamiento hasta el 15 de enero de 2027. Después, ${REGULAR_PRICE}.`,
   askFirst: '¿Preguntas primero? Agenda una llamada',
   pills: ['Guardianes del Expediente 2026', 'En español o inglés', 'Enfoque FAR/BAR', 'Módulos nuevos cada semana', 'Más de 30 años de experiencia'],
   forYouTag: '¿Es para ti?',
@@ -206,7 +206,7 @@ const ES: Copy = {
     '7 días de Rincón del Coach con Michelle',
     '24 meses de acceso'
   ],
-  regular: `Precio de pre-lanzamiento hasta el 15 de diciembre de 2026. Precio regular ${REGULAR_PRICE}.`,
+  regular: `Precio de pre-lanzamiento hasta el 15 de enero de 2027. Precio regular ${REGULAR_PRICE}.`,
   guaranteeH: 'Nuestra garantía',
   guarantee: 'Si alguna plantilla o formulario está desactualizado, lo actualizamos y te enviamos la versión corregida en 48 horas. Todas las ventas son finales.',
   questionsFirst: '¿Preguntas primero?',
@@ -221,7 +221,7 @@ const ES: Copy = {
   faqs: [
     { q: '¿Necesito licencia de bienes raíces para tomar este curso o trabajar como TC en Florida?', a: 'No se requiere licencia. La coordinación de transacciones es un rol administrativo en Florida, y los profesionales sin licencia pueden hacer las tareas de TC bajo las pautas del estado para asistentes sin licencia. El curso explica exactamente qué está permitido en Florida, tanto para TCs sin licencia como para agentes con licencia que hacen tareas de coordinación, para que sepas dónde están tus límites y trabajes con confianza.' },
     { q: '¿Puedo tomar el curso en español?', a: 'Sí. El curso 2026 está disponible en español y en inglés. Eliges tu idioma al pagar, y todo el portal se muestra en ese idioma.' },
-    { q: '¿Qué significa "pre-lanzamiento"?', a: `Te inscribes ahora al precio de pre-lanzamiento de ${PRICE} (pago completo) y empiezas de inmediato. Cada semana se abren módulos nuevos a medida que se publican. El precio de pre-lanzamiento termina el 15 de diciembre de 2026; después, el curso cuesta ${REGULAR_PRICE}.` },
+    { q: '¿Qué significa "pre-lanzamiento"?', a: `Te inscribes ahora al precio de pre-lanzamiento de ${PRICE} (pago completo) y empiezas de inmediato. Cada semana se abren módulos nuevos a medida que se publican. El precio de pre-lanzamiento termina el 15 de enero de 2027; después, el curso cuesta ${REGULAR_PRICE}.` },
     { q: '¿Cómo entro después de pagar?', a: 'Creas tu contraseña al pagar, así que tu acceso funciona en cuanto se aprueba el pago, a cualquier hora. También recibes un recibo por correo con el enlace para entrar.' },
     { q: '¿Por cuánto tiempo tengo acceso al material?', a: '24 meses desde tu inscripción. Tus lecciones, plantillas y recursos se quedan en tu portal de My TC Workshop durante ese tiempo, para que vuelvas a cualquier módulo antes de un expediente complicado. El acceso termina a los 24 meses.' },
     { q: '¿Qué es el Rincón del Coach y cómo funciona?', a: 'El Rincón del Coach son 7 días de acceso directo a Michelle. Envía tus preguntas mientras avanzas en el material y Michelle te las responde. Es apoyo real de la persona que creó el curso.' },
