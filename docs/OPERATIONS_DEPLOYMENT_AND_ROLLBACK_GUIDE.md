@@ -88,7 +88,7 @@ npm run preview
    * Lead events: `generate_lead` (a lead form was saved), `book_call_click` (a Fit Call button was clicked, not a finished booking), `submit_deal_click` (the button that opens the deal form was clicked), `phone_click`, `email_click`.
    * Other events: `newsletter_signup`, `guide_download`, `field_guide_download`, `pricing_plan_click`, `calculator_complete`, `language_switch`, `toolkit_teaser_click`. GA4 records `file_download` by itself.
    * Never send a name, email, phone number, property address or form answer.
-   * The Google booking calendar can't tell the site when a booking is finished, so bookings are counted in Google Calendar, not here.
+   * `book_call_click` still counts button clicks, not bookings. Finished bookings show in Hunter, not here.
 
 3. **Edge Permanent Redirects (`public/_redirects`):**
    * All legacy aliases (`/services`, `/deal-intake`, `/pricing-plans`, `/contact`) are mapped to clean 301 destinations.

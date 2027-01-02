@@ -36,7 +36,7 @@ All redirects are configured at the edge via Cloudflare Pages `_redirects` and e
 
 | Legacy Wix / Alias URL | New Canonical Destination | HTTP Status | Rationale & SEO Goal |
 | :--- | :--- | :--- | :--- |
-| `/contact` | `/book/` | **301** | Maps generic contact links to live Google Calendar booking embed |
+| `/contact` | `/book/` | **301** | Maps generic contact links to HTC's own Fit Call booking page |
 | `/contact/` | `/book/` | **301** | Trailing slash alias |
 | `/contact-us` | `/book/` | **301** | Alternate contact form alias |
 | `/contact-us/` | `/book/` | **301** | Trailing slash alias |

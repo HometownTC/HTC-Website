@@ -53,7 +53,7 @@ This document provides a complete inventory of all open-source libraries, runtim
 | Service Name | Provider | Integration Method | Commercial Rights / Privacy |
 | :--- | :--- | :--- | :--- |
 | **Fillout Deal Intake** | Fillout, Inc. | Secure iframe embed (`server.fillout.com`) | Licensed directly by Hometown TC account |
-| **Google Calendar Scheduler**| Google LLC | Google Workspace appointment scheduling embed | Covered under Hometown TC Google Workspace |
+| **HTC Fit Call booking** | Hometown TC (own page) | Iframe embed (`team.hometowntc.com/fit-call/`) | HTC's own page; open times sync with Google Calendar under Hometown TC Google Workspace |
 | **Cloudflare Pages & DNS** | Cloudflare, Inc. | Edge hosting, DNS nameservers, SSL | Enterprise/Standard Free tier on HTC Cloudflare |
 
 ---
