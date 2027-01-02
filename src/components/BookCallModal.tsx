@@ -37,11 +37,11 @@ export const BookCallModal: React.FC<Props> = ({ isOpen, onClose }) => {
           </button>
         </div>
 
-        {/* Embedded Google Calendar Appointment Schedule */}
+        {/* HTC Fit Call booking (our own page, Jan 2027) */}
         <div className="flex-1 bg-white overflow-hidden p-2 sm:p-4">
           <div className="w-full h-[540px] sm:h-[600px] overflow-hidden rounded-xl border border-[#D8D2D4] bg-[#FAF8F5]">
             <iframe
-              src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Aq8b6n9TW5mnsVd09MomMdJtodNKkv8cMjFkbt9npg4fWJpD9VWafHkmAKYENmIHvYOLcd_-O?gv=true"
+              src="https://team.hometowntc.com/fit-call/?embed=1"
               style={{ width: '100%', height: '100%', border: 0 }}
               frameBorder="0"
               title="Schedule a 15-Minute Fit Call with Hometown TC"
@@ -53,15 +53,15 @@ export const BookCallModal: React.FC<Props> = ({ isOpen, onClose }) => {
         {/* Modal Footer */}
         <div className="bg-[#FAF8F5] px-4 py-3 border-t border-[#D8D2D4] flex items-center justify-between text-xs text-[#3A2E29] shrink-0">
           <span className="text-slate-500 hidden sm:inline">
-            Directly synced to Michelle’s Google Calendar.
+            Live times. We’ll email your confirmation.
           </span>
           <a
-            href="https://calendar.app.google/BZAmWb4fz4UhKcJ88"
+            href="https://team.hometowntc.com/fit-call/"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center space-x-1.5 font-bold text-[#075960] hover:text-[#0b7c82] transition underline"
           >
-            <span>Open in Google Calendar</span>
+            <span>Open full page</span>
             <ExternalLink className="w-3.5 h-3.5" />
           </a>
         </div>

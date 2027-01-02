@@ -18,15 +18,15 @@ const COPY = {
     "k5": "Understand what you need",
     "k6": "See if HTC fits",
     "k7": "Book the call",
-    "k8": "15-Minute Conversation · Google Meet",
+    "k8": "15-Minute Conversation · Google Meet or Phone",
     "k9": "Select a Time with Michelle Martinez",
     "k10": "Live Availability",
-    "k11": "Synced with HTC Google Calendar",
+    "k11": "Synced with Michelle’s calendar",
     "k12": "Fit Call Video Walkthrough (VSL)",
     "k13": "Watch Before Booking · 15-Min Overview",
     "k14": "Your browser does not support HTML5 video.",
-    "k15": "Direct connection powered by Google Workspace Appointment Scheduling.",
-    "k16": "Open in Google Calendar",
+    "k15": "You’ll get a confirmation by email, with a link to change the time.",
+    "k16": "Open full page",
     "k17": "View Services & Pricing →",
     "k18": "Frequently Asked Questions →",
     "k19": "Book a Fit Call | Hometown Transaction Coordinators",
@@ -41,15 +41,15 @@ const COPY = {
     "k5": "Entender lo que necesita",
     "k6": "Ver si HTC encaja",
     "k7": "Agendar la llamada",
-    "k8": "Conversación de 15 minutos · Google Meet",
+    "k8": "Conversación de 15 minutos · Google Meet o teléfono",
     "k9": "Elija un horario con Michelle Martinez",
     "k10": "Disponibilidad en vivo",
-    "k11": "Sincronizado con el Google Calendar de HTC",
+    "k11": "Sincronizado con el calendario de Michelle",
     "k12": "Video de la llamada de compatibilidad (en inglés)",
     "k13": "Véalo antes de agendar · Resumen de 15 min",
     "k14": "Su navegador no puede reproducir este video.",
-    "k15": "Conexión directa con la agenda de citas de Google Workspace.",
-    "k16": "Abrir en Google Calendar",
+    "k15": "Recibirá una confirmación por correo, con un enlace para cambiar la hora.",
+    "k16": "Abrir en página completa",
     "k17": "Ver servicios y precios →",
     "k18": "Preguntas frecuentes →",
     "k19": "Agendar Llamada de Compatibilidad | Hometown Transaction Coordinators",
@@ -144,7 +144,7 @@ export const BookDiscoveryCallPage: React.FC<Props> = ({
         </div>
       </section>
 
-      {/* 2. SCHEDULING WIDGET — LIVE GOOGLE APPOINTMENT SCHEDULE */}
+      {/* 2. SCHEDULING WIDGET */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
         <div className="bg-white rounded-3xl p-6 sm:p-8 border border-[#D8D2D4] shadow-xl relative">
           
@@ -191,10 +191,10 @@ export const BookDiscoveryCallPage: React.FC<Props> = ({
             </div>
           </div>
 
-          {/* Embedded Google Calendar Appointment Schedule */}
+          {/* HTC Fit Call booking (our own page, Jan 2027) */}
           <div className="w-full overflow-hidden rounded-2xl border border-[#D8D2D4] bg-[#FAF8F5] shadow-inner">
             <iframe
-              src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Aq8b6n9TW5mnsVd09MomMdJtodNKkv8cMjFkbt9npg4fWJpD9VWafHkmAKYENmIHvYOLcd_-O?gv=true"
+              src={`https://team.hometowntc.com/fit-call/?embed=1&lang=${language}`}
               style={{ width: '100%', height: '760px', border: 0 }}
               frameBorder="0"
               title={t.k20}
@@ -208,7 +208,7 @@ export const BookDiscoveryCallPage: React.FC<Props> = ({
               {t.k15}
             </span>
             <a
-              href="https://calendar.app.google/BZAmWb4fz4UhKcJ88"
+              href={`https://team.hometowntc.com/fit-call/?lang=${language}`}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center space-x-1.5 font-bold text-[#075960] hover:text-[#0b7c82] transition underline"
