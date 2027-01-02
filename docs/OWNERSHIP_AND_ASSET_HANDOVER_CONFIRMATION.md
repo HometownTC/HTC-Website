@@ -38,7 +38,7 @@ This document confirms that Hometown Transaction Coordinators ("HTC") maintains 
 
 ### 2.5. Forms & Workflow Integrations
 * **Lead Ingestion Relay:** FormSubmit AJAX relay configured to deliver leads to `hello@hometowntc.com` with CC to `christian.hernandez@hometowntc.com`.
-* **Appointment Scheduling:** Google Appointments direct modal embeds for 15-Minute Fit Calls.
+* **Appointment Scheduling:** HTC's own booking page (`team.hometowntc.com/fit-call/`) for 15-Minute Fit Calls. Replaced Google Appointments on January 1, 2027.
 * **Client Intake Workflow:** Fillout secure form embedded on `/submit-deal/`.
 
 ---

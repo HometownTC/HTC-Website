@@ -195,10 +195,10 @@ export const BookDiscoveryCallPage: React.FC<Props> = ({
           <div className="w-full overflow-hidden rounded-2xl border border-[#D8D2D4] bg-[#FAF8F5] shadow-inner">
             <iframe
               src={`https://team.hometowntc.com/fit-call/?embed=1&lang=${language}`}
-              style={{ width: '100%', height: '760px', border: 0 }}
+              style={{ width: '100%', border: 0 }}
               frameBorder="0"
               title={t.k20}
-              className="w-full h-[760px]"
+              className="w-full h-[1000px] sm:h-[760px]"
             />
           </div>
 

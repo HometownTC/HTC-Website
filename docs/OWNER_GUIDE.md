@@ -13,7 +13,7 @@
 | **1. Website Files & Blog Posts** (text, photos, articles) | [github.com/HometownTC/HTC-Website](https://github.com/HometownTC/HTC-Website) |
 | **2. Live Website Hosting, Domain & 10-Second Rollback** | [dash.cloudflare.com](https://dash.cloudflare.com) *(Workers & Pages → `htc-website`)* |
 | **3. Submit a Deal Intake Form** (`/submit-deal/`) | [build.fillout.com](https://build.fillout.com) *(Form ID: `m2YU3nCffEus`)* |
-| **4. 15-Minute Fit Call Calendar** (`/book/`) | [calendar.google.com](https://calendar.google.com) *(Appointment Schedules)* |
+| **4. 15-Minute Fit Call booking** (`/book/`) | Hunter or Home Base → **My call schedule** |
 | **5. Website Visitor & Click Reports** (GA4) | [analytics.google.com](https://analytics.google.com) *(Property: `G-H2MZLXMY6G`)* |
 
 > **Built-In Safety Net:** Whenever you save a change on GitHub, Cloudflare automatically tests and builds the website in the background (~60 seconds). **If you accidentally make a typo that breaks a required blog field or page file, Cloudflare stops the build and keeps your current working website live.** Nothing breaks for visitors—and if a visual mistake ever goes live, you can undo it in 10 seconds (Section 4).
@@ -89,6 +89,7 @@ The easiest way so you never forget a required field is to **copy the top block 
 | **Spanish pages text (`/es/`, `/es/precios/`, `/es/enviar-transaccion/`)** | `src/data/spanishContent.ts` |
 | **Client reviews & testimonials (`/reviews/`)** | `src/data/reviews.ts` *(and homepage quotes in `src/data/content.ts`)* |
 | **Free Guides & Downloads items (`/resources/free-guides-downloads/`)** | `src/data/resourceLibraryData.ts` |
+| **HTC Core Service Agreement** (`https://www.hometowntc.com/service-agreement.pdf`) | `public/service-agreement.pdf`. To update it, replace this file and keep the same name. The sign-up pages link to this address. |
 | **County / City location pages** | `src/data/locationData.ts` |
 | **Homepage headline & intro text (`/`)** | `src/components/Hero.tsx` |
 | **Meet the Tribe team bios (`/team/`)** | `src/components/MeetTheTribePage.tsx` |
@@ -204,7 +205,7 @@ Here is the complete map of every interactive form, booking calendar, and tracki
 | **1. "I edited a page on GitHub and now something looks broken on the live site."** | Follow **Section 4** (Cloudflare → `htc-website` → Deployments → `⋯` → **Rollback to this deployment**). The live site is restored in 10 seconds. Then review your last edit on GitHub for a missing quote or bracket. |
 | **2. "I saved a new blog post or edit on GitHub, waited 3 minutes, and nothing changed on `hometowntc.com`."** | Open **Cloudflare → Workers & Pages → `htc-website` → Deployments**:<br>• If the top row says **Failed (Red)**: click **"View build"**—most often a blog post is missing a quote, has an invalid URL in `canonical`, or has a typo in `category`. Fix it on GitHub and commit again.<br>• If the top row says **Active (Green)**: open `https://www.hometowntc.com` in an **Incognito/Private window** to bypass your browser's saved cache. |
 | **3. "The Submit a Deal form (`/submit-deal/`) is blank or won't load."** | Log in to [build.fillout.com](https://build.fillout.com) to confirm form `m2YU3nCffEus` is active and published (or check [status.fillout.com](https://status.fillout.com)). Visitors automatically see your direct phone `(954) 377-8330` and `support@hometowntc.com` right below the form so no deal is lost. |
-| **4. "The Fit Call calendar (`/book/`) says no times are available or won't load."** | Open Michelle's **Google Calendar** ([calendar.google.com](https://calendar.google.com)) and check the **15-Minute Fit Call Appointment Schedule** settings (date range, working hours, or busy blocks). Visitors also have a direct *"Open in Google Calendar ↗"* link below the calendar. |
+| **4. "The Fit Call booking box (`/book/`) says no times are available or won't load."** | Open Hunter or Home Base, then **My call schedule**, and check Michelle's open times. Also check her Google Calendar: anything marked busy closes that time. Visitors also have an *"Open full page ↗"* link below the box. On a preview address the box can be empty; test it on the live site. |
 | **5. "Someone tested the SCALE Waitlist form and saw an 'Activation' or delivery message."** | Check the **`hello@hometowntc.com`** inbox (and Spam folder) for an email from **`FormSubmit` (`noreply@formsubmit.co`)** and click **"Activate Form"** if FormSubmit ever asks to re-confirm the email address. Meanwhile, the form automatically gives the visitor a **"Send via Direct Email Instead"** button addressed to `hello@hometowntc.com` and `christian.hernandez@hometowntc.com`. |
 | **6. "The whole website (`hometowntc.com`) is unreachable."** | 1. Check [cloudflarestatus.com](https://www.cloudflarestatus.com) to see if Cloudflare has a temporary outage.<br>2. Log in to [dash.cloudflare.com](https://dash.cloudflare.com) and check **Domain Registration / Billing** to make sure `hometowntc.com` domain renewal is active and **DNS** records were not deleted. |
 
